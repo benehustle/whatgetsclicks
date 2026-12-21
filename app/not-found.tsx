@@ -1,0 +1,2 @@
+import Link from 'next/link'
+export default function NotFound(){return <div className="wrap section"><div className="intro"><span className="eyebrow">404</span><h1>That page has moved or doesn’t exist.</h1><p>Browse the guides or search the site for your topic.</p></div><div className="actions"><Link className="btn" href="/">Back home</Link><Link className="plainlink" href="/guides">Explore guides</Link></div></div>}

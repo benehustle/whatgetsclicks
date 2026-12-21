@@ -1,0 +1,99 @@
+export type ToolField = {key:string,label:string,initial:number,kind:'cash'|'count'|'pct',hint?:string}
+export type Tool = {
+  slug:string
+  title:string
+  description:string
+  fields:ToolField[]
+  formula:string
+  example:string
+  tip:string
+  faq:[string,string][]
+  related:string[]
+}
+const cash=(key:string,label:string,initial:number,hint?:string):ToolField=>({key,label,initial,kind:'cash',hint})
+const count=(key:string,label:string,initial:number,hint?:string):ToolField=>({key,label,initial,kind:'count',hint})
+const pct=(key:string,label:string,initial:number,hint?:string):ToolField=>({key,label,initial,kind:'pct',hint})
+const roas='roas-calculator',cpc='cpc-calculator',conversion='conversion-rate-calculator',google='google-ads-budget-calculator',meta='facebook-ads-cost-calculator',seo='seo-roi-calculator',lead='cost-per-lead-calculator',booked='booked-job-calculator'
+
+export const tools:Tool[]=[
+  {
+    slug:roas,title:'ROAS calculator',
+    description:'See how much revenue your ads return, what you keep after product costs and where your campaign breaks even.',
+    fields:[cash('revenue','Revenue from ads',6000,'Use attributed sales after refunds.'),cash('spend','Ad spend',1500),cash('cost','Total product costs',3600,'Include direct costs for all the sales above.'),pct('margin','Gross margin',40,'Enter your margin before advertising costs.')],
+    formula:'ROAS = revenue ÷ ad spend. Break-even ROAS = 1 ÷ gross margin as a decimal. Profit after ads = revenue − direct costs − ad spend.',
+    example:'A store spends $1,500 on ads and sells $6,000 of stock. The stock costs $3,600. That leaves $2,400 before ads and $900 after ads. Its 4× ROAS clears the 2.5× break-even point.',
+    tip:'Include shipping subsidies and payment fees in direct costs for a closer estimate of what each sale contributes.',
+    faq:[['Is a 3× ROAS good?','It depends on the margin. A 50% gross margin needs 2× to cover ads, while a 25% margin needs 4× before overheads.'],['How do I calculate gross margin?','Subtract direct costs from revenue, divide by revenue and multiply by 100. Use the same products and time period as your ad report.']],
+    related:[conversion,cpc,seo]
+  },
+  {
+    slug:cpc,title:'CPC calculator',
+    description:'Work out the average cost of a click or estimate how much traffic a new campaign can buy within your budget.',
+    fields:[cash('spend','Ad spend',750),count('clicks','Clicks',500),cash('budget','Available budget',750),cash('cpc','Expected cost per click',1.5),count('target','Target clicks',600)],
+    formula:'Average CPC = ad spend ÷ clicks. Projected clicks = budget ÷ expected CPC, rounded down. Target spend = target clicks × expected CPC.',
+    example:'A $750 campaign gets 500 clicks. That makes each click $1.50 on average. At the same price, reaching 600 clicks costs $900, so you need another $150.',
+    tip:'Choose a consistent click type. If your goal is website traffic, count clicks through to the site across all campaigns.',
+    faq:[['Why is my CPC different from my bid?','A bid is the price you offer. Average CPC uses what you actually spent across all clicks.'],['Should I aim for the cheapest clicks?','Track what the clicks turn into. A $3 click converting at 10% costs $30 per lead. A $1 click converting at 2% costs $50 per lead.']],
+    related:[google,conversion,lead]
+  },
+  {
+    slug:conversion,title:'Conversion rate calculator',
+    description:'Measure the share of visitors who take action and see how many more conversions you need to hit your target.',
+    fields:[count('visitors','Unique visitors',2500),count('conversions','Visitors who converted',75,'Count each person once.'),pct('target','Target conversion rate',4)],
+    formula:'Conversion rate = converted visitors ÷ total visitors × 100. Required conversions = visitors × target rate, rounded up. Subtract current conversions to find the gap.',
+    example:'A landing page gets 2,500 visitors and 75 people request a quote. The conversion rate is 3%. Getting to 4% with the same traffic takes 100 requests, or 25 more.',
+    tip:'Try a single change to the enquiry form and compare like-for-like traffic before attributing a change in results to the new page.',
+    faq:[['Can I use sessions instead of visitors?','Yes, if the numerator also counts sessions with at least one conversion. Keep the same unit on both sides.'],['Why round the target up?','With 101 visitors and a 5% target, five conversions would be just below 5%. Six conversions meet the goal.']],
+    related:[google,meta,seo]
+  },
+  {
+    slug:google,title:'Google Ads budget calculator',
+    description:'Start with the number of leads or sales you want each month. Estimate the clicks, ad spend and cost per result you need.',
+    fields:[count('goal','Monthly lead target',40),pct('rate','Click-to-lead rate',5,'Use your own campaign history where possible.'),cash('cpc','Average cost per click',3)],
+    formula:'Clicks needed = monthly target ÷ conversion rate as a decimal, rounded up. Monthly spend = clicks × CPC. Expected cost per result = CPC ÷ conversion rate.',
+    example:'An electrician wants 40 enquiries a month. With a 5% conversion rate, that takes 800 clicks. At $3 a click the monthly budget is $2,400, or $60 per enquiry.',
+    tip:'Run a second scenario with more expensive clicks and a lower conversion rate. Compare the resulting cost per sale with your gross profit per sale.',
+    faq:[['How do I choose a conversion rate?','Divide leads or sales from past campaigns by the clicks that produced them. For a new campaign, test several assumptions and update them as data comes in.'],['Does this include management fees?','The budget covers media spend. Add management, creative and tracking costs when planning total cash outlay.']],
+    related:[cpc,conversion,booked]
+  },
+  {
+    slug:meta,title:'Facebook Ads cost calculator',
+    description:'Estimate how a Meta Ads budget turns into impressions, link clicks and leads on Facebook and Instagram.',
+    fields:[cash('budget','Ad budget',1500),cash('cpm','Cost per 1,000 impressions',15),pct('ctr','Link click-through rate',2),pct('rate','Click-to-lead rate',4)],
+    formula:'Impressions = budget ÷ CPM × 1,000. Multiply by link CTR for clicks, then by the click-to-lead rate for leads. Cost per acquisition = spend ÷ leads.',
+    example:'At a $15 CPM, $1,500 buys 100,000 impressions. A 2% link click-through rate gives 2,000 clicks. If 4% become leads, that is 80 leads at $18.75 each.',
+    tip:'Try changing one assumption at a time. A higher click-through rate helps only if the new clicks still turn into enquiries.',
+    faq:[['Do impressions equal people reached?','A person can see an ad several times. This calculation counts every impression.'],['Can I use this for instant forms?','Use the form-open rate per impression in the link CTR field and the completion rate per open as your conversion rate.']],
+    related:[lead,booked,google]
+  },
+  {
+    slug:seo,title:'SEO ROI calculator',
+    description:'Estimate what additional organic traffic could be worth, the number of leads needed to break even and the return on your SEO fee.',
+    fields:[cash('investment','Monthly SEO investment',299),count('traffic','Extra organic visits per month',500,'Only include visits above your baseline.'),pct('rate','Visit-to-lead rate',2),cash('value','Expected profit per lead',60,'Multiply the chance of a sale by gross profit per sale.')],
+    formula:'Extra leads = additional visits × conversion rate. Monthly value = leads × expected profit per lead. ROI = (value − investment) ÷ investment × 100. Payback = one fee ÷ monthly value. Break-even leads = fee ÷ lead value, rounded up.',
+    example:'An extra 500 visits at a 2% conversion rate bring 10 leads. At $60 each that is $600 in monthly value. After the $299 fee, the return is $301, or about 101% ROI. Five leads cover the fee.',
+    tip:'Compare similar seasons and allow for brand demand. Only assign the lift you can reasonably attribute to SEO.',
+    faq:[['How do I value a lead?','If one in five leads buys and each sale contributes $300 before marketing costs, a lead is worth $60 on average.'],['When will the campaign pay for itself?','This estimate covers one month of fees once traffic reaches your scenario. To measure full payback, track cumulative fees and actual incremental profit from the start.']],
+    related:[conversion,lead,roas]
+  },
+  {
+    slug:lead,title:'Cost per lead calculator',
+    description:'Find your cost per enquiry, the share that qualify and how much each sales-ready lead actually costs.',
+    fields:[cash('spend','Campaign spend',1800),count('leads','Total leads',60),count('qualified','Qualified leads',36,'Use your sales team’s definition of a good fit.')],
+    formula:'CPL = spend ÷ total leads. Qualified CPL = spend ÷ qualified leads. Qualification rate = qualified leads ÷ total leads × 100.',
+    example:'A campaign spends $1,800 for 60 enquiries. Of those, 36 are in the service area and match the job type. That is $30 per enquiry, $50 per qualified lead and a 60% qualification rate.',
+    tip:'Compare campaigns using the same spend definition and give your team time to contact the leads before judging quality.',
+    faq:[['Should I include agency fees?','For a full acquisition cost, add fees and creative costs to spend. Use media spend alone to compare results with an ad platform report.'],['What makes a lead qualified?','Agree on a simple rule before counting. For a trades business it could be a reachable homeowner in the service area requesting work you offer.']],
+    related:[booked,google,meta]
+  },
+  {
+    slug:booked,title:'Cost per booked job calculator',
+    description:'Compare Google Ads and Meta Ads using jobs booked, lead quality and optional management fees for the same period.',
+    fields:[cash('gSpend','Ad spend',3000),count('gLeads','Leads',40),count('gJobs','Jobs booked',10),cash('gFee','Management fee',299),cash('mSpend','Ad spend',3000),count('mLeads','Leads',100),count('mJobs','Jobs booked',6),cash('mFee','Management fee',299)],
+    formula:'Cost per job = (ad spend + selected management fee) ÷ booked jobs. Booking rate = first bookings ÷ unique leads × 100. Compare each channel over the same period.',
+    example:'Google brings 40 leads and 10 jobs. Meta brings 100 leads and six jobs. At $3,000 in ads and $299 in fees per channel, each Google booking costs $329.90 and each Meta booking costs $549.83.',
+    tip:'For the US$499 Google Ads and Meta Ads bundle, you can allocate US$249.50 to each channel. Count each customer once and attribute each booking to a single source. Allow enough time for recent leads to book.',
+    faq:[['Why does the platform with cheaper leads cost more per job?','A smaller share of those enquiries may book. Follow-up speed, service area and customer intent can all change the outcome.'],['Does a lower cost per job mean higher profit?','Job size, cancellations and direct delivery costs also matter. Compare the expected gross profit from a booking with its acquisition cost.']],
+    related:[lead,google,meta]
+  }
+]

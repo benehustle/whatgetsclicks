@@ -1,0 +1,539 @@
+export type Article = {
+  category: 'guides' | 'compare'
+  slug: string
+  title: string
+  description: string
+  intro: string
+  sections: { heading: string; body: string[]; steps?: string[] }[]
+  faqs: [string, string][]
+  sources: [string, string][]
+  tool: string
+  channels: string[]
+}
+
+const sources = {
+  search: ['Google Ads Help · Create a Search campaign', 'https://support.google.com/google-ads/answer/9510373?hl=en'],
+  budget: ['Google Ads Help · Average daily budgets', 'https://support.google.com/google-ads/answer/6385083?hl=en'],
+  terms: ['Google Ads Help · Find negative keywords in the search terms report', 'https://support.google.com/google-ads/answer/7102466?hl=en'],
+  leads: ['Google Ads Help · Qualified and converted leads', 'https://support.google.com/google-ads/answer/11459091?hl=en'],
+  access: ['Google Ads Help · Account access levels', 'https://support.google.com/google-ads/answer/9978556?hl=en'],
+  fees: ['Google Ads policies · Transparency and management fees', 'https://support.google.com/adspolicy/answer/16489093?hl=en'],
+  forms: ['Meta Blueprint · Lead ads with forms, calls and messages', 'https://www.facebookblueprint.com/student/path/253057'],
+  creative: ['Meta Blueprint · Measure the impact of ad creative', 'https://www.facebookblueprint.com/student/path/253050-ad-creative-testing-course'],
+  tests: ['Meta Blueprint · Design A/B tests and lift studies', 'https://www.facebookblueprint.com/student/path/219763-ab-test-conversion-brand-lift-course'],
+  starter: ['Google Search Central · SEO starter guide', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'],
+  seo: ['Google Search Central · Choosing an SEO provider', 'https://developers.google.com/search/docs/fundamentals/do-i-need-seo'],
+  inspect: ['Google Search Console · URL inspection', 'https://support.google.com/webmasters/answer/9012289?hl=en'],
+  performance: ['Google Search Console · Search performance report', 'https://support.google.com/webmasters/answer/7576553?hl=en'],
+  spam: ['Google Search Central · Spam policies', 'https://developers.google.com/search/docs/essentials/spam-policies'],
+} satisfies Record<string, [string, string]>
+
+export const articles: Article[] = [
+  {
+    category: 'guides',
+    slug: 'google-ads',
+    title: 'Google Ads for small businesses',
+    description: 'Set a Google Search budget from your job margins, choose search terms, test lead tracking and decide what to change after the first inquiries.',
+    intro: 'A customer searching for “garage door stuck open” needs someone who can come out. A customer searching for “new timber garage door” needs help choosing. Both could be excellent customers. Giving them the same ad, page and booking form makes life harder for both. Here’s how to build a first Search campaign around one of those jobs.',
+    sections: [
+      {
+        heading: 'Decide what you can pay for the job',
+        body: [
+          'Take a recent invoice and subtract the labor, parts, travel and other costs you incur to deliver that job. From what remains, reserve enough to cover overhead and your desired profit. The balance is your maximum acquisition cost.',
+          'Suppose a US$600 repair costs $350 to deliver. You want $150 left for overhead and profit, so you can spend $100 winning the job. If one in four inquiries becomes a paid repair, your total marketing allowance is $25 per inquiry.',
+          'Allow for fixed costs before setting bids or budgets. Across 40 expected inquiries, that gives you $1,000 in total. A $299 management fee leaves $701 for ads, or about $17.53 per inquiry. If 10% of clicks produce inquiries, you can afford an average click of about $1.75. These figures illustrate a spending limit. Replace every assumption with your own numbers.',
+        ],
+      },
+      {
+        heading: 'Build a campaign around one buying decision',
+        body: [
+          'For the repair business, start with the work the crew can take this week. Create a Search campaign with a lead goal, select the area you can reach and review the location options. For a local crew, people physically in the service area are usually the sensible starting audience.',
+          'Group closely related searches together. If spring repairs and motor replacements need different explanations, give each its own ad group and destination. Separate campaigns make more sense when you need independent budgets, hours or service areas.',
+        ],
+        steps: [
+          'List five ways recent customers described the problem on the phone. Start with those phrases and the service name.',
+          'Choose the action that fits the job. An urgent repair may need a call. A replacement quote may need photos and measurements.',
+          'Write an ad that names the job, the area and the next step. Only advertise availability your team can honor.',
+          'Open the destination on a phone. Check that the service, coverage and call button are visible before the customer has to search for them.',
+        ],
+      },
+      {
+        heading: 'Set the budget and test the handoff',
+        body: [
+          'Google uses an average daily budget. For most campaigns with an unchanged budget, the monthly spending limit is 30.4 times that figure. In the example above, $701 divided by 30.4 gives a daily setting of $23.05 if you round down to the nearest cent. Individual days can run higher. Add up the budgets of every active campaign before publishing.',
+          'Test a successful form submission and a failed one. A validation error should never count as a lead. Refresh the confirmation screen and check that it does not create a second record. Call the displayed number, then confirm which phone rings after hours.',
+          'Record the source, service, lead date and outcome in your sales system. Distinguish a tap on a phone number from a connected call, a qualified job and a paid invoice. Google Ads supports importing qualified and converted lead outcomes when your tracking is ready.',
+        ],
+      },
+      {
+        heading: 'Read the actual searches behind the clicks',
+        body: [
+          'A keyword is an instruction you give Google. The search terms report shows queries people used when your ads appeared, subject to reporting limits. Read a selection alongside the jobs that came in.',
+          'A company that only installs doors might exclude “garage door installer jobs” after checking recruiting traffic. Excluding the word “jobs” everywhere could also block “small garage door repair jobs.” Choose the narrowest exclusion that solves the waste and review its scope.',
+        ],
+        steps: [
+          'For irrelevant searches, review the keyword and add a precise negative where appropriate.',
+          'For relevant clicks with no inquiries, test the page, form and phone line before rewriting the campaign.',
+          'For qualified inquiries with few sales, review response time, quote turnaround and reasons lost.',
+          'For profitable jobs, check crew capacity before lifting the budget. Change one major variable at a time.',
+        ],
+      },
+      {
+        heading: 'Close the books on a group of leads',
+        body: [
+          'Choose inquiries received in the same period and give them enough time to reach a decision. Divide the associated media spend, fees and other acquisition costs by completed jobs. If five quotes are still open, label them as open and revisit the group after they close.',
+          'Compare that total with the $100 ceiling from the example. If it costs $125 to win a job, work out whether you can recover $25 through a better close rate, less wasted spend or a better mix of repairs. That gives the next test a specific purpose.',
+        ],
+      },
+    ],
+    faqs: [
+      ['How much should I spend on Google Ads each day?', 'Start with a monthly amount you can afford to test after fees. Divide by 30.4 for most Search campaigns with a steady budget. Check whether that amount can buy enough relevant clicks at your estimated cost per click to learn anything useful.'],
+      ['Should I advertise my own business name?', 'Report brand searches separately. Existing customers and people who already know you may be easier to convert. If the budget is tight, test whether those ads produce additional bookings beyond what you would receive from organic search.'],
+      ['Why do Google Ads conversions exceed the leads in my inbox?', 'Check which actions are included, how often each counts and whether calls are reported separately. Compare the same date range and time zone. Test for duplicate tags and confirm that successful submissions reach the right inbox.'],
+    ],
+    sources: [sources.search, sources.budget, sources.terms, sources.leads],
+    tool: 'google-ads-budget-calculator',
+    channels: ['google'],
+  },
+  {
+    category: 'guides',
+    slug: 'meta-ads',
+    title: 'Meta Ads for small businesses',
+    description: 'Plan a Facebook and Instagram lead campaign, brief the creative, choose a form and follow every inquiry through to a booked job.',
+    intro: 'Imagine a homeowner scrolling past a photograph of a freshly painted kitchen. They might admire it and keep going. Show the same kitchen before the work, explain which cabinets stayed and invite them to send a photo for a resurfacing estimate. Now they can picture what they would be buying.',
+    sections: [
+      {
+        heading: 'Write the offer in one sentence',
+        body: [
+          'Start with a specific customer, a tangible outcome and a next step your team can deliver. For example, “Send us two photos of your kitchen and your postcode so we can check whether your cabinets are suitable for resurfacing.”',
+          'Tell the customer what happens after the form. If the first step is a phone assessment, say so. Calling an assessment an instant quote can attract people who only wanted a number on screen.',
+        ],
+      },
+      {
+        heading: 'Choose where the conversation starts',
+        body: [
+          'For inquiries, start with the Leads objective in Meta Ads Manager. Choose a destination that fits the information you need and the way your team responds. For a store taking payment online, plan around a completed purchase instead.',
+        ],
+        steps: [
+          'Use an instant form when contact details and a short qualifying question are enough to start a useful call.',
+          'Use your website when the buyer needs a gallery, a price explanation, a file upload or an appointment calendar.',
+          'Use messaging when a quick exchange can clarify the job and someone can keep up with replies.',
+          'Choose calls when customers benefit from speaking directly to a person and your team can answer during the advertised hours.',
+        ],
+      },
+      {
+        heading: 'Give the camera three different jobs',
+        body: [
+          'Take one real project you have permission to show. Film it in a way that answers three things a potential customer might ask. Keep the offer and destination steady so the differences between the ads are easier to understand.',
+        ],
+        steps: [
+          '“Will it look different?” Open with the finished kitchen, then cut to the original from the same angle. Identify exactly what changed.',
+          '“What happens in my home?” Show a team member removing a door, preparing the surface and explaining which parts stay in place.',
+          '“Is my kitchen suitable?” Show two materials your team can assess and explain what a homeowner should photograph for the estimate.',
+          'Preview each placement on a phone. Keep essential text clear of interface controls and make the point understandable with the sound off.',
+        ],
+      },
+      {
+        heading: 'Rehearse the first reply before spending',
+        body: [
+          'Keep a form question only if the answer changes what you do next. A postcode can route a lead to the right branch. A question about the project stage can separate people ready for an estimate from people still collecting ideas.',
+          'Submit a test inquiry from a phone. Confirm the source and ad name arrive with the contact details, the right team member gets an alert and the customer sees an accurate confirmation. Check that the form explains how the information will be used.',
+          'A first reply can be simple. “Hi Sam, it’s Alex from the kitchen team. You asked us to assess your cabinet doors. Could you send one photo of the whole kitchen and one close-up of a door edge?” Match the request to the information already supplied.',
+        ],
+      },
+      {
+        heading: 'Compare the jobs each ad produces',
+        body: [
+          'Consider two hypothetical ads at US$600 each. The reveal video produces 30 inquiries and three bookings. The suitability video produces 15 inquiries and five bookings. The first costs $20 per inquiry and $200 per booking. The second costs $40 per inquiry and $120 per booking.',
+          'Before moving money, compare cancellations, job margins and how long each group has had to book. A few sales can change the apparent winner. Include production and management costs when deciding whether the whole campaign pays for itself.',
+          'For a controlled test, use a single clear question, such as whether opening with the finished kitchen improves qualified inquiries. Keep the audience, destination and offer consistent. Use a formal A/B test when the budget and volume support it. Ordinary ad delivery can favor one version early and makes a weaker comparison.',
+        ],
+      },
+      {
+        heading: 'Find the first place leads disappear',
+        body: [
+          'Track inquiries received, people reached, jobs in scope, estimates sent and work won. If most people are unreachable, check delivery delays, contact details and whether customers expected a call. If most are outside your area, bring the coverage information forward in the ad.',
+          'When people qualify but decline estimates, ask the sales team what surprised them. A recurring misunderstanding about the materials included or the minimum job size is a useful brief for the next ad.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Do I need professional video for Facebook ads?', 'Start with clear, well-lit footage of a real job and permission to use it. A steady shot that shows how the work is done can answer a customer question more directly than a polished montage.'],
+      ['Should I use instant forms or a landing page?', 'Try the shortest route that still lets the customer make an informed request. Compare the cost per qualified inquiry and completed sale for both routes, using the same offer and follow-up process.'],
+      ['When should I replace an ad?', 'Look for sustained deterioration in qualified inquiries at comparable spend. First check that tracking, response times, service capacity and the offer have stayed consistent. Then test a different opening or a different customer question.'],
+    ],
+    sources: [sources.forms, sources.creative, sources.tests],
+    tool: 'facebook-ads-cost-calculator',
+    channels: ['meta'],
+  },
+  {
+    category: 'guides',
+    slug: 'seo',
+    title: 'SEO for small businesses',
+    description: 'Use Search Console, customer questions and sales records to improve the pages that can bring your business more qualified organic inquiries.',
+    intro: 'Ask the person who sends your quotes which question they answer every day. Then open the page that sells that service. If the answer is missing, you have a useful place to start improving your search visibility and the experience of the people who already find you.',
+    sections: [
+      {
+        heading: 'Find the page closest to a sale',
+        body: [
+          'Start with a product or service you want to sell more often. In Google Search Console, open the search results performance report, select the page and examine the queries that bring it impressions and clicks. Filter by country when your audience spans several markets.',
+          'An impression means your result was shown under Google’s reporting rules. A click brings someone toward your site. Neither tells you whether they hired you. Pair the report with landing-page visits, inquiries and orders from your analytics and sales records.',
+        ],
+        steps: [
+          'Separate searches for your name from searches for a service. Keep both groups in the report.',
+          'Group similar questions by what the buyer is trying to decide. “Water tank pump sizing” and “what size pump do I need” may belong together.',
+          'Choose a group where the business has first-hand expertise, a relevant offer and room to take more work.',
+          'Save the current page, the reporting period and the starting numbers so the next comparison has a baseline.',
+        ],
+      },
+      {
+        heading: 'Check that Google can find and index it',
+        body: [
+          'Use URL Inspection in Search Console for the exact address you want people to visit. Check whether Google has indexed it and which URL it treats as the main version. If another page was selected, compare the two before publishing a third version.',
+          'When a page is missing, follow a link to it from your own navigation on a phone. Check for broken links, login screens, unexpected redirects and instructions that exclude the page from indexing. Ask your developer to review any technical restriction before removing it. Some pages should stay private.',
+          'The live test checks the current page. The indexed result describes what Google last processed. A successful live test or a request to index a URL cannot guarantee inclusion or a particular position.',
+        ],
+      },
+      {
+        heading: 'Show how an expert makes the choice',
+        body: [
+          'Consider a shop selling rainwater pumps. A buyer choosing between two models wants to know which can handle the intended use. Give the page a specific title, explain which measurements matter and show where a buyer can find the relevant manufacturer specifications.',
+          'A useful buying page might show a labeled photo of the information plate, a short comparison of supported uses and a checklist for requesting help. Explain when the buyer should ask an installer to assess the site. Link to the matching products and keep stock or delivery information current.',
+          'For a service business, the equivalent might be a genuine project with a photo, the customer’s original constraint, the options considered and why one was chosen. Those details let a reader recognize their own situation.',
+        ],
+      },
+      {
+        heading: 'Decide when a second page earns its place',
+        body: [
+          'A pump selection guide and a replacement-parts finder solve different tasks. Give each a clear destination and link between them where it helps. Five pages that rephrase the same sizing question would leave a visitor choosing between near-identical answers.',
+          'The same test works for international and local pages. Separate markets can justify different details about products, currencies, coverage, delivery or customer support. If only the place name changes, keep one useful page until there is more to say. Google’s spam policies address doorway pages and large-scale publishing that adds little value.',
+        ],
+      },
+      {
+        heading: 'Measure what happened after publication',
+        body: [
+          'Record what changed and compare periods with a similar mix of weekdays and seasonal demand. For a seasonal store, check the same period last year. Allow time for a new crawl and for customers to finish buying.',
+          'Suppose a page receives 400 organic visits, 20 quote requests and four orders. The inquiry rate is 5%, the inquiry-to-order rate is 20% and the visit-to-order rate is 1%. If traffic doubles but orders stay flat, inspect which new queries and markets account for the extra visits.',
+        ],
+        steps: [
+          'Few impressions? Check indexing, demand and whether the page actually answers the search.',
+          'Many impressions but few clicks? Read the visible search results and compare the promises in competing titles with your own.',
+          'Clicks but few inquiries? Test the next step on a phone and check whether essential pricing or coverage details are missing.',
+          'More sales? Check the margin on those orders and whether paid campaigns, promotions or seasonality also changed.',
+        ],
+      },
+    ],
+    faqs: [
+      ['How long does SEO take to work?', 'Google says changes can take anywhere from hours to several months to show an effect. Verify that the page was processed before evaluating it, then allow enough time for a useful sample of inquiries and sales.'],
+      ['Do I need a blog?', 'A strong product or service page may be the best first project. Add a separate guide when customers need a detailed answer that would interrupt the buying process on that page.'],
+      ['Can I use automation to build pages?', 'Yes, where it helps people access genuinely useful information. A searchable catalog built from verified specifications can be valuable. Review factual accuracy, remove duplicates and avoid publishing combinations that have no useful answer.'],
+    ],
+    sources: [sources.starter, sources.inspect, sources.performance, sources.spam],
+    tool: 'seo-roi-calculator',
+    channels: ['seo'],
+  },
+  {
+    category: 'compare',
+    slug: 'google-ads-vs-meta-ads',
+    title: 'Google Ads vs Meta Ads',
+    description: 'Choose between Google Search and Facebook or Instagram ads using buyer intent, creative requirements and cost per completed job.',
+    intro: 'A broken air conditioner and a planned upgrade can put the same technician to work. The first customer may be searching for help right now. The second may need to see how a quieter system would fit a bedroom. That difference is a better starting point for choosing a channel than the price of a click.',
+    sections: [
+      {
+        heading: 'When Google Search is the stronger first test',
+        body: [
+          'Choose Search when people already know what to ask for and you can meet that request. A search for “air conditioner repair near me” gives you a service, a location signal and a reason to make the next step obvious. A clear repair page and a working phone line matter immediately.',
+          'Review the searches you can afford to serve. If most available work is too far away, too small or outside your specialties, a high volume of searches does little for the business. This comparison covers Google Search specifically. Other Google Ads formats reach customers in different ways.',
+        ],
+      },
+      {
+        heading: 'When Facebook or Instagram deserves the budget',
+        body: [
+          'Choose Meta when a demonstration can bring a purchase forward. Show where a replacement unit fits, what the installation involves and what determines the quote. Invite interested homeowners to request an assessment through a form, call or message.',
+          'This approach asks more of the person making the ad. You need examples that make sense to someone who was doing something else a moment ago. It also helps to have a follow-up process for people who are interested but still considering their options.',
+        ],
+      },
+      {
+        heading: 'Compare a paid invoice on each side',
+        body: [
+          'Imagine US$900 of media on each platform. Search brings 18 inquiries and six paid jobs. Meta brings 45 inquiries and five paid jobs. That puts Search at $50 per inquiry and $150 per job. Meta costs $20 per inquiry and $180 per job.',
+          'Now allow for job mix. If each repair contributes $250 before marketing and each upgrade contributes $600, six repairs leave $600 after media while five upgrades leave $2,100. The jobs are different, so those figures cannot establish which platform works better for the same offer. They do show why margin belongs in the decision.',
+        ],
+      },
+      {
+        heading: 'Design a fair comparison',
+        body: [
+          'If you can only fund one meaningful test, start with the channel that fits how the last few good customers found you. When both channels run, one buyer can see an Instagram ad and later search the business name. Count the sale once in your records.',
+        ],
+        steps: [
+          'Use the same offer, service area, qualification rules and follow-up standard for a direct comparison.',
+          'Keep a unique inquiry or order ID and record any known earlier contact with the business.',
+          'Allow both groups the same time to convert. Compare completed work after media, creative and management costs.',
+          'If the result depends on a single large order, show the comparison with and without that order before changing the budget.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Which platform is cheaper?', 'The answer depends on what you buy. For a service business, divide all acquisition costs by new paying customers on each channel. Check the contribution from those customers as well as the cost.'],
+      ['Should I split a small budget equally?', 'An equal split is useful only if both sides have enough spend and time to produce a useful comparison. Test one offer first when splitting the budget would leave each side with too little evidence.'],
+      ['How much is management for both?', 'What Gets Clicks charges US$499 per month for Google Ads and Meta Ads together, or US$299 per month for one channel. Advertising spend is separate.'],
+    ],
+    sources: [sources.search, sources.forms, sources.leads, sources.tests],
+    tool: 'booked-job-calculator',
+    channels: ['google', 'meta'],
+  },
+  {
+    category: 'compare',
+    slug: 'google-ads-vs-seo',
+    title: 'Google Ads vs SEO',
+    description: 'Decide whether to pay for search traffic, improve organic pages or combine both using your deadlines, sales cycle and break-even point.',
+    intro: 'If you have an empty installation slot next week, a Search campaign can put an offer in front of potential buyers while that slot is still available. If your team answers the same installation question every day, a useful page could keep helping buyers long after that week has passed.',
+    sections: [
+      {
+        heading: 'Start with the deadline',
+        body: [
+          'Google Search ads compete for paid placements when searches match your targeting. You can change the budget, pause a campaign or advertise a time-limited offer. Showing an ad still depends on eligibility, competition and demand.',
+          'SEO improves the pages people can find in unpaid results. Google needs to discover and process those changes, and the effect can vary over time. Buying Google Ads gives you no special treatment in organic rankings.',
+        ],
+      },
+      {
+        heading: 'Decide what the first investment needs to prove',
+        body: [
+          'Choose paid search when the question is whether a particular offer can win customers at a sustainable cost. Use a dedicated page and track qualified leads through to sales. A campaign with lots of relevant clicks and no inquiries gives you a reason to investigate the offer before expanding it.',
+          'Choose SEO when evidence already points to an information gap. A product category getting impressions for “will it fit” questions could benefit from a compatibility table. A service page with steady visits could answer a recurring pricing question and make it easier to request a quote.',
+        ],
+      },
+      {
+        heading: 'Give both options a common time horizon',
+        body: [
+          'Take a hypothetical six-month period. At US$800 in monthly media and $299 in management, Search costs $6,594. Six months of SEO at $299 plus a one-off $600 website change costs $2,394. At $300 contribution per new customer before marketing, Search needs 22 additional customers and SEO needs eight to cover those costs.',
+          'Use those counts as break-even targets. Actual sales will depend on demand and execution. Put each cost and completed sale in the month it occurs. A business that needs cash now may struggle to wait for a later payoff. If an improved page keeps earning after month six, record those sales and the cost of keeping it current.',
+        ],
+      },
+      {
+        heading: 'Use each channel to improve the other',
+        body: [
+          'Bring together paid search terms, organic queries and the questions sales staff hear. A phrase that produces good paid customers can suggest a useful page. The sales conversation tells you which details that page should cover. Organic rankings and profitability still need their own evaluation.',
+        ],
+        steps: [
+          'Choose one service where you have capacity and a reliable estimate of job margin.',
+          'Fix broken forms, confusing offers and missing information before sending more people to the page.',
+          'Report paid and organic activity separately, then reconcile both against unique new customers.',
+          'Review searches for your own name separately so existing demand does not obscure the cost of reaching new buyers.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Does advertising improve my organic ranking?', 'Google says buying ads has no effect on inclusion or ranking in organic search. Paid search can help you learn which offers and language customers respond to.'],
+      ['Can I stop ads once I rank organically?', 'Try a measured reduction on a specific set of searches. Compare total qualified business before and after, allowing for seasonality and changes in demand. Keep an eye on inquiries you may lose as well as media savings.'],
+      ['What does it cost to manage both?', 'At What Gets Clicks, Google Ads and SEO together are US$499 per month. The media budget is separate. Include any additional work your site requires when comparing total costs.'],
+    ],
+    sources: [sources.search, sources.starter, sources.seo, sources.performance],
+    tool: 'seo-roi-calculator',
+    channels: ['google', 'seo'],
+  },
+  {
+    category: 'compare',
+    slug: 'google-ads-management-cost',
+    title: 'How much does Google Ads management cost?',
+    description: 'Separate your Google Ads budget from management fees, estimate the first invoice and calculate how many new customers cover the cost.',
+    intro: 'Google Ads management at What Gets Clicks costs US$299 per month. Your advertising budget is separate. With US$1,000 of media, the two items total US$1,299 before any applicable taxes or additional work. Whether that makes sense depends on what a new customer contributes.',
+    sections: [
+      {
+        heading: 'Separate the charges on the quote',
+        body: [
+          'Media spend buys advertising through Google. Management pays a person or team to work on the account. Google’s third-party transparency policy covers how providers disclose management fees and distinguish them from the amount charged by Google.',
+          'Ask the provider to show a first-month estimate and a normal ongoing month in the same currency. Keep one-time work separate so you can see both the initial cash requirement and the recurring cost.',
+        ],
+        steps: [
+          'Write down the planned media budget and who will receive the platform invoice.',
+          'Confirm the monthly fee, any minimum and whether the fee changes with spend.',
+          'Ask about setup, conversion tracking, call reporting, landing pages and creative. Record any separate charges in writing.',
+          'Check the billing currency, applicable taxes and what happens to fees when campaigns pause.',
+        ],
+      },
+      {
+        heading: 'Work out the price per new customer',
+        body: [
+          'Using the US$1,299 example, suppose 30 inquiries produce six new customers. The media cost per inquiry is $33.33. Including management raises it to $43.30. The customer acquisition cost for those two expenses is $216.50.',
+          'At $300 contribution per customer before marketing, five customers cover the two charges. Six customers leave $501 for other overhead and profit. At only four customers you would be $99 short. Replace the job count and margin with figures from a group of leads that has finished buying.',
+        ],
+      },
+      {
+        heading: 'Measure the extra value of hiring someone',
+        body: [
+          'If you already spend $1,000 and intend to keep doing so, the decision to hire a manager adds $299. At $150 contribution per extra job, two more jobs cover that fee by $1. Compare against the results you could reasonably expect running the account yourself.',
+          'Count time savings separately. If managing campaigns takes four hours a month, the fee works out to $74.75 per hour freed up, assuming all four hours disappear. Include the time you will still spend approving changes and reviewing results.',
+        ],
+      },
+      {
+        heading: 'Ask to see one real decision',
+        body: [
+          'Give each provider the same situation. “We had 25 inquiries last month. Ten were outside our area and five were repeat customers. What would you look at first?” A useful answer should connect location settings, actual searches and your lead records to a specific action you can verify.',
+          'Ask who can approve higher spend and how you will see changes. Keep access to your own account so you can compare the provider’s report with Google’s numbers.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Does the US$299 include clicks?', 'No. The $299 is the monthly management price for one channel. Your Google Ads spend is an additional cost.'],
+      ['What happens if I add another channel?', 'At What Gets Clicks, any two channels cost US$499 per month. Google Ads, Meta Ads and SEO together cost US$699 per month. Paid media is separate.'],
+      ['Is management worth it on a small budget?', 'Calculate the extra customers, savings or time needed to cover the fee. If that improvement looks unlikely, fixing tracking or the landing page yourself may be the better first investment.'],
+    ],
+    sources: [sources.fees, sources.budget, sources.access],
+    tool: 'google-ads-budget-calculator',
+    channels: ['google'],
+  },
+  {
+    category: 'compare',
+    slug: 'flat-fee-vs-percentage-of-ad-spend',
+    title: 'Flat fee vs percentage of ad spend',
+    description: 'Compare fixed and percentage management fees with a crossover calculation, minimum charges and a seasonal budget example.',
+    intro: 'Divide the fixed monthly fee by the percentage written as a decimal. A US$299 flat fee and an illustrative 15% fee cost the same at about US$1,993.33 in monthly ad spend. That shortcut works when the percentage plan has no minimum, cap or base fee and the scope is equivalent.',
+    sections: [
+      {
+        heading: 'Price three different months',
+        body: [
+          'A flat fee stays the same within the agreed scope. A percentage moves with the amount used for billing. For a seasonal business, the cheapest structure in the slow month may cost more over the full year.',
+          'At a hypothetical 15%, $800 of monthly media costs $120 to manage, $2,000 costs $300 and $5,000 costs $750. At $299 flat, the management bill for those three months totals $897. The percentage bills add up to $1,170. That is a $273 difference for the same $7,800 of media.',
+        ],
+      },
+      {
+        heading: 'Look for the minimum and the base fee',
+        body: [
+          'If a proposal says “15% with a $250 minimum,” the $800 month costs $250 to manage. The minimum replaces the lower figure. If it says “$250 plus 15%,” the same month costs $370. A single word changes the bill by $120.',
+          'For a base fee plus a percentage, subtract the base from the flat fee before dividing by the percentage. A $99 base plus 10% meets a $299 flat fee at $2,000 of media. If a proposal has tiers, run each month through the actual schedule.',
+        ],
+      },
+      {
+        heading: 'Check what changes when spend doubles',
+        body: [
+          'Doubling the budget on one campaign can be a small operational change. Opening another country with a new currency, offer and creative library can require substantial work at the same budget. Ask each provider how those two situations would be priced.',
+        ],
+        steps: [
+          'Confirm whether the percentage applies to budgeted spend or actual billed media and how credits are treated.',
+          'List the accounts, countries, campaigns, creative work and reporting covered at each price.',
+          'Ask which changes need your approval and what happens when the business pauses advertising.',
+          'Request a total for your quietest month, busiest month and expected year using the same scope.',
+        ],
+      },
+      {
+        heading: 'Put the fee difference in business terms',
+        body: [
+          'At $5,000 of spend the example percentage fee is $451 higher. If each additional sale contributes $200 before marketing, that provider would need to deliver the equivalent of three extra sales to cover the difference, assuming everything else stays equal.',
+          'A provider may also save you production costs or staff time. Estimate those benefits separately and ask for evidence of the extra work. What Gets Clicks uses a US$299 monthly fee for one channel, with media spend separate.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Is 15% the going rate?', 'It is an example chosen to make the comparison easy to follow. Use the actual percentage, minimum and exclusions from your quote.'],
+      ['Which option suits unpredictable spend?', 'A fixed fee makes the management bill more predictable. A percentage can fall during quieter periods if the agreement has a low minimum. Price both against your expected monthly spending pattern.'],
+      ['Does a flat fee make budget increases free?', 'A fixed management fee may stay unchanged within scope, but the extra media still costs money. Confirm any account, spend or scope limits before increasing the budget.'],
+    ],
+    sources: [sources.fees, sources.budget],
+    tool: 'booked-job-calculator',
+    channels: ['google', 'meta'],
+  },
+  {
+    category: 'compare',
+    slug: 'agency-vs-freelancer',
+    title: 'Marketing agency vs freelancer',
+    description: 'Compare an agency and a freelancer on day-to-day ownership, specialist coverage, total cost and what stays with your business.',
+    intro: 'Ask who would investigate if the website stopped sending leads on a Friday afternoon. Then ask who would fix the form, check for missed inquiries and tell you it was working again. The answers reveal more about the service than the size of the team.',
+    sections: [
+      {
+        heading: 'Match the hire to the work you have',
+        body: [
+          'A freelancer can be a strong choice when one skill is missing. A retailer with a developer and photographer might need an experienced Google Ads specialist who can work directly with both. Ask how many hours they have available and who covers planned absences.',
+          'An agency can make sense when you need several people to coordinate. For a launch involving search ads, video, landing pages and measurement, name the person accountable for each part. Check which specialists are actually included in the proposed fee.',
+          'A single specialist with trusted partners may cover more ground than a large agency selling a narrow package. Insist on meeting the person doing the work before deciding.',
+        ],
+      },
+      {
+        heading: 'Give both candidates the same brief',
+        body: [
+          'Use a short example from your own business with identifying customer details removed. For instance, “We can fit six extra installations a month. We get good calls for repairs but very few installation quotes. What would you check before asking us for more budget?”',
+        ],
+        steps: [
+          'Ask which records they need to distinguish repair leads from installation leads.',
+          'Have them name the first change they would test and what result would make them reverse it.',
+          'Request an example report with customer details removed. Look for costs, business outcomes, unresolved questions and the next decision.',
+          'Ask who handles urgent issues, who can approve spend and which skills would require a separate quote.',
+        ],
+      },
+      {
+        heading: 'Add the work you will still have to do',
+        body: [
+          'For an illustrative comparison, suppose a specialist quotes US$450 a month and needs four hours of your time. A team quotes $650 and needs one hour. If you value the time at $75 an hour, the first option uses $750 of combined resources and the second uses $725.',
+          'The cash bills are still $450 and $650. The value of your time only matters to this comparison if you can put the saved hours to good use. Add any production, software and development costs each candidate leaves out.',
+        ],
+      },
+      {
+        heading: 'Agree on the handover before the first change',
+        body: [
+          'Keep business-controlled access to your advertising accounts, website, analytics and source materials. Give each person the level of access their work requires. Check who owns commissioned files, what can be reused and how to retrieve the latest version.',
+          'Ask for a handover list covering active campaigns, budgets, tracking, unpublished work, account permissions and outstanding bills. A good test is whether someone else could safely operate the account the following morning.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Is a freelancer always less expensive?', 'Compare the same deliverables and include your own coordination time, external specialists and backup coverage. Either model can be cheaper for a particular brief.'],
+      ['Can one person handle Google Ads, Meta Ads and SEO?', 'A generalist may be a good fit for a focused account. Ask for a concrete example of their work in each area and clarify who handles specialist tasks such as site development or video production.'],
+      ['How should I judge the first review?', 'Check whether the person can show what changed, how tracking was tested, what remains uncertain and which decision requires your input. Compare the work with the original brief.'],
+    ],
+    sources: [sources.access, sources.fees, sources.seo],
+    tool: 'booked-job-calculator',
+    channels: ['google', 'meta', 'seo'],
+  },
+  {
+    category: 'compare',
+    slug: 'seo-pricing',
+    title: 'How much does SEO cost?',
+    description: 'Compare SEO audits, projects and monthly retainers, estimate implementation costs and decide how much extra business would justify the work.',
+    intro: 'What Gets Clicks prices SEO at US$299 per month as a single channel. To compare that with another quote, choose one page on your website and ask each provider what they would investigate, who would make the changes and how you would know whether the work helped.',
+    sections: [
+      {
+        heading: 'Choose a way to buy the work',
+        body: [
+          'An audit is useful when you have someone ready to implement changes but need help setting priorities. Ask for affected URLs, examples, likely impact, effort and a way to check each fix.',
+          'A project suits a defined change such as moving a store to a new platform. Agree on the pages covered, redirect checks, testing before release and who monitors the site afterward.',
+          'Ongoing work suits a business that can keep improving its website. Ask which decisions the provider will make each month, what will be published or changed and which people on your side need to contribute.',
+        ],
+      },
+      {
+        heading: 'Separate advice from implementation',
+        body: [
+          'Consider a store where a product filter creates hundreds of similar URLs. A recommendation to address duplicates is one deliverable. Deciding which filtered pages shoppers need, changing the template and checking the resulting pages are separate tasks. Get each assigned to a person.',
+        ],
+        steps: [
+          'Ask for a sample finding with the affected page, proposed fix and reason it matters.',
+          'Mark who writes, approves, uploads and tests each change. Check whether development or photography costs extra.',
+          'Agree on access to Search Console and analytics, a record of changes and a way to reverse a release if needed.',
+          'Get separate totals for the first month, an ordinary month and any one-off projects.',
+        ],
+      },
+      {
+        heading: 'Calculate the sales needed to cover the work',
+        body: [
+          'Suppose you plan for three months of service at US$299 and a separately quoted $450 developer task. The total is $1,347. At $90 contribution per extra order after product, shipping and other variable costs, 15 additional orders would cover the investment.',
+          'If 2% of comparable organic visits become orders, 15 orders would require about 750 additional visits at the same rate. A better product page might also convert existing visitors more often. Model those two effects separately so you do not count the same order twice.',
+          'Three months is a budgeting example. Search visibility can take longer to change. Compare actual incremental contribution with all costs over a period that fits the buying cycle, and include ongoing costs if you extend the project.',
+        ],
+      },
+      {
+        heading: 'Recognize a proposal worth questioning',
+        body: [
+          'Ask a provider promising a specific ranking to explain what they control. Google cautions against guaranteed first-place rankings. A proposal for a large number of pages should explain what each will help a visitor do and how factual details will be checked.',
+          'For recurring work, ask to review a small selection of changed pages alongside search queries, qualified inquiries and orders. A report showing only an overall visibility score gives you little help deciding what to fund next.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Does Google charge for organic listings?', 'Google does not charge for inclusion in ordinary organic search results. SEO fees pay for work such as research, writing, technical improvements and measurement. Check exactly which tasks your quote covers.'],
+      ['How do I compare a fixed project with a retainer?', 'Choose the same evaluation period. Add implementation, review and maintenance costs to both quotes and compare the work that will actually be live by the end of that period.'],
+      ['Should I buy a certain number of articles every month?', 'Start with the decisions customers need help making. Improving a product category or fixing a page that cannot be indexed may have a stronger business case than publishing another article.'],
+    ],
+    sources: [sources.seo, sources.starter, sources.performance, sources.spam],
+    tool: 'seo-roi-calculator',
+    channels: ['seo'],
+  },
+]

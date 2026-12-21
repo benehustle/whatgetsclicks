@@ -1,0 +1,104 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ArrowRight, ArrowUpRight, Calculator } from 'lucide-react'
+import { articles, type Article as Entry } from '@/data/articles'
+import { industries } from '@/data/industries'
+import { tools } from '@/data/tools'
+import { base, brand, meta, published } from '@/lib/seo'
+import { Callout, Faq, Intro, Schema } from './Common'
+import s from './Article.module.css'
+
+const author = brand + ' editorial team'
+const pathOf = (a: Entry) => '/' + a.category + '/' + a.slug
+const anchor = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+
+export function getArticle(category: Entry['category'], slug: string) {
+  const article = articles.find(a => a.category === category && a.slug === slug)
+  if (!article) notFound()
+  return article
+}
+
+export function articleMetadata(item: Entry) {
+  const metadata = meta(item.title, item.description, pathOf(item))
+  return { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const, publishedTime: published, authors: [author] } }
+}
+
+export default function Article({ item }: { item: Entry }) {
+  const guide = item.category === 'guides'
+  const category = guide ? 'Guides' : 'Comparisons'
+  const path = pathOf(item)
+  const tool = tools.find(t => t.slug === item.tool)!
+  const sections = item.sections.map(section => ({ ...section, id: anchor(section.heading) }))
+  const words = [item.intro, ...sections.flatMap(x => [x.heading, ...x.body, ...(x.steps || [])]), ...item.faqs.flat()].join(' ').split(/\s+/).length
+  const related = articles.filter(a => a.slug !== item.slug && a.channels.some(c => item.channels.includes(c)))
+  const readings = [
+    ...related.filter(a => a.category === 'guides'),
+    ...related.filter(a => a.category === 'compare'),
+  ].slice(0, 3)
+  const examples = item.channels.includes('seo')
+    ? ['ecommerce', 'shopify-stores', 'plumbers']
+    : ['hvac', 'contractors', 'roofers']
+  const toolUrl = '/tools/' + item.tool
+
+  return <>
+    <article className={s.story}>
+      <Schema data={{
+        '@type': 'Article', headline: item.title, description: item.description,
+        mainEntityOfPage: base + path, url: base + path, datePublished: published,
+        author: { '@type': 'Organization', name: author, url: base },
+        publisher: { '@type': 'Organization', name: brand, url: base },
+        image: base + '/brand/social.jpg', articleSection: category,
+        citation: item.sources.map(([, href]) => href),
+      }} />
+      <Intro title={item.title} text={item.intro}
+        items={[[category, '/' + item.category], [item.title, path]]}
+        art={guide ? item.channels[0] : undefined}
+        label={(guide ? 'Practical guide' : 'Comparison') + '  /  ' + Math.ceil(words / 210) + ' min read'} />
+
+      <div className="wrap">
+        <div className={s.byline}>
+          <strong>{author}</strong>
+          <time dateTime={published}>21 December 2026</time>
+        </div>
+        <div className={s.reader}>
+          <aside className={s.aside}>
+            <nav aria-label="In this article">
+              <span className="eyebrow">In this article</span>
+              <ol>{sections.map(({ id, heading }) => <li key={id}><a href={'#' + id}>{heading}</a></li>)}</ol>
+              <div className={s.shortcuts}><a href="#questions">Common questions</a><a href="#sources">Sources</a></div>
+            </nav>
+            <Link href={toolUrl} className={s.tool}>
+              <span className="eyebrow"><Calculator size={17} aria-hidden/> Free calculator</span>
+              <strong>{tool.title}<ArrowUpRight size={23} aria-hidden/></strong>
+            </Link>
+          </aside>
+          <div className={s.copy}>
+            {sections.map(({ id, heading, body, steps }) => <section id={id} key={id}>
+              <h2>{heading}</h2>
+              {body.map(p => <p key={p}>{p}</p>)}
+              {steps && <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>}
+            </section>)}
+            <div id="questions"><Faq faqs={item.faqs}/></div>
+            <section id="sources" className={s.sources}>
+              <h2>Sources</h2>
+              <p>Platform guidance comes from the sources below. The calculations use illustrative figures. Prices for What Gets Clicks are in US dollars.</p>
+              {item.sources.map(([label, href]) => <a key={href} href={href}>{label}<ArrowUpRight size={18} aria-hidden/></a>)}
+            </section>
+            <Link className="btn" href="/plan">Get my free 30-day plan <ArrowRight aria-hidden/></Link>
+          </div>
+        </div>
+      </div>
+    </article>
+    <section className={'wrap rule section ' + s.more}>
+      <div>
+        <h2>Keep reading</h2>
+        {readings.map(a => <Link key={a.slug} href={pathOf(a)}>{a.title}<ArrowUpRight aria-hidden/></Link>)}
+      </div>
+      <div>
+        <h2>Industry guides</h2>
+        {industries.filter(i => examples.includes(i.slug)).map(i => <Link key={i.slug} href={'/industries/' + i.slug}>{i.name}<ArrowUpRight aria-hidden/></Link>)}
+      </div>
+    </section>
+    <Callout />
+  </>
+}

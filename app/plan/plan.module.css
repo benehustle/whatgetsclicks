@@ -1,0 +1,147 @@
+.page, .plan {
+  color:var(--ink);
+  padding-block:clamp(2.1rem,5.2vw,5.5rem) clamp(3rem,7vw,7rem);
+}
+.builder {
+  display:grid;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(2rem,6vw,7rem);
+}
+.page :is(h1,h2,p), .plan :is(h1,h2,p) {margin:0}
+.page h1, .plan h1, .page h2, .plan h2 {
+  font-weight:900;
+  letter-spacing:-.042em;
+  overflow-wrap:anywhere;
+  line-height:.99;
+  scroll-margin-block-start:7rem;
+}
+.page h1, .plan h1 {
+  font-size:clamp(3.4rem,6.4vw,6.4rem);
+  line-height:.93;
+  margin-block:.24em;
+}
+.lead h1 span {display:block}
+.page h1 span, .plan h1 span {color:var(--orange)}
+.lead p, .bio {font-size:clamp(1.05rem,1.55vw,1.4rem);line-height:1.42;letter-spacing:-.027em;max-width:42ch}
+.lead img {display:block;width:clamp(160px,17vw,260px);height:auto;margin:2rem auto 0 3%}
+.sheet {
+  display:grid;
+  gap:1.35rem;
+  padding:clamp(1.4rem,3.25vw,3rem);
+  background:white;
+  border:2px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+  border-radius:14px;
+  min-width:0;
+}
+.sheet > * {min-width:0}
+.stepHead {display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
+.dashes {display:flex;gap:6px}
+.dashes i {height:7px;width:clamp(26px,3.8vw,65px);background:#e8e5db;border-radius:9px}
+.dashes [data-active="true"] {background:var(--orange)}
+.sheet h2 {font-size:clamp(2rem,3.2vw,3.25rem)}
+.field, .options {display:grid;gap:.55rem;border:0;padding:0;margin:0;font-size:1rem;font-weight:750;letter-spacing:-.017em;line-height:1.32}
+.field input, .field select, .options label {
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:52px;
+  color:var(--ink);
+  background:white;
+  border:1.5px solid var(--ink);
+  border-radius:7px;
+  padding:12px 14px;
+  font:inherit;
+  font-size:1rem;
+  font-weight:480;
+}
+.field select {text-overflow:ellipsis;cursor:pointer;padding-right:1.25rem}
+.field input::placeholder {color:#6d6b65}
+.field input:focus, .field select:focus, .options label:focus-within {outline:3px solid var(--ink);outline-offset:2px}
+.options legend {padding:0;margin-bottom:.55rem}
+.options label {display:flex;align-items:center;gap:12px;cursor:pointer;line-height:1.32}
+.options label[data-selected="true"] {background:var(--yellow);font-weight:720}
+.options input, .task input {accent-color:var(--ink);width:1.35rem;height:1.35rem;flex:none;cursor:pointer;margin:0}
+.controls, .minor, .saved, .links, .links a, .count {display:flex;align-items:center;gap:.55rem}
+.controls, .links {flex-wrap:wrap;gap:.7rem 1.3rem}
+.sheet .controls {justify-content:space-between}
+.sheet .controls button:last-child {margin-left:auto}
+.minor {font:inherit;font-weight:730;color:inherit;letter-spacing:-.018em;background:none;border:none;cursor:pointer;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.minor:hover, .links a:hover {text-decoration-thickness:2px}
+.sheet .minor {justify-self:start}
+.page .help, .plan .help, .field small {font-size:.87rem;line-height:1.48;color:#504d47;font-weight:470;letter-spacing:normal}
+.plan {overflow-wrap:anywhere}
+.plan h1 {font-size:clamp(2.7rem,5.7vw,6rem);max-width:19ch;line-height:.99}
+.plan .bio {max-width:none}
+.resultGrid {margin-top:2rem;display:grid;grid-template-columns:1.45fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.resultGrid > div {padding:clamp(1.35rem,2.8vw,2.65rem)}
+.focus {background:var(--yellow)}
+.progress {background:white;border-left:2px solid var(--ink);display:flex;flex-direction:column}
+.resultGrid h2, .hire h2 {font-size:clamp(2.25rem,3.65vw,3.9rem);margin:.32em 0}
+.resultGrid p + p {margin-top:.75rem}
+.resultGrid p, .hire p {line-height:1.48}
+.count {font-size:.94rem;font-weight:750;padding:1rem 0 .5rem;margin-top:auto}
+.progress progress {width:100%;height:12px;border:0;border-radius:6px;overflow:hidden;background:#e8e5db;color:var(--orange);accent-color:var(--orange)}
+.progress progress::-webkit-progress-bar {background:#e8e5db}
+.progress progress::-webkit-progress-value {background:var(--orange)}
+.progress progress::-moz-progress-bar {background:var(--orange)}
+.actions {margin-block:1.4rem 3rem}
+.actions .help {margin-top:.8rem}
+.saved {font-weight:740}
+.list {border-bottom:2px solid var(--ink)}
+.week {display:grid;grid-template-columns:1fr 2fr;gap:clamp(1rem,3.5vw,4rem);border-top:2px solid var(--ink);padding:1.7rem 0}
+.week h2 {font-size:clamp(1.8rem,2.6vw,2.85rem);margin:.38em 0;line-height:1.03}
+.task {display:flex;align-items:start;gap:.95rem;padding:1rem 0;cursor:pointer;line-height:1.55;letter-spacing:-.012em;min-height:48px}
+.task input {margin-top:.12rem}
+.task:first-child {padding-top:0}
+.task:last-child {padding-bottom:0}
+.task + .task {border-top:1px solid #c7c4ba}
+.task input:checked + span {text-decoration:line-through;text-decoration-thickness:1px;color:#585750}
+.plan .method {font-size:.95rem;line-height:1.55;margin:1.5rem 0;max-width:96ch;color:#514f48}
+.links a {font-weight:730;text-decoration:underline;text-underline-offset:4px;min-height:44px;line-height:1.35}
+.links a svg {flex:none}
+.hire {margin-top:2.8rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;background:var(--orange);border-radius:12px;padding:clamp(1.5rem,3.5vw,3.8rem)}
+.hire > div {max-width:48rem}
+.hire > a {flex-shrink:0}
+@media (max-width:850px) {
+ .builder {grid-template-columns:1fr;gap:1.6rem}
+ .lead {position:relative}
+ .lead p {max-width:50ch}
+ .lead h1 {font-size:clamp(2.55rem,8vw,4rem);max-width:73%}
+ .lead img {position:absolute;top:0;right:0;width:min(21%,125px);margin:0}
+ .progress {border-left:0;border-top:2px solid var(--ink)}
+ .resultGrid, .week {grid-template-columns:1fr}
+ .week {gap:.5rem}
+ .hire {align-items:start;flex-direction:column;gap:1.4rem}
+}
+@media (max-width:540px) {
+ .sheet {padding:1.15rem;gap:1.15rem;box-shadow:4px 4px 0 var(--ink)}
+ .controls {gap:.75rem}
+ .sheet .controls {gap:.45rem}
+ .lead img {top:1.8rem}
+ .lead h1 {font-size:10.6vw;max-width:77%;margin-block:.38em}
+ .builder {gap:1.35rem}
+ .task {gap:.8rem}
+ .actions .controls, .links {align-items:stretch;flex-direction:column}
+ .actions .controls .minor {min-height:36px}
+}
+@media print {
+ :global(body):has(.plan) :global(header),
+ :global(body):has(.plan) :global(footer),
+ :global(body):has(.plan) :global(nav),
+ .actions,.hire,.links,.progress progress {display:none!important}
+ .plan {font-size:10pt!important;width:100%!important;max-width:none!important;padding:0;margin:0}
+ .plan h1 {font-size:24pt}
+ .plan h2, .week h2 {font-size:15pt}
+ .plan p, .plan .bio, .plan .method, .plan .count {font-size:10pt;line-height:1.3}
+ .resultGrid {display:grid;grid-template-columns:1.6fr 1fr;margin:10pt 0;border:1pt solid}
+ .resultGrid > div {padding:9pt;background:white}
+ .progress {border:0;border-left:1pt solid}
+ .count {padding-top:6pt}
+ .week, .resultGrid {break-inside:avoid}
+ .week {grid-template-columns:1fr 3fr;gap:14pt;padding:9pt 0;border-top:1pt solid}
+ .task {padding:5pt 0;line-height:1.4;min-height:0;gap:6pt}
+ .task input {width:11pt;height:11pt;appearance:auto}
+ .plan .method {max-width:none;margin:.7rem 0}
+}

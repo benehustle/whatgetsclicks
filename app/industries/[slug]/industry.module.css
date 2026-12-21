@@ -1,0 +1,39 @@
+.body p + p{margin-top:1em}
+.body h3{font-size:clamp(22px,2vw,28px);margin:30px 0 14px}
+.body .introText {font-size:1.1em;line-height:1.5;letter-spacing:-.028em}
+.body .fineprint,.exclusions p,.exclusions label{font-size:16px;line-height:1.55;color:var(--muted)}
+.body .fineprint a{text-decoration:underline;text-underline-offset:3px}
+.body .num {font-size:14px;letter-spacing:.05em;font-weight:830;color:#a52e12;display:block;margin-bottom:8px}
+.sample{margin:20px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(--orange);font-size:.95em;line-height:1.5}
+.sample figcaption{font-size:13px;letter-spacing:.06em;font-weight:770;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.sample blockquote{margin:0}
+.sample strong{display:block;font-size:1.15em;letter-spacing:-.035em}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;font-size:16px;font-weight:570;line-height:1.4;margin:12px 0 20px}
+.terms span{padding:10px 0;border-bottom:1px solid #14141236}
+.exclusions{border-block:1.5px solid;margin:28px 0}
+.exclusions summary{cursor:pointer;font-weight:740;padding-block:16px;line-height:1.4}
+.exclusions[open]{padding-bottom:20px}
+.exclusions label,.exclusions textarea{display:block;width:100%;margin-top:14px}
+.exclusions textarea{padding:12px;background:transparent;border:1px solid}
+.body table{border-collapse:collapse;width:100%;margin:18px 0;font-size:.94em;line-height:1.35;font-variant-numeric:tabular-nums}
+.body th,.body td{border-bottom:1px solid #14141250;padding:15px 8px 15px 0;text-align:left}
+.body th{vertical-align:bottom;font-size:.9em;line-height:1.3;border-bottom:2px solid}
+.body td:last-child,.body th:last-child{text-align:right;font-weight:720;padding-right:0}
+.math{background:var(--yellow);padding:clamp(18px,3vw,32px);margin:22px 0;border-radius:6px}
+.math strong{display:block;font-size:clamp(28px,3.5vw,50px);font-weight:890;line-height:1.08;letter-spacing:-.06em}
+.math p{margin-top:12px;font-size:17px;line-height:1.5}
+.checks{line-height:1.44;font-size:.93em}
+.progress{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.progress button{font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.progress button:disabled{color:var(--muted);text-decoration:none}
+.checks progress{width:100%;display:block;height:10px;accent-color:var(--ink);margin:3px 0 12px}
+.checks label{display:flex;gap:16px;align-items:flex-start;cursor:pointer;border-bottom:1px solid #14141245;padding:15px 0}
+.checks input{width:22px;height:22px;flex:none;accent-color:var(--ink);cursor:pointer;margin:2px 0 0}
+.checks label:has(input:checked){color:var(--muted)}
+@media(max-width:560px){
+ .terms{grid-template-columns:1fr}
+ .body td,.body th{font-size:15px;padding-block:12px}
+ .body .introText{font-size:1em}
+ .sample{padding-left:14px}
+}
+@media print{.exclusions>*{display:block}.exclusions button,.progress button{display:none}}

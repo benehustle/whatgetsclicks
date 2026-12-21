@@ -1,0 +1,85 @@
+.article{padding-bottom:clamp(55px,8vw,106px)}
+.title{padding:clamp(24px,3.4vw,52px) 0 clamp(24px,3vw,42px)}
+.title h1{font-size:clamp(2.7rem,5.7vw,5.7rem);letter-spacing:-.068em;line-height:1.01;max-width:1080px;margin:14px 0 17px;text-wrap:balance}
+.title h1 span{color:var(--orange)}
+.title p{font-size:clamp(1.05rem,1.52vw,1.34rem);max-width:68ch;line-height:1.45;margin:0;text-wrap:pretty}
+.calc,.calc *{box-sizing:border-box}
+.calc{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fffefa;color:var(--ink);container-type:inline-size}
+.params,.output{padding:clamp(23px,3.7vw,54px);min-width:0}
+.params{display:flex;flex-direction:column;gap:19px}
+.top,.caption,.metric,.entry,.copy,.check,.reset,.more a,.guide summary{display:flex;align-items:center}
+.top,.caption,.metric,.more a,.guide summary{justify-content:space-between;gap:12px}
+.top h2,.guide h2,.more h2{font-size:clamp(1.55rem,2.48vw,2.15rem);font-weight:850;letter-spacing:-.055em;line-height:1.08;margin:0}
+.calc button,.calc select,.calc input{font:inherit}
+.calc button,.calc select,.guide summary,.check,.check input{cursor:pointer}
+.top select{border:1.5px solid var(--ink);border-radius:8px;background:var(--cream);font-size:14px;font-weight:750;padding:8px 9px;color:inherit;min-height:42px}
+.micro,.label small,.actions small{font-size:.83rem;line-height:1.42;color:#5c5c55;font-weight:450;letter-spacing:0}
+.params .micro{margin:-9px 0 1px}
+.modes{display:flex;gap:4px;border-radius:11px;background:#f1efe7;padding:4px}
+.modes button{border:none;border-radius:8px;font-size:.92rem;line-height:1.2;font-weight:700;padding:10px 6px;flex:1;min-height:42px;color:inherit;background:transparent}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.modes button[aria-pressed=false]:hover{background:#e6e3db}
+.label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;letter-spacing:-.022em;line-height:1.4}
+.entry{gap:9px;padding:0 14px;border:1.5px solid #a7a69e;border-radius:9px;background:#fff;color:#62615c}
+.entry:hover{border-color:var(--ink)}
+.entry:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.entry input{color:var(--ink);font-size:1.14rem;font-weight:650;letter-spacing:-.025em;background:transparent;width:100%;min-width:0;min-height:49px;border:none;padding:10px 0;outline:none}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.compare fieldset{border:0;min-width:0;padding:0;margin:0}
+.compare legend{font-weight:800;font-size:1.07rem;letter-spacing:-.04em;padding:0}
+.compare .label{margin-top:12px}
+.check{gap:10px;font-weight:650;font-size:.93rem}
+.check input{accent-color:var(--ink);width:19px;height:19px;margin:0}
+.params .reset{font-size:.89rem;font-weight:650;color:inherit;background:transparent;gap:8px;padding:6px 0;border:0;width:fit-content}
+.reset:hover{text-decoration:underline}
+.output{color:var(--cream);background:var(--ink);display:flex;flex-direction:column}
+.caption{color:var(--yellow);font-size:.78rem;text-transform:uppercase;letter-spacing:.085em;font-weight:775}
+.results{margin:24px 0 0;padding:0;font-variant-numeric:tabular-nums}
+.heroMetric{display:flex;flex-direction:column;gap:7px;padding:0 0 25px}
+.heroMetric dt{font-size:1rem;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.heroMetric dd{font-size:clamp(2.25rem,6.4cqw,5rem);letter-spacing:-.065em;line-height:1.03;color:var(--yellow);font-weight:850;overflow-wrap:anywhere;margin:0}
+.metric{border-top:1px solid #575750;padding:16px 0;line-height:1.34;font-size:.97rem;letter-spacing:-.02em}
+.metric dd{font-size:clamp(1rem,1.55vw,1.25rem);font-weight:750;overflow-wrap:anywhere;text-align:right;letter-spacing:-.035em;margin:0}
+.output .note{color:#d2d1c9;font-size:.93rem;line-height:1.5;margin:8px 0 0}
+.alert{font-size:1.19rem;font-weight:600;line-height:1.4;color:var(--cream);margin:32px 0;border-left:4px solid var(--orange);padding-left:16px}
+.actions{margin-top:auto;padding-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:13px 16px}
+.actions .copy{font-size:.94rem;background:var(--orange);color:var(--ink);border:none;border-radius:10px;gap:8px;font-weight:800;min-height:48px;padding:12px 17px}
+.actions .copy:hover{background:var(--yellow)}
+.actions .copy:disabled{opacity:.45;cursor:default}
+.actions small{color:#cccac2;flex:1 1 155px}
+.actions label{width:100%;font-size:.93rem}
+.actions input{border:0;padding:9px;border-radius:5px;width:100%;margin-top:6px;color:var(--ink);background:var(--cream)}
+.guide,.more{margin-top:clamp(44px,6vw,86px)}
+.guide{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);gap:clamp(38px,7vw,104px)}
+.guide h3{font-size:1.23rem;letter-spacing:-.035em;font-weight:790;margin:26px 0 8px}
+.guide p{font-size:1.03rem;line-height:1.65;margin:0}
+.guide .formula{padding:15px 0 15px 20px;border-left:4px solid var(--orange);font-weight:560;line-height:1.6;margin-top:18px}
+.guide details{border-bottom:1px solid var(--ink)}
+.guide h2+details{margin-top:12px}
+.guide summary{padding:20px 0;list-style:none;line-height:1.32;font-size:1.09rem;font-weight:720;letter-spacing:-.03em}
+.guide summary::-webkit-details-marker{display:none}
+.guide svg,.more svg{flex:none}
+.guide details[open] svg{transform:rotate(45deg)}
+.guide details p{margin-bottom:22px}
+.prompt{background:var(--yellow);margin-top:30px;padding:24px;border-radius:12px}
+.prompt h3{margin:0 0 16px;font-size:1.45rem}
+.more>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}
+.more a{font-size:clamp(1.18rem,1.75vw,1.46rem);font-weight:800;letter-spacing:-.045em;line-height:1.18;text-decoration:none;color:inherit;border-top:2px solid var(--ink);padding:21px 0}
+.more a:hover svg{color:var(--orange)}
+@media(max-width:800px){
+  .calc,.guide,.more>div{grid-template-columns:minmax(0,1fr)}
+  .more>div{gap:0}
+  .params,.output{padding:clamp(18px,5vw,36px)}
+  .heroMetric dd{font-size:clamp(2.4rem,11cqw,4.4rem)}
+  .title h1{font-size:clamp(2.3rem,9.4vw,4rem)}
+  .compare{gap:10px}
+  .compare .label{font-size:.84rem}
+  .compare .entry{padding:0 8px;gap:6px}
+  .compare input{font-size:1rem}
+  .guide p{font-size:1rem}
+  .actions{padding-top:24px}
+}
+@media(max-width:370px){
+  .compare{grid-template-columns:minmax(0,1fr);gap:22px}
+  .params .top h2{font-size:1.27rem}
+}
