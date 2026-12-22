@@ -20,6 +20,14 @@
 .copy h2,.more h2 {font-size:clamp(31px,3.2vw,47px);line-height:1.06;letter-spacing:-.042em;margin:0 0 22px}
 .copy>section,.copy>div {margin-bottom:clamp(42px,4.7vw,70px)}
 .copy p+p {margin-top:1em}
+.tableWrap {margin-top:24px;overflow-x:auto;border-block:1.5px solid var(--ink)}
+.tableWrap table {width:100%;border-collapse:collapse;text-align:left;font-size:.86em;line-height:1.42;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+.tableWrap caption {text-align:left;color:var(--muted);font-weight:650;padding:14px 0}
+.tableWrap th,.tableWrap td {padding:14px 12px;vertical-align:top;border-top:1px solid #14141238;min-width:9em}
+.tableWrap thead th {background:var(--yellow);color:var(--ink)}
+.inlineLinks {display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px;font-size:.9em;font-weight:680}
+.inlineLinks a,.byline a {text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.inlineLinks a:hover,.byline a:hover {text-decoration-color:var(--ink)}
 .copy ol {margin-top:25px}
 .copy li {display:flex;align-items:flex-start;gap:16px;font-size:.94em;line-height:1.52;padding-block:14px;border-top:1px solid #14141238}
 .copy li::before {content:counter(section);border-radius:50%;background:var(--yellow);color:var(--ink);font-size:15px;font-weight:850;width:29px;height:29px;display:grid;place-items:center;flex:none}

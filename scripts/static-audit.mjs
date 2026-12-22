@@ -12,10 +12,16 @@ const locs=path=>[...read(path+'.body').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=
 const paths=locs('/sitemap.xml').flatMap(locs)
 assert.equal(new Set(paths).size,paths.length)
 assert(!paths.includes('/get-started'))
+assert(paths.includes('/pricing.md'))
 const valid=new Set([...paths,'/get-started','/research/ads-benchmarks/data.csv'])
 const titles=new Set(),descriptions=new Set(),links=new Map()
 for(const p of paths){
  if(p==='/contact')continue // dynamic
+ if(p.endsWith('.md')){
+  const markdown=read(p+'.body').trim()
+  assert(markdown.startsWith('# ')&&markdown.includes('US$299'),p)
+  continue
+ }
  const html=read(p==='/'?'/index.html':p+'.html')
  const title=html.match(/<title>([^<]+)<\/title>/)?.[1]
  const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1]

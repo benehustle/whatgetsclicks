@@ -4,7 +4,15 @@ export type Article = {
   title: string
   description: string
   intro: string
-  sections: { heading: string; body: string[]; steps?: string[] }[]
+  datePublished?: string
+  dateModified?: string
+  sections: {
+    heading: string
+    body: string[]
+    steps?: string[]
+    table?: { caption: string; headers: string[]; rows: string[][] }
+    links?: [string, string][]
+  }[]
   faqs: [string, string][]
   sources: [string, string][]
   tool: string
@@ -535,5 +543,229 @@ export const articles: Article[] = [
     sources: [sources.seo, sources.starter, sources.performance, sources.spam],
     tool: 'seo-roi-calculator',
     channels: ['seo'],
+  },
+  {
+    category: 'compare',
+    slug: 'meta-ads-pricing',
+    datePublished: '2026-12-22',
+    title: 'How much do Meta and Facebook Ads cost?',
+    description: 'Compare Meta Ads ad spend, agency retainers and flat-fee management, see illustrative cost examples and budget Facebook and Instagram campaigns safely.',
+    intro: 'Start with two figures. How much will you pay Meta to show your ads, and how much will you pay someone to manage them? Add both before deciding what you can afford to pay for a booked job.',
+    sections: [
+      {
+        heading: 'How much does Meta Ads management cost each month?',
+        body: [
+          'What Gets Clicks charges US$299 a month to manage Meta Ads across Facebook and Instagram. Any two channels cost US$499 a month and all three cost US$699. You pay ad spend separately. To compare quotes, ask how the fee changes when you increase or reduce your advertising budget.',
+        ],
+        table: {
+          caption: 'Monthly management options, excluding ad spend',
+          headers: ['Who manages the ads?', 'How to budget', 'What to check'],
+          rows: [
+            ['Self-managed', 'Allow for staff time and software', 'Who checks lead quality and adjusts budgets?'],
+            ['Freelancer', 'Use the quoted hours and rate or project fee', 'Does the quote cover ongoing reviews?'],
+            ['Percentage-of-spend agency', 'Multiply spend by the agreed rate', 'Check minimum fees and rate bands'],
+            ['Traditional agency retainer', 'Use the monthly quote plus approved extras', 'Check creative revisions and reporting'],
+            ['What Gets Clicks flat fee', 'US$299/month for one channel, US$499/month for two or US$699/month for three', 'Meta Ads counts as one channel alongside Google Ads and SEO'],
+          ],
+        },
+        links: [['See Meta Ads inclusions', '/meta-ads-management'], ['Compare monthly plans', '/pricing']],
+      },
+      {
+        heading: 'How do Meta ad spend and management fees stay separate?',
+        body: [
+          'Pay Meta directly for advertising through your business ad account. Pay What Gets Clicks separately for campaign management. For a single Meta Ads plan, add US$299 to the amount you expect Meta to bill each month, then allow for applicable taxes and separately agreed work.',
+          'Reconcile the platform charges against the same campaign dates as the management invoice. If someone quotes a single monthly total, ask how much of it will reach Meta.',
+        ],
+        table: {
+          caption: 'Illustrative monthly cash outlay before taxes and separately agreed work',
+          headers: ['Paid to Meta', 'Management', 'Monthly total'],
+          rows: [
+            ['US$500', 'US$299', 'US$799'],
+            ['US$1,000', 'US$299', 'US$1,299'],
+            ['US$2,500', 'US$299', 'US$2,799'],
+            ['US$5,000', 'US$299', 'US$5,299'],
+          ],
+        },
+        links: [['Model your Facebook Ads budget', '/tools/facebook-ads-cost-calculator']],
+      },
+      {
+        heading: 'What extra costs belong in a Facebook and Instagram Ads budget?',
+        body: [
+          'Allow for the work needed to turn an ad response into a booking. That can include photography, video production, landing page changes, conversion tracking and staff time to follow up enquiries. What Gets Clicks tests ad copy and creative using your assets. Confirm any production or development costs separately.',
+          'Use these checks before signing a quote.',
+        ],
+        steps: [
+          'Separate the platform budget, management fee, taxes and one-off charges.',
+          'List the images and footage you already own. Ask who supplies replacements and what needs a separate quote.',
+          'Walk through the landing page or instant form. Confirm who tests tracking and fixes broken submissions.',
+          'Name the person who calls each lead and records whether the job was booked. Confirm account access and handover terms.',
+        ],
+        links: [['Compare Google Ads fees', '/compare/google-ads-management-cost'], ['Compare SEO pricing', '/compare/seo-pricing']],
+      },
+      {
+        heading: 'How do you calculate break-even Meta Ads cost per lead?',
+        body: [
+          'Multiply the contribution from a completed job by the share of leads that become paid jobs. That gives the break-even cost per lead before overheads. Compare it with total acquisition costs divided by unique leads. Set a lower target to leave room for overheads and profit.',
+          'Illustrative example. US$1,000 in ad spend plus US$299 in management comes to US$1,299 for the month. Suppose 20 leads produce four booked jobs, all completed and paid. That works out to US$64.95 per lead and US$324.75 per job.',
+          'If each job contributes US$350 after labour and materials, the break-even allowance is US$350 × 4 ÷ 20 = US$70 per lead. Only US$101 remains across all four jobs for overheads and profit. A cancelled booking would wipe out that margin.',
+        ],
+        links: [['Check cost per booked job', '/tools/booked-job-calculator'], ['Build a 30-day plan', '/plan']],
+      },
+    ],
+    faqs: [
+      ['Do Facebook and Instagram count as two channels?', 'No. Both sit within Meta Ads, so managing them together costs US$299 a month with What Gets Clicks. Ad spend is separate.'],
+      ['Is US$500 a recommended starting budget?', 'No. It is an illustrative amount. Use your job margin, booking rate and available cash to set a test limit you can afford.'],
+      ['Will my management fee rise if I increase ad spend?', 'The What Gets Clicks fee depends on how many channels you choose. Changing spend alone leaves the management fee unchanged.'],
+      ['Why is my cost per lead higher than the figure in Ads Manager?', 'Check whether you included management costs or removed duplicate and invalid enquiries. Use the same dates and lead definition before comparing the figures.'],
+    ],
+    sources: [sources.forms, sources.creative],
+    tool: 'facebook-ads-cost-calculator',
+    channels: ['meta'],
+  },
+  {
+    category: 'compare',
+    slug: 'meta-ads-vs-seo',
+    datePublished: '2026-12-22',
+    title: 'Meta Ads vs SEO: which channel fits first?',
+    description: 'Compare Meta Ads and SEO on speed, demand capture, ongoing costs and payback period, with an illustrative side-by-side example for small businesses.',
+    intro: 'A customer might discover a garden makeover in an Instagram feed, then search for a local landscaper weeks later. Which part of that decision can your business influence first?',
+    sections: [
+      {
+        heading: 'What is the main difference between Meta Ads and SEO?',
+        body: [
+          'Meta Ads puts an offer in front of people browsing Facebook and Instagram. SEO helps people find your website when they search for something you offer. Choose based on whether customers need to see the idea first or already have a specific question they want answered.',
+        ],
+        table: {
+          caption: 'How the channels work and what each requires',
+          headers: ['Decision', 'Meta Ads', 'SEO'],
+          rows: [
+            ['Demand type', 'Introduce an offer while people browse', 'Answer existing search demand'],
+            ['Speed to first enquiries', 'Enquiries can start once ads run', 'Discovery and indexing take time. Enquiries may follow later'],
+            ['What Gets Clicks fees', 'US$299/month plus ad spend', 'US$299/month alone or US$499/month for both channels together, plus Meta ad spend'],
+            ['Creative and content', 'Images, footage, copy and a response path', 'Useful pages, technical access and subject expertise'],
+            ['Compounding effect', 'Test findings can inform later campaigns. Paid delivery stops when paused', 'Useful pages can keep attracting searches as you improve the site'],
+            ['Best fit', 'A visual offer with a clear next step', 'Recurring questions about services, products or locations'],
+          ],
+        },
+        links: [['Explore Meta Ads management', '/meta-ads-management'], ['Explore SEO management', '/seo']],
+      },
+      {
+        heading: 'When should you start with Meta Ads instead of SEO?',
+        body: [
+          'Start with Meta Ads when an offer has a short selling window, customers can recognise its value in a photo or video, and your team can follow up promptly. A paid test also suits a new service that prospective customers may struggle to describe in a search.',
+          'For a garden makeover, show the finished space and explain which suburbs you serve. Ask for the suburb and preferred start date on the enquiry form. Review how many requests fit your work calendar before increasing spend.',
+        ],
+        links: [['Estimate Facebook Ads costs', '/tools/facebook-ads-cost-calculator'], ['Compare Google Ads and Meta Ads', '/compare/google-ads-vs-meta-ads']],
+      },
+      {
+        heading: 'When does SEO deliver better long-term value than Meta Ads?',
+        body: [
+          'SEO can deliver better long-term value when customers repeatedly search for the same service and a useful page can help many of them decide. The investment pays back when the cumulative contribution from additional paid jobs covers the cost of improving and maintaining those pages.',
+          'Check Search Console for queries that bring people to a general page. If customers then call to ask about drainage, access or project stages, answer those questions on the relevant service page. Track enquiries from that page through to completed work.',
+        ],
+        links: [['Estimate SEO payback', '/tools/seo-roi-calculator'], ['Compare Google Ads and SEO', '/compare/google-ads-vs-seo']],
+      },
+      {
+        heading: 'How do you compare Meta Ads and SEO on a real budget?',
+        body: [
+          'Compare six months of management fees, advertising spend and implementation costs against the contribution from jobs won over the same period. Track the month each job pays back its acquisition cost. Give later enquiries time to convert before deciding which channel earned more for the business.',
+          'Illustrative six-month budget. Assume US$1,000 a month in ad spend whenever Meta Ads runs. The totals exclude taxes and separately agreed work. Add your own production and website quotes before committing.',
+        ],
+        table: {
+          caption: 'Illustrative six-month outlay in USD',
+          headers: ['Plan', 'Management', 'Meta ad spend', 'Total'],
+          rows: [
+            ['Meta Ads alone', '6 × US$299', 'US$6,000', 'US$7,794'],
+            ['SEO alone', '6 × US$299', 'US$0', 'US$1,794'],
+            ['Both channels', '6 × US$499', 'US$6,000', 'US$8,994'],
+          ],
+        },
+        steps: [
+          'Choose one service and agree on what qualifies as an enquiry across both channels.',
+          'Tag ad links and record the first known source and landing page for each enquiry.',
+          'Match calls and forms to a single customer record so a return visit through search does not count as another job.',
+          'Each month, subtract cumulative spend from the contribution on paid jobs. Review outstanding quotes separately.',
+        ],
+        links: [['Check bundle pricing', '/pricing'], ['Plan your first month', '/plan']],
+      },
+    ],
+    faqs: [
+      ['Can I run Meta Ads while waiting for SEO work to take effect?', 'Yes. Use a separate ad budget and keep a record of page changes so you can interpret changes in enquiry quality.'],
+      ['Does paying for Meta Ads improve Google rankings?', 'Buying Meta ads does not buy organic placement on Google. You can use questions from ad responses to improve your website.'],
+      ['How much does adding SEO to Meta Ads cost?', 'Management rises from US$299 to US$499 a month with What Gets Clicks, a difference of US$200. You still pay Meta directly.'],
+      ['Is six months a guaranteed payback period?', 'No. Six months is an illustrative budgeting window. Payback depends on costs, job margins and how long customers take to book and pay.'],
+    ],
+    sources: [sources.forms, sources.creative, sources.starter, sources.performance],
+    tool: 'seo-roi-calculator',
+    channels: ['meta', 'seo'],
+  },
+  {
+    category: 'compare',
+    slug: 'in-house-marketing-vs-agency',
+    datePublished: '2026-12-22',
+    title: 'In-house marketer vs agency vs flat-fee management',
+    description: 'Compare hiring an in-house marketer, an agency retainer or a flat-fee subscription on total cost, ramp time, channel coverage and day-to-day output.',
+    intro: 'List the work waiting for someone on Monday morning. Interviewing customers, approving offers and reviewing search terms need different skills. Decide which tasks need someone inside the business every day and which you can brief to a specialist.',
+    sections: [
+      {
+        heading: 'How do in-house, agency and flat-fee marketing compare?',
+        body: [
+          'An in-house marketer can work closely with sales and operations every day. An agency retainer can bring several specialists together under an agreed brief. Flat-fee management suits a business that knows which channels it needs and can supply the assets, approvals and customer feedback to run them.',
+        ],
+        table: {
+          caption: 'Marketing responsibilities and costs, with ad spend separate in every model',
+          headers: ['Decision', 'In-house marketer', 'Traditional agency retainer', 'What Gets Clicks flat-fee subscription'],
+          rows: [
+            ['Monthly cash cost', 'Pay, payroll on-costs and tools', 'Quoted retainer plus approved extras', 'US$299 for one channel, US$499 for two or US$699 for three'],
+            ['Ramp time', 'Recruitment, notice and induction', 'Briefing, access and team scheduling', 'Scope confirmation, access and asset checks'],
+            ['Channel coverage', 'Depends on the hire’s skills', 'Depends on named specialists and scope', 'Google Ads, Meta Ads and SEO'],
+            ['Day-to-day work', 'Coordinate offers and work with sales', 'Deliver work against the agreed brief', 'Manage selected campaigns or prioritise SEO improvements'],
+            ['Management overhead', 'Supervision, training and leave cover', 'Briefing and reviewing deliverables', 'Approving budgets and sharing lead quality'],
+            ['Account ownership', 'Keep access under business email addresses', 'Confirm ownership and handover in writing', 'Your business retains ownership'],
+            ['Best fit', 'Daily cross-team decisions', 'Several specialist projects', 'Defined ongoing channel work'],
+          ],
+        },
+        links: [['Review channel services', '/services'], ['Compare management fees', '/pricing']],
+      },
+      {
+        heading: 'What is the true cost of hiring an in-house marketer?',
+        body: [
+          'Start with the salary for the role you intend to fill. Add employer payroll on-costs, recruiting, software, training and supervision. Include external help for specialist gaps and leave cover. Separate the cash needed to hire someone from the ongoing monthly cost of keeping the role productive.',
+          'Illustrative first-year budget. Take your actual annual salary offer and employer on-costs, then divide their sum by 12. Suppose you also allow US$1,200 for recruitment, US$600 for training and US$100 a month for software. Those items add (US$1,200 + US$600) ÷ 12 + US$100 = US$250 a month on average.',
+          'Add any specialist quotes and the value of supervision time. Keep the upfront invoices in the month they fall due when planning cash flow.',
+        ],
+        links: [['Compare an agency with a freelancer', '/compare/agency-vs-freelancer']],
+      },
+      {
+        heading: 'When does an agency or flat-fee subscription make more sense?',
+        body: [
+          'Choose an agency when a project needs several specialists working to one deadline and the quote covers their work. Choose flat-fee management when your team can supply existing pages and creative assets but needs someone to manage ads, review lead quality or improve organic search visibility.',
+          'Ask each provider to describe what happens when a campaign sends customers to a broken booking form. Who can diagnose the problem, who can edit the site and who approves the repair? What Gets Clicks scopes website builds, custom development, photography and video production separately.',
+        ],
+        links: [['See how management works', '/how-it-works'], ['Compare flat fees and percentage fees', '/compare/flat-fee-vs-percentage-of-ad-spend']],
+      },
+      {
+        heading: 'How do you decide which marketing model to pick first?',
+        body: [
+          'Pick the model that covers your most important recurring work at a cost your job margins can support. Compare each option over the same period, name the person responsible for decisions and check that your business can keep operating if the employee or provider leaves.',
+        ],
+        steps: [
+          'List the weekly tasks. Mark which require daily access to sales, stock or scheduling decisions.',
+          'Price the same scope for each option. Include staff time, tools, ad spend and any work outside the quote.',
+          'Divide the monthly cost by contribution per paid job and round up to find the extra jobs needed to cover it. Check capacity.',
+          'Confirm business administrator access, billing control and a handover of files, tracking and change records. Invite users individually and never send passwords.',
+        ],
+        links: [['Calculate booked job costs', '/tools/booked-job-calculator'], ['Build your first 30-day plan', '/plan']],
+      },
+    ],
+    faqs: [
+      ['Can an in-house marketer work with a flat-fee provider?', 'Yes. Your marketer can own offers and sales feedback while the provider manages selected channels. Agree who can change budgets and publish edits.'],
+      ['Does a three-channel plan include a new website?', 'No. The US$699 monthly fee covers Google Ads, Meta Ads and SEO management. Website builds and custom development are scoped separately.'],
+      ['How can I compare two very different agency quotes?', 'Give both providers the same list of tasks. Ask them to identify the person responsible, the output, the approval process and any separate charges for each task.'],
+      ['What should I have before a provider leaves?', 'Confirm you can sign in as an administrator, access billing and export reports. Collect agreed assets and outstanding tasks, then remove access that is no longer needed.'],
+    ],
+    sources: [sources.access, sources.seo],
+    tool: 'booked-job-calculator',
+    channels: ['google', 'meta', 'seo'],
   },
 ]

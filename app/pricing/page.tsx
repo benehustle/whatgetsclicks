@@ -16,5 +16,6 @@ export default function Pricing(){return <>
  ['Are website builds or shoots included?','No. We plan campaigns around your existing pages and creative assets. If you need development, photography or video production, we’ll agree on the scope and any cost separately.'],
  ['Do you guarantee a number of leads?','No. We agree on the outcome to measure, check lead quality and use the results to decide what to change next.'],
  ['How do I start?','Choose your channels and prepare a brief. You’ll see the full management fee and next steps before making a commitment. We confirm the scope and terms with you before work begins.']
- ]}/></div>
+ ]}/>
+ <p><a className="jump" href="/pricing.md">Pricing in Markdown</a> for procurement notes and AI agents.</p></div>
  <Callout title="Not sure what to pick?" label="Find your fit" text="Start with a free plan based on your customers, goals and budget." href="/plan" action="Try the planner"/></>}
