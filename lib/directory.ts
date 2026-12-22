@@ -7,6 +7,7 @@ export const directory: Entry[]=[
  {url:'/',name:'Home',group:'Site'},
  {url:'/plan',name:'Free 30-day marketing plan',group:'Plan',keywords:'personalised dashboard checklist'},
  {url:'/pricing',name:'Pricing & bundles',group:'Management',keywords:'cost fees prices'},
+ {url:'/pricing.md',name:'Pricing in Markdown (AI agents)',group:'Management',keywords:'pricing markdown llms ai'},
  {url:'/get-started',name:'Get started',group:'Management'},
  {url:'/contact',name:'Contact',group:'Site'},
  {url:'/guides',name:'All guides',group:'Learn'},

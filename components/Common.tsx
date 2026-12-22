@@ -23,7 +23,11 @@ export function Rows({rows}:{rows:string[][]}){
  return <div className="rows">{rows.map(([href,title,description])=><Link href={href} key={href}><div><h3>{title}</h3>{description&&<p>{description}</p>}</div><ArrowUpRight aria-hidden/></Link>)}</div>
 }
 export function Faq({faqs}:{faqs:[string,string][]}){
- return <div className="faq"><h2>Common questions</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}<Plus aria-hidden/></summary><p>{a}</p></details>)}</div>
+ if(!faqs.length)return null
+ return <div className="faq">
+ <Schema data={{'@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({
+  '@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}
+ }))}}/><h2>Common questions</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}<Plus aria-hidden/></summary><p>{a}</p></details>)}</div>
 }
 export function Callout({label='Get expert help',title='Want us to run it?',text='Choose Google Ads, Meta Ads or SEO. Management starts at US$299 a month. Ad spend is separate.',href='/pricing',action='See pricing'}:{label?:string,title?:string,text?:string,href?:string,action?:string}){
  return <aside className="callout"><div className="wrap"><div><span className="eyebrow">{label}</span><h2>{title}</h2><p>{text}</p></div><Link className="btn dark" href={href}>{action} <ArrowRight/></Link></div></aside>
