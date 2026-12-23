@@ -1,3 +1,4 @@
+import {industries} from '@/data/industries'
 import Link from 'next/link'
 import {ArrowRight, Download} from 'lucide-react'
 import {Intro, Rows} from '@/components/Common'
@@ -5,7 +6,7 @@ import {meta} from '@/lib/seo'
 import {codes, csv, format, leader, markets, report} from './series'
 import s from './research.module.css'
 
-export const metadata = meta('Marketing research and search trends', 'Explore the terms people use to research SEO and paid advertising across 20 business categories in four countries. Download the source figures.', '/research')
+export const metadata = meta('Marketing research and search trends', 'Explore the terms people use to research SEO and paid advertising across '+industries.length+' business categories in four countries. Download the source figures.', '/research')
 
 export default function Research() {
   return <>
@@ -14,7 +15,7 @@ export default function Research() {
       <div>
         <span className="eyebrow">Industry study · 21 December 2026</span>
         <h2>Search demand for ads and SEO</h2>
-        <p>Across 20 business categories, the leading search topic changes by country. Compare four groups of marketing queries in Google Keyword Planner.</p>
+        <p>Across {industries.length} business categories, the leading search topic changes by country. Compare four groups of marketing queries in Google Keyword Planner.</p>
         <div className="actions">
           <Link className="btn dark" href={report}>Read the study <ArrowRight /></Link>
           <a className="plainlink" href={csv} download>Download CSV <Download size={17}/></a>

@@ -11,7 +11,7 @@ export const directory: Entry[]=[
  {url:'/get-started',name:'Get started',group:'Management'},
  {url:'/contact',name:'Contact',group:'Site'},
  {url:'/guides',name:'All guides',group:'Learn'},
- {url:'/tools',name:'Free calculators',group:'Learn'},
+ {url:'/tools',name:'Free marketing tools',group:'Learn'},
  {url:'/compare',name:'Compare channels & costs',group:'Learn'},
  {url:'/industries',name:'Industry playbooks',group:'Learn'},
  {url:'/services',name:'Services',group:'Management'},

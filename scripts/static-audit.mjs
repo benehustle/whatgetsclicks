@@ -49,4 +49,31 @@ for(const p of paths){
 const reachable=new Set(['/'])
 for(let depth=0;depth<3;depth++)for(const path of [...reachable])for(const target of links.get(path)??[])reachable.add(target)
 for(const path of paths)assert(reachable.has(path),'Missing within three clicks of home: '+path)
+
+const llms=read('/llms.txt.body')
+const generator='/tools/negative-keyword-generator'
+for(const path of ['/industries/healthcare','/industries/b2b','/industries/insurance-agents',generator]){
+ const group=path.split('/')[1]
+ assert(locs('/sitemap-'+group+'.xml').includes(path),path)
+ assert(llms.includes('('+origin+path+')'),path)
+ assert(links.get('/'+group).has(path),path)
+ const html=read(path+'.html')
+ const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]))
+ const faq=schemas.find(s=>s['@type']==='FAQPage')
+ assert(faq?.mainEntity.length>=3,path)
+ for(const question of faq.mainEntity){
+  const count=question.acceptedAnswer.text.trim().split(/\s+/).length
+  assert(count>=40&&count<=60,path+' '+question.name)
+ }
+ const main=schemas.find(s=>s['@type']===(path===generator?'SoftwareApplication':'Article'))
+ assert.equal(main?.publisher?.name,'What Gets Clicks',path)
+ for(const link of ['/plan','/pricing'])assert(links.get(path).has(link),path+' -> '+link)
+ if(path===generator){
+  assert(html.match(/<title>([^<]+)<\/title>/)[1].length<=70)
+  assert(html.match(/<meta name="description" content="([^"]+)"/)[1].length<=160)
+  for(const link of ['/guides/google-ads','/tools','/tools/cpc-calculator','/tools/google-ads-budget-calculator']){
+   assert(links.get(path).has(link),link)
+  }
+ }
+}
 console.log(paths.length+' sitemap entries. Verified metadata, schema JSON, links and page depth for '+titles.size+' static pages.')
