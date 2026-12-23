@@ -1,3 +1,4 @@
+import {industries} from '@/data/industries'
 import Link from 'next/link'
 import {ArrowDown} from 'lucide-react'
 import {Crumbs, Schema} from '@/components/Common'
@@ -7,7 +8,7 @@ import Explorer from './Explorer'
 import s from '../research.module.css'
 
 const title = 'Search demand for ads and SEO by industry'
-const summary = 'Compare average monthly searches for marketing services across 20 business categories in the United States, United Kingdom, Canada and Australia.'
+const summary = 'Compare average monthly searches for marketing services across '+industries.length+' business categories in the United States, United Kingdom, Canada and Australia.'
 export const metadata = meta(title,summary,report)
 
 export default function Study(){
@@ -57,7 +58,7 @@ export default function Study(){
         <p>Missing values appear as dashes in the table and empty cells in the CSV. They do not establish zero searches. Google can group close variants, and search groups can overlap. The CSV includes group estimates for the US and combined estimates for all four markets.</p>
         <h3>What these figures can tell you</h3>
         <p>These estimates describe interest in specific marketing topics. Searchers might be owners, agencies or students. The figures cannot establish how many people want to hire an agency, what an ad costs, or how many customers a campaign will win. For planning, pair local customer keyword research with <Link href="/tools/booked-job-calculator">your own cost per booked job</Link>.</p>
-        <a className="btn dark" href={csv} download>Download all 20 rows</a>
+        <a className="btn dark" href={csv} download>Download all {industries.length} rows</a>
       </div>
     </section>
   </>

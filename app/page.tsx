@@ -23,7 +23,7 @@ export default function Home(){
  <p>Tell us what you sell, who you want to reach and what you can spend. Get a channel recommendation and four weeks of practical steps.</p>
  <Link className="btn dark" href="/plan">Build my 30-day plan <ArrowRight/></Link></div></section>
  <section className="section twocol">
- <div><span className="eyebrow">Free calculators</span><h2>What’s a lead worth?</h2><p>Work out what you can spend to win a customer. Use your own numbers and see the maths behind every result.</p><Link className="plainlink" href="/tools">All eight calculators <ArrowUpRight/></Link></div>
+ <div><span className="eyebrow">Free calculators</span><h2>What’s a lead worth?</h2><p>Work out what you can spend to win a customer. Use your own numbers and see the maths behind every result.</p><Link className="plainlink" href="/tools">All free tools <ArrowUpRight/></Link></div>
  <Rows rows={[7,0,3,5].map(i=>['/tools/'+tools[i].slug,tools[i].title])}/>
  </section>
  <section className="section rule"><Title title="Find your industry" href="/industries" action="All playbooks"/>

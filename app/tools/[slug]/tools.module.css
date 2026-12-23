@@ -83,3 +83,24 @@
   .compare{grid-template-columns:minmax(0,1fr);gap:22px}
   .params .top h2{font-size:1.27rem}
 }
+
+.calc .preset,.calc textarea{width:100%;padding:12px;border:1px solid #a7a69e;border-radius:9px;background:white;color:var(--ink);font-size:1rem;resize:vertical}
+.groups{border:0;margin:0;padding:0;min-width:0}
+.groups legend,.review summary{font-weight:750;padding:0}
+.review summary{cursor:pointer}
+.groups label,.review label{margin-top:12px}
+.groups span{margin-left:auto;font-variant-numeric:tabular-nums}
+.review div{margin:18px 0}
+.output .modes{margin-top:12px;color:var(--ink)}
+.output textarea{flex:1;min-height:200px;line-height:1.55}
+.total{margin:24px 0 12px;font-size:1.35rem;letter-spacing:-.04em}
+.reading{margin-block:48px;line-height:1.65}
+.reading h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.16;letter-spacing:-.045em;margin:36px 0 12px}
+.reading p,.reading ol{max-width:76ch}
+.reading li{margin-block:10px}
+.reading a{text-decoration:underline;text-underline-offset:3px}
+.reading :global(.faq){margin-bottom:24px}
+.scroll{overflow-x:auto;margin-block:20px}
+.scroll table{border-collapse:collapse;width:100%;min-width:650px;text-align:left}
+.scroll th,.scroll td{padding:14px;border-bottom:1px solid #aaa99e;vertical-align:top}
+.scroll thead{background:var(--ink);color:var(--cream)}

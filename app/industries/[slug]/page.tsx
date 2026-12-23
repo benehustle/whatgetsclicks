@@ -10,6 +10,21 @@ import { base, brand, meta, published } from '@/lib/seo'
 import s from '@/components/Article.module.css'
 import c from './industry.module.css'
 
+const publicationDate=(slug:string)=>['healthcare','b2b','insurance-agents'].includes(slug)?'2026-12-23':published
+const siblings:Record<string,string[]>={
+  healthcare:['dentists','therapists'], b2b:['saas','small-businesses'],
+  'insurance-agents':['real-estate','law-firms'], dentists:['healthcare','med-spas'],
+  saas:['b2b','ecommerce'], 'real-estate':['insurance-agents','contractors'],
+  'law-firms':['insurance-agents','b2b'], 'med-spas':['healthcare','chiropractors'],
+  therapists:['healthcare','local-businesses'], chiropractors:['healthcare','therapists'],
+  contractors:['roofers','electricians'], roofers:['contractors','hvac'],
+  plumbers:['hvac','electricians'], electricians:['plumbers','contractors'],
+  hvac:['plumbers','roofers'], 'moving-companies':['real-estate','local-businesses'],
+  'car-dealerships':['insurance-agents','local-businesses'],
+  restaurants:['hotels','local-businesses'], hotels:['restaurants','real-estate'],
+  ecommerce:['shopify-stores','saas'], 'shopify-stores':['ecommerce','small-businesses'],
+  'local-businesses':['small-businesses','restaurants'], 'small-businesses':['local-businesses','b2b']
+}
 const playbooks = {...first, ...second}
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
@@ -21,7 +36,7 @@ const contents = [
   ['test','First experiment'], ['demand','Marketing search data']
 ]
 const research='/research/ads-benchmarks'
-const references = [
+const commonReferences = [
   ['Google Ads · Keyword Planner metrics','https://support.google.com/google-ads/answer/3022575?hl=en'],
   ['Google Ads · Negative keywords','https://support.google.com/google-ads/answer/2453972?hl=en'],
   ['Google Search Central · SEO starter guide','https://developers.google.com/search/docs/fundamentals/seo-starter-guide']
@@ -30,7 +45,7 @@ function lookup(slug:string) {
   const item=industries.find(i=>i.slug===slug)
   const book=playbooks[slug]
   if (!item || !book) notFound()
-  const name = ['saas','shopify-stores','hvac'].includes(slug) ? item.name : item.name.toLowerCase()
+  const name = ['b2b','saas','shopify-stores','hvac'].includes(slug) ? item.name : item.name.toLowerCase()
   const title = 'Google Ads, Meta Ads and SEO for '+name
   const path = '/industries/'+slug
   const description = 'A marketing playbook for '+name+' with search terms, sample ads, a worked budget, a landing page checklist and a first campaign experiment.'
@@ -38,9 +53,10 @@ function lookup(slug:string) {
 }
 
 export async function generateMetadata({params}:Props) {
-  const {title, description, path} = lookup((await params).slug)
+  const {slug}=await params
+  const {title, description, path} = lookup(slug)
   const m=meta(title,description,path)
-  return {...m,openGraph:{...m.openGraph,type:'article' as const,publishedTime:published,authors:[brand]}}
+  return {...m,openGraph:{...m.openGraph,type:'article' as const,publishedTime:publicationDate(slug),authors:[brand]}}
 }
 
 function CopyBlock({text}:{text:string}) {
@@ -81,6 +97,13 @@ function Budget({scenario,slug}:{scenario:number[],slug:string}) {
 export default async function Industry({params}:Props) {
   const {slug}=await params
   const {book:b,item,title,path,description}=lookup(slug)
+  const references=[...commonReferences]
+  if(slug==='healthcare'||slug==='insurance-agents'){
+    references.push(['Meta · Advertising standards','https://eventsmanager.facebook.com/business/learn/lessons/advertising-standards-best-practices'])
+  }
+  if(slug==='b2b') references.push(['Google Ads · Enhanced conversions for leads','https://support.google.com/google-ads/answer/11021502?hl=en'])
+  const related=siblings[slug] ?? ['local-businesses','small-businesses']
+  const date=publicationDate(slug)
   const plan='/plan?industry='+slug
   const words=Object.values(b).flat(2).join(' ').split(/\s+/).length
   const org={'@type':'Organization','@id':base+'/#org',name:brand,url:base}
@@ -89,12 +112,12 @@ export default async function Industry({params}:Props) {
   return <>
     <article className={s.story}>
       <Schema data={{'@type':'Article',headline:title,description,url:base+path,mainEntityOfPage:base+path,
-        datePublished:published,author:org,publisher:org,image:base+'/brand/social.jpg',articleSection:'Industry playbooks',
+        datePublished:date,author:org,publisher:org,image:base+'/brand/social.jpg',articleSection:'Industry playbooks',
         citation:[base+research,...references.map(([,url])=>url)]}}/>
       <Intro title={title} text={lead} label={'Industry playbook  /  '+Math.ceil((words+300)/210)+' min read'}
         items={[[ 'Industry playbooks','/industries' ],[item.name,path]]}/>
       <div className="wrap">
-        <div className={s.byline}><strong>{brand} editorial team</strong><time dateTime={published}>21 December 2026</time></div>
+        <div className={s.byline}><strong>{brand} editorial team</strong><time dateTime={date}>{date.slice(-2)} December 2026</time></div>
         <div className={s.reader}>
           <aside className={s.aside}>
             <nav aria-label="In this playbook">
@@ -112,13 +135,14 @@ export default async function Industry({params}:Props) {
               <h3>Search terms to explore</h3>
               <div className={c.terms}>{b.keywords.map(term=><span key={term}>{term}</span>)}</div>
               <Exclusions terms={b.negatives}/>
+              <Link href="/tools/negative-keyword-generator">Build a negative keyword list for your campaign</Link>
               <h3>Example search ads</h3>
               <Example text={b.ads[0]} label="Search ad 01"/><Example text={b.ads[1]} label="Search ad 02"/>
             </section>
             <section id="meta-ads"><h2>Meta Ads</h2><CopyBlock text={b.meta}/>
               <Example text={b.ads[2]} label="Example opening for Facebook or Instagram"/>
             </section>
-            <section id="seo"><h2>Search engine optimization</h2><CopyBlock text={b.seo}/></section>
+            <section id="seo"><h2>Search engine optimisation</h2><CopyBlock text={b.seo}/></section>
             <Budget slug={slug} scenario={b.scenario}/>
             <section id="checklist"><h2>Landing page checklist</h2><CampaignChecklist key={slug} items={b.checklist}/></section>
             <section id="test"><h2>Your first experiment</h2><CopyBlock text={b.test}/></section>
@@ -143,11 +167,15 @@ export default async function Industry({params}:Props) {
         </div>
       </div>
     </article>
-    <section className={'wrap rule section '+s.more}>
+    <section className={'wrap rule section '+s.more+' '+c.links}>
       <div><h2>Channel guides</h2>{[['google-ads','Google Ads'],['meta-ads','Meta Ads'],['seo','SEO']].map(([id,label])=><Link key={id} href={'/guides/'+id}>{label}<ArrowUpRight aria-hidden/></Link>)}</div>
       <div><h2>Useful next steps</h2>
         <Link href="/compare/google-ads-vs-meta-ads">Compare Google Ads and Meta Ads<ArrowUpRight aria-hidden/></Link>
         <Link href="/tools/conversion-rate-calculator">Calculate your conversion rate<ArrowUpRight aria-hidden/></Link>
+        <Link href="/pricing">Compare management fees<ArrowUpRight aria-hidden/></Link>
+      </div>
+      <div><h2>Related playbooks</h2>
+        {related.map(key=><Link key={key} href={'/industries/'+key}>{industries.find(i=>i.slug===key)!.name}<ArrowUpRight aria-hidden/></Link>)}
         <Link href="/industries">All industry playbooks<ArrowUpRight aria-hidden/></Link>
       </div>
     </section>

@@ -37,3 +37,4 @@
  .sample{padding-left:14px}
 }
 @media print{.exclusions>*{display:block}.exclusions button,.progress button{display:none}}
+@media(min-width:960px){.links.links{grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}}

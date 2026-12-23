@@ -3,7 +3,7 @@ import {industries} from '@/data/industries'
 import Link from 'next/link'
 import {useState} from 'react'
 import {ArrowUpRight,Search} from 'lucide-react'
-const tags:Record<string,string>={'law-firms':'attorneys lawyers legal','real-estate':'realtor property','med-spas':'aesthetic beauty medical',ecommerce:'online store e-commerce',hvac:'air conditioning heating cooling','moving-companies':'movers removals',contractors:'construction building renovations',therapists:'counselor psychology',restaurants:'cafes food',saas:'software b2b','car-dealerships':'auto vehicles','local-businesses':'bike repairs','small-businesses':'print design',electricians:'electrical',roofers:'roofing',plumbers:'plumbing',dentists:'dental'}
+const tags:Record<string,string>={healthcare:'medical doctor GP patient',b2b:'business to business enterprise','insurance-agents':'brokers policies cover','law-firms':'attorneys lawyers legal','real-estate':'realtor property','med-spas':'aesthetic beauty medical',ecommerce:'online store e-commerce',hvac:'air conditioning heating cooling','moving-companies':'movers removals',contractors:'construction building renovations',therapists:'counselor psychology',restaurants:'cafes food',saas:'software b2b','car-dealerships':'auto vehicles','local-businesses':'bike repairs','small-businesses':'print design',electricians:'electrical',roofers:'roofing',plumbers:'plumbing',dentists:'dental'}
 const sorted=industries.slice().sort((a,b)=>a.name.localeCompare(b.name,'en'))
 export default function Directory(){
  const [q,set]=useState('')

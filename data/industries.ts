@@ -280,5 +280,47 @@ export const industries = [
     "uk": 220,
     "ca": 180,
     "au": 180
+  },
+  {
+    "slug": "healthcare",
+    "name": "Healthcare clinics",
+    "volume": [
+      70,
+      260,
+      480,
+      null
+    ],
+    "us": 810,
+    "uk": 100,
+    "ca": 80,
+    "au": 100
+  },
+  {
+    "slug": "b2b",
+    "name": "B2B companies",
+    "volume": [
+      110,
+      320,
+      170,
+      20
+    ],
+    "us": 620,
+    "uk": 130,
+    "ca": 120,
+    "au": 80
+  },
+  {
+    "slug": "insurance-agents",
+    "name": "Insurance agents",
+    "volume": [
+      20,
+      480,
+      50,
+      null
+    ],
+    "us": 550,
+    "uk": 160,
+    "ca": 70,
+    "au": 30
   }
 ]

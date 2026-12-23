@@ -2,6 +2,8 @@ import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {ArrowUpRight,ArrowRight,Plus} from 'lucide-react'
 import {tools} from '@/data/tools'
+import NegativeKeywords from '@/components/NegativeKeywords'
+import NegativeGuide from './NegativeGuide'
 import Calculator from '@/components/Calculator'
 import {Crumbs} from '@/components/Common'
 import {meta,base,brand} from '@/lib/seo'
@@ -36,6 +38,10 @@ export default async function ToolPage({params}:Props){
       <h1>{tool.title}<span>.</span></h1>
       <p>{tool.description}</p>
     </header>
+    {slug==='negative-keyword-generator'?<>
+      <NegativeKeywords/>
+      <NegativeGuide tool={tool}/>
+    </>:<>
     <Calculator slug={slug}/>
     <div className={s.guide}>
       <div>
@@ -57,6 +63,7 @@ export default async function ToolPage({params}:Props){
         </div>
       </div>
     </div>
+    </>}
     <section className={s.more}>
       <h2>Related tools</h2>
       <div>{tool.related.map(key=>{

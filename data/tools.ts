@@ -95,5 +95,19 @@ export const tools:Tool[]=[
     tip:'For the US$499 Google Ads and Meta Ads bundle, you can allocate US$249.50 to each channel. Count each customer once and attribute each booking to a single source. Allow enough time for recent leads to book.',
     faq:[['Why does the platform with cheaper leads cost more per job?','A smaller share of those enquiries may book. Follow-up speed, service area and customer intent can all change the outcome.'],['Does a lower cost per job mean higher profit?','Job size, cancellations and direct delivery costs also matter. Compare the expected gross profit from a booking with its acquisition cost.']],
     related:[lead,google,meta]
+  },
+  {
+    slug:'negative-keyword-generator',title:'Negative keyword list generator',
+    description:'Build a Google Ads negative keyword list by industry. Review suggested exclusions, choose broad, phrase or exact match, then copy or download your list.',
+    fields:[],
+    formula:'A Google Ads negative keyword list is a reusable set of search terms that can prevent your ads from appearing. Attach a shared list to campaigns that need the same exclusions. For example, several plumbing campaigns could exclude recruitment searches while a separate hiring campaign stays eligible.',
+    example:'Negative broad match blocks searches containing every specified word in any order. Negative phrase match requires the words together in the same order. Negative exact match blocks only the complete search with no extra words. Negative keywords do not automatically cover every close variant, so check singular and plural forms separately.',
+    tip:'Test each proposed exclusion against searches that have generated worthwhile sales or enquiries. Start with exact negatives for ambiguous queries and reserve shared lists for terms that are irrelevant across every attached campaign. A phrase like “free” could block “free roof repair quote” and lose a paying customer.',
+    faq:[
+      ['How do I add the generated list to Google Ads?', 'Copy the preview or open the TXT file and paste its contents into a new negative keyword list in the Google Ads shared library. Give the list a descriptive name, save it and apply it to selected campaigns. For CSV review, use the Keyword column without its heading.'],
+      ['Should I exclude competitor names and reviews?', 'Exclude a competitor name only when the search conflicts with your campaign goal. Someone comparing providers or reading reviews may be close to buying. Inspect the actual query and sales outcome first, then consider excluding a specific support or login search while keeping comparison searches eligible.'],
+      ['Do I need both singular and plural negative keywords?', 'Add both forms when each would attract unwanted traffic. For example, a negative for “job” can leave “jobs” eligible. Check the Search terms report for related words and synonyms too. Review each variation separately because a small wording change can also signal a different buying intention.']
+    ],
+    related:[cpc,google,lead]
   }
 ]
