@@ -382,4 +382,69 @@ export const second: Record<string, Playbook> = {
     test: "Run two versions of a home quote form. Offer a choice of callback windows on one and a general callback request on the other. Keep staffing and follow-up attempts comparable. Tally successful conversations, quotes issued and policies bound for each group. Wait for the relevant renewal dates before deciding whether a higher cost per form was worthwhile.",
     scenario: [2400, 20, 10]
   },
+  accountants: {
+    intro: "Choose the kind of engagement you want on the books after tax season ends. A personal return, a monthly bookkeeping agreement and a corporate advisory engagement compete for different hours in the practice. Ask the partner responsible for each service how many new files the team can open before the next deadline. Map the work that follows the first meeting, including records collection, software migration and senior review. A recurring client can have a high lifetime value, but a year of unreconciled accounts can absorb much of the first year’s margin. Estimate the contribution from ongoing work separately from the initial clean-up fee.",
+    google: "Separate business advisory searches from individual tax returns at campaign level. A director searching for ‘tax planning accountant for construction company’ should land on a partner profile with a planning agenda. Someone comparing cheap individual returns needs a clear scope and fee if the practice accepts that work. Review bargain searches in the advisory campaign before excluding phrases such as ‘free personal tax return’. Keep ‘tax’ available for business owners. Organise bookkeeping searches by the reporting obligations you actually handle, such as BAS preparation in Australia or VAT returns in the UK. Ahead of seasonal tax deadlines, change the booking message as soon as the last realistic intake date passes. Offer a later review only where it makes sense.",
+    meta: "Give a prospective client a useful way to assess the firm’s judgement. Film a partner explaining how a profitable business can still struggle to meet its next payroll. Show a fictional cash flow calendar with invoice dates, payroll and tax payments clearly marked. Offer a blank calendar with a guide to using it at the next directors’ meeting. Ask downloaders which decision they are preparing for and invite interested owners to a planning session. Track the journey from download to attended meeting to signed engagement. Keep financial records and tax identifiers out of social lead forms.",
+    seo: "Create separate service pages for tax advisory, small-business bookkeeping, self-managed super fund (SMSF) accounting and corporate advisory where offered. Explain who prepares the accounts, who reviews them and which matters require a referral. Connect each page to the local office and the professionals who deliver that service. Display current CPA or CA credentials and Chartered Accountant badges only where authorised, with a way to verify membership. Add AccountingService structured data matching the visible office details. For an industry niche such as dental practices, explain how the team reconciles practitioner payments and equipment finance. Link that explanation to the bookkeeping service and a named adviser.",
+    keywords: ["business tax adviser near me", "monthly bookkeeping for dental practices", "BAS preparation accountant", "VAT returns for small companies", "SMSF annual accounts accountant", "corporate advisory for family businesses", "change accountant during financial year"],
+    negatives: ["accounting graduate jobs", "CPA exam dates", "CA practice papers", "bookkeeping apprenticeship", "trainee accountant salary", "accounting degree online", "free ledger template", "debit credit quiz", "accounting textbook PDF", "tax calculator download", "free personal tax return", "DIY tax return software", "student tax refund app", "bookkeeping course fees", "accounting internship", "CPA study notes", "chart of accounts spreadsheet"],
+    ads: [
+      "Business Tax Planning — Meet a local adviser to review planned purchases, cash commitments and your next reporting deadline.",
+      "Changing Bookkeepers? — Tell us which software you use and when the books were last reconciled. Request a handover review.",
+      "Why is payroll tight in a profitable month? Follow a partner through a sample cash flow calendar and download a blank copy for your next meeting."
+    ],
+    checklist: [
+      "Identify the entity types and reporting jurisdictions the office supports.",
+      "Route individual returns and company directors to separate booking options.",
+      "List the work included in monthly bookkeeping and the items quoted separately.",
+      "Show the next intake window beside each deadline-sensitive service.",
+      "Name the reviewing accountant and link to verifiable professional credentials.",
+      "Explain how to transfer records from a previous practice.",
+      "Tell prospects whether the introductory appointment carries a fee.",
+      "Ask for the accounting platform and last reconciled period without requesting passwords.",
+      "Direct document transfers to a secure client portal after onboarding."
+    ],
+    faqs: [
+      ["How can accountants attract advisory clients instead of cheap tax returns?", "Give business advisory its own search budget and booking page. Describe a decision the director needs to make, such as funding an expansion, and explain what the meeting will cover. Review personal return searches separately and exclude specific bargain phrases only where they waste advisory spend."],
+      ["When should a practice advertise before a tax deadline?", "Count backwards from the filing date using the time your team needs to obtain records, resolve queries and review the work. Set an intake cut-off for new clients. Once those appointments fill, update the ads and calendar to promote the next available service window."],
+      ["How much can a firm spend to win a bookkeeping client?", "Estimate the fees you expect to collect over a conservative retention period. Deduct onboarding, software, routine processing and partner review costs, then reserve the profit you require. Multiply the remaining acquisition allowance by your meeting-to-client close rate to set a ceiling per attended consultation."],
+      ["Should SMSF accounting have its own landing page?", "A dedicated page helps trustees identify which records to prepare and who will handle the annual accounts. Describe the scope of administration, explain how audit arrangements work and distinguish accounting services from financial advice. Include the relevant team credentials and a clear route to an initial conversation."]
+    ],
+    test: "Offer the same bookkeeping consultation through two booking forms. On one, ask which month the prospect last reconciled. On the other, ask what prompted the change of accountant. Have the reviewer record how often the first conversation produced enough detail to scope the work. Compare signed engagements and estimated catch-up hours once proposals have been answered.",
+    scenario: [1800, 12, 8]
+  },
+  'cleaning-companies': {
+    intro: "An empty fortnightly slot between two regular homes is a different opportunity from a vacant evening shift in an office block. Mark the gaps on a crew map before buying ads. For recurring domestic cleans, look for neighbours who can take the same weekday. For commercial contracts, check access hours, supervision and equipment storage. Keep end-of-lease and move-out cleans on a separate calendar with room for key collection and a return visit. Judge a booking by what is left after wages, supplies, parking and travel to the next property.",
+    google: "Pair a suburb with the service the customer wants. A search for ‘fortnightly house cleaner Marrickville’ needs a postcode check and available days. A facilities manager searching for ‘after hours office cleaning Sydney CBD’ needs a site inspection and a written specification. Give those campaigns separate budgets and quote forms. Route move-out searches to a date check that asks whether the property will be empty and when the agent needs the keys. Read rejected quotes with the dispatcher each week. If a suburb produces good enquiries but no viable routes, narrow the area or advertise a specific day when another crew is nearby.",
+    meta: "Show the work behind a recurring booking offer. With permission, photograph the same shower screen before and after a clean from the same angle in the same light. Remove reflections that identify residents and keep personal belongings out of frame. Explain which tasks belong to the initial deep clean and which repeat on each maintenance visit. Offer a regular weekday slot in a suburb the crew already serves. Follow the first booking through to the second completed visit. A separate commercial video could walk an office manager through the supervisor’s closing inspection without showing security codes or confidential desks.",
+    seo: "Build suburb service pages around practical details such as apartment loading zones, lift bookings, regular route days and the types of homes the crew can service. Link each suburb to the relevant domestic, office or end-of-lease checklist. Use LocalBusiness structured data or a more specific type such as HomeAndConstructionBusiness where it accurately describes the operation. Keep service areas consistent with the Google Business Profile and avoid publishing invented branches. Upload current photos of the crew’s work with permission. Invite customers to leave honest reviews after a completed clean and respond without revealing addresses or access arrangements.",
+    keywords: ["fortnightly house cleaner Marrickville", "weekly apartment cleaning near me", "office cleaning contract Sydney CBD", "commercial cleaners after hours", "end of lease clean Newtown", "move out cleaning quote", "regular domestic cleaner near me"],
+    negatives: ["cleaning jobs near me", "office cleaner vacancies", "housekeeper hourly wage", "cleaning franchise for sale", "carpet machine hire", "steam cleaner rental", "vacuum spare parts", "mop bucket wholesale", "cleaning supplies distributor", "homemade oven cleaner", "how to remove limescale", "printable chore chart", "cleaning roster template", "pressure washer repair", "cleaning certificate course", "laundromat near me", "car detailing kit"],
+    ads: [
+      "Regular Home Cleaning — Check your suburb for a weekly or fortnightly visit. Compare the first clean with ongoing maintenance.",
+      "Office Cleaning Quotes — Arrange a walkthrough to agree on access hours, shared areas and a written cleaning schedule.",
+      "What changes after the first deep clean? Swipe through the shower before and after, then check which weekday we visit your street."
+    ],
+    checklist: [
+      "Let visitors choose a home, office or move-out quote before entering details.",
+      "Check postcode coverage before offering appointment times.",
+      "Show which tasks repeat weekly and which rotate across visits.",
+      "Collect bedrooms, bathrooms and preferred frequency for homes.",
+      "Ask office managers about floor area, washrooms, occupancy and access hours.",
+      "Confirm the vacancy date and key handover time for end-of-lease work.",
+      "List extras such as oven interiors, carpet treatment and balcony glass.",
+      "Explain who brings supplies and how parking charges are handled.",
+      "Show how to reschedule a recurring visit or report a missed task.",
+      "Keep alarm codes and lockbox details off the public quote form."
+    ],
+    faqs: [
+      ["How do I advertise recurring cleans in just one suburb?", "Start with the weekday your crew already visits that suburb. Show the available frequency in the ad and confirm postcode coverage before taking a booking. Track the second completed visit and the travel time between homes to see whether the new customer fits the route."],
+      ["Should office cleaning and house cleaning share a quote form?", "Use a short service selector followed by different questions. A household can usually describe the rooms, pets and preferred frequency. An office manager may need to organise a walkthrough, confirm building access and supply a cleaning specification before your team can price the contract accurately."],
+      ["What should an end-of-lease cleaning ad promise?", "Describe the rooms and tasks covered, the extras tenants can request and how you handle an agent’s follow-up inspection. Confirm that the clean can finish before key handover. Avoid promising a full bond refund because the tenancy outcome also depends on factors outside the cleaner’s control."],
+      ["How do I compare the cost of regular and one-off bookings?", "Divide advertising spend for each service by completed first visits. For regular customers, add the margin from repeat visits over the same observation period. Deduct travel, products, crew time and any return visits from both groups before deciding which booking type deserves more budget."]
+    ],
+    test: "Compare a suburb ad offering a particular route day with one inviting households to choose a day. Give both groups the same maintenance checklist and booking terms. Log declined times as well as confirmed visits. After a full repeat cycle, compare contribution per paid crew hour including the drive between stops.",
+    scenario: [1200, 6, 12]
+  },
 };

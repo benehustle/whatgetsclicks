@@ -52,7 +52,11 @@ for(const path of paths)assert(reachable.has(path),'Missing within three clicks 
 
 const llms=read('/llms.txt.body')
 const generator='/tools/negative-keyword-generator'
-for(const path of ['/industries/healthcare','/industries/b2b','/industries/insurance-agents',generator]){
+for(const path of [
+ '/industries/healthcare','/industries/b2b','/industries/insurance-agents',generator,
+ '/guides/how-much-does-google-ads-cost','/guides/how-much-do-facebook-ads-cost',
+ '/industries/accountants','/industries/cleaning-companies'
+]){
  const group=path.split('/')[1]
  assert(locs('/sitemap-'+group+'.xml').includes(path),path)
  assert(llms.includes('('+origin+path+')'),path)
