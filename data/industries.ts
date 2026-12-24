@@ -322,5 +322,33 @@ export const industries = [
     "uk": 160,
     "ca": 70,
     "au": 30
+  },
+  {
+    "slug": "accountants",
+    "name": "Accountants & CPAs",
+    "volume": [
+      30,
+      170,
+      140,
+      null
+    ],
+    "us": 340,
+    "uk": 190,
+    "ca": 30,
+    "au": 160
+  },
+  {
+    "slug": "cleaning-companies",
+    "name": "Cleaning companies",
+    "volume": [
+      50,
+      170,
+      110,
+      10
+    ],
+    "us": 340,
+    "uk": 60,
+    "ca": 60,
+    "au": 80
   }
 ]

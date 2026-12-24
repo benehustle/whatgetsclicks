@@ -10,16 +10,19 @@ import { base, brand, meta, published } from '@/lib/seo'
 import s from '@/components/Article.module.css'
 import c from './industry.module.css'
 
-const publicationDate=(slug:string)=>['healthcare','b2b','insurance-agents'].includes(slug)?'2026-12-23':published
+const publicationDate=(slug:string)=>
+  ['accountants','cleaning-companies'].includes(slug)?'2026-12-24':
+  ['healthcare','b2b','insurance-agents'].includes(slug)?'2026-12-23':published
 const siblings:Record<string,string[]>={
+  accountants:['law-firms','b2b'], 'cleaning-companies':['local-businesses','moving-companies'],
   healthcare:['dentists','therapists'], b2b:['saas','small-businesses'],
   'insurance-agents':['real-estate','law-firms'], dentists:['healthcare','med-spas'],
   saas:['b2b','ecommerce'], 'real-estate':['insurance-agents','contractors'],
-  'law-firms':['insurance-agents','b2b'], 'med-spas':['healthcare','chiropractors'],
+  'law-firms':['insurance-agents','b2b','accountants'], 'med-spas':['healthcare','chiropractors'],
   therapists:['healthcare','local-businesses'], chiropractors:['healthcare','therapists'],
   contractors:['roofers','electricians'], roofers:['contractors','hvac'],
   plumbers:['hvac','electricians'], electricians:['plumbers','contractors'],
-  hvac:['plumbers','roofers'], 'moving-companies':['real-estate','local-businesses'],
+  hvac:['plumbers','roofers'], 'moving-companies':['real-estate','local-businesses','cleaning-companies'],
   'car-dealerships':['insurance-agents','local-businesses'],
   restaurants:['hotels','local-businesses'], hotels:['restaurants','real-estate'],
   ecommerce:['shopify-stores','saas'], 'shopify-stores':['ecommerce','small-businesses'],
@@ -45,7 +48,7 @@ function lookup(slug:string) {
   const item=industries.find(i=>i.slug===slug)
   const book=playbooks[slug]
   if (!item || !book) notFound()
-  const name = ['b2b','saas','shopify-stores','hvac'].includes(slug) ? item.name : item.name.toLowerCase()
+  const name = ['b2b','saas','shopify-stores','hvac','accountants'].includes(slug) ? item.name : item.name.toLowerCase()
   const title = 'Google Ads, Meta Ads and SEO for '+name
   const path = '/industries/'+slug
   const description = 'A marketing playbook for '+name+' with search terms, sample ads, a worked budget, a landing page checklist and a first campaign experiment.'
@@ -78,11 +81,11 @@ function Budget({scenario,slug}:{scenario:number[],slug:string}) {
   const clicks=spend/cpc
   const outcomes=clicks*rate/100
   const action=['ecommerce','shopify-stores'].includes(slug)?'order':
-    ['restaurants','hotels'].includes(slug)?'reservation':slug==='saas'?'trial signup':'inquiry'
-  const plural=action==='inquiry'?'inquiries':action+'s'
+    ['restaurants','hotels'].includes(slug)?'reservation':slug==='saas'?'trial signup':'enquiry'
+  const plural=action==='enquiry'?'enquiries':action+'s'
   return <section id="budget">
     <h2>What could {usd(spend)} buy?</h2>
-    <p>Suppose you spend {usd(spend)} on ads in a month, pay {usd(cpc)} per click and turn {rate}% of clicks into {plural}. These are hypothetical inputs. Actual costs and conversion rates depend on your market and offer.</p>
+    <p>Suppose you spend {usd(spend)} on ads in a month, pay {usd(cpc)} per click and turn {rate}% of clicks into {plural}. These inputs are illustrative. Actual costs and conversion rates depend on your market and offer.</p>
     <div className={c.math}>
       <strong>{usd(spend/outcomes)} per {action}</strong>
       <p>{usd(spend)} ÷ {usd(cpc)} = {format(clicks)} clicks<br/>

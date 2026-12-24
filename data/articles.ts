@@ -241,6 +241,136 @@ export const articles: Article[] = [
     channels: ['seo'],
   },
   {
+    category: 'guides',
+    slug: 'how-much-does-google-ads-cost',
+    title: 'How much does Google Ads cost?',
+    description: 'Estimate Google Ads spend from clicks and job margins. Compare percentage fees with flat US$299/month management and calculate your break-even CPC.',
+    datePublished: '2026-12-24',
+    dateModified: '2026-12-24',
+    tool: 'google-ads-budget-calculator',
+    channels: ['google'],
+    intro: 'Google Ads costs you the spend you pay directly to Google, plus any management and production fees. What Gets Clicks charges US$299/month to manage Google Ads alone. To decide how much to put into clicks, start with the jobs you can deliver this month.',
+    sections: [
+      {
+        heading: 'What determines your monthly Google Ads cost?',
+        body: [
+          'For a Search campaign billed per click, monthly ad spend equals the number of clicks multiplied by the average cost per click (CPC). Your average daily budget sets spending limits. Competition in your industry, the search itself, your bid and ad quality influence the auction price.',
+          'For most campaigns, Google can charge up to twice the average daily budget on a busy day. With an unchanged budget for a full month, the usual monthly limit is 30.4 times the daily setting. Add the limits across campaigns to check your total exposure.',
+          'Quality Score helps diagnose expected click-through rate, ad relevance and landing page experience. The score itself is not an auction input. If a boiler repair search leads to a catalogue of new boilers, try sending that traffic to a repair booking page.',
+        ],
+      },
+      {
+        heading: 'How much should a small business budget for Google Ads?',
+        body: [
+          'Set a monthly budget by multiplying the number of new jobs you can handle by the amount you can afford to spend winning each one. Subtract management and other fixed campaign costs. The remainder is your ad spend ceiling, even if competitors can afford to bid more.',
+          'The illustrative agency quote below charges 15% of ad spend with no minimum. It demonstrates a percentage fee structure and is not a market average. At the Starter level the percentage fee costs less. At Growth and Scale the flat fee costs less. Compare what each quote includes.',
+        ],
+        table: {
+          caption: 'Illustrative monthly Google Ads budgets in USD, including management in both totals',
+          headers: ['Tier', 'Paid to Google', 'What Gets Clicks fee', 'Flat fee total', 'Example 15% fee', 'Percentage total'],
+          rows: [
+            ['Starter', 'US$1,000', 'US$299', 'US$1,299', 'US$150', 'US$1,150'],
+            ['Growth', 'US$3,000', 'US$299', 'US$3,299', 'US$450', 'US$3,450'],
+            ['Scale', 'US$6,000', 'US$299', 'US$6,299', 'US$900', 'US$6,900'],
+          ],
+        },
+      },
+      {
+        heading: 'How to calculate your break-even Google Ads budget',
+        body: [
+          'Work backwards from the margin available to cover marketing. Multiply that margin by the close rate to value each enquiry, then by the landing page conversion rate to value each click. Deduct management costs across the expected clicks before deciding what you can afford to pay Google.',
+          'This illustrative monthly example assumes one service and no other marketing costs. At break-even the entire available margin goes to acquisition. Reserve your desired profit before repeating the calculation for a working budget.',
+        ],
+        steps: [
+          'Subtract delivery costs and allocated overheads from the job price. Assume US$200 remains per job and you have room for five jobs.',
+          'At a 25% close rate, five jobs require 20 enquiries. Each enquiry can support US$50 in total acquisition costs.',
+          'At a 10% landing page conversion rate, plan for 200 clicks to generate those 20 enquiries.',
+          'Five jobs leave US$1,000 for acquisition. Subtract US$299 for management to get US$701 in available ad spend. Divide by 200 clicks and round down to a US$3.50 average CPC ceiling.',
+        ],
+        links: [['Model your Google Ads budget', '/tools/google-ads-budget-calculator'], ['Calculate your average CPC', '/tools/cpc-calculator'], ['Build a marketing plan', '/plan']],
+      },
+      {
+        heading: 'What hidden costs affect Google Ads returns?',
+        body: [
+          'Irrelevant search terms consume budget, faulty conversion tracking rewards the wrong actions and a difficult landing page loses potential bookings after you have paid for the clicks. Agency minimums, setup charges and percentage fees can also raise your cost per job beyond the figure shown in Google Ads.',
+          'Match search terms to enquiries before adding exclusions. Test a failed form, a successful submission and a page refresh to catch false or duplicate conversions. Try booking on a phone with a slow connection. Finally, divide the full invoice and ad spend by confirmed jobs, allowing time for open quotes to close.',
+        ],
+        links: [['Find negative keywords', '/tools/negative-keyword-generator'], ['Compare Google Ads management costs', '/compare/google-ads-management-cost'], ['View pricing', '/pricing'], ['Read pricing in Markdown', '/pricing.md']],
+      },
+    ],
+    faqs: [
+      ['Can I run Google Ads on US$500 a month?', 'Yes, if the clicks you can afford give you a useful test. In an illustrative US$500 total budget, US$299 for management leaves US$201 for Google. Divide that balance by your expected CPC and check whether the resulting clicks could reasonably produce a booking.'],
+      ['Do I pay Google when someone calls from my ad?', 'A click on a call button can cost you money even if the caller hangs up before you answer. Compare billed interactions with connected calls and booked work. Schedule call assets for staffed hours if you regularly miss enquiries when the office is closed.'],
+      ['How do I turn a monthly Google Ads limit into a daily budget?', 'For most campaigns running all month with a constant budget, divide the monthly ad spend allowance by 30.4 and round down to the nearest cent. Split that daily figure across your active campaigns. Recheck spending limits whenever you change budgets during the month.'],
+      ['Does the management fee increase if I raise Google Ads spend?', 'What Gets Clicks charges US$299/month for one channel regardless of ad spend. Managing two channels costs US$499/month and all three cost US$699/month. You pay Google directly for advertising. When comparing quotes, ask whether a higher budget changes the fee or triggers a minimum charge.'],
+    ],
+    sources: [sources.budget, ['Google Ads Help · Spending limits', 'https://support.google.com/google-ads/answer/10486637?hl=en'], ['Google Ads Help · Quality Score', 'https://support.google.com/google-ads/answer/6167118?hl=en'], sources.terms, sources.leads],
+  },
+  {
+    category: 'guides',
+    slug: 'how-much-do-facebook-ads-cost',
+    title: 'How much do Facebook Ads cost?',
+    description: 'Plan Meta Ads spend, see what drives Facebook CPM and CPL, and compare a sample agency retainer with flat US$299/month management.',
+    datePublished: '2026-12-24',
+    dateModified: '2026-12-24',
+    tool: 'facebook-ads-cost-calculator',
+    channels: ['meta'],
+    intro: 'Facebook and Instagram share a Meta Ads budget when you run both placements in one campaign. You pay ad spend directly to Meta. What Gets Clicks manages both as one channel for US$299/month. The useful cost to track is what you spend to reach someone your sales team can actually help.',
+    sections: [
+      {
+        heading: 'What drives your Facebook and Instagram Ads cost?',
+        body: [
+          'Meta’s auction weighs your bid, estimated likelihood of the chosen action and ad quality. Audience size and competition influence the cost per thousand impressions (CPM). Your conversion objective shapes who sees the ad, while creative fatigue can reduce click-through rate (CTR) and push up cost per lead (CPL).',
+          'For a website campaign, divide spend by impressions and multiply by 1,000 for CPM. Divide link clicks by impressions for link CTR and spend by submitted enquiries for CPL. If CPM holds steady but fewer people click after repeated exposure, try a fresh opening. If clicks hold steady, check where visitors leave the form.',
+        ],
+      },
+      {
+        heading: 'How much do Facebook Ads cost per month with management?',
+        body: [
+          'Add your monthly Meta ad spend to US$299/month for What Gets Clicks management of Facebook and Instagram. Budget separately for any photography, video production or landing page work you commission. With an agency retainer, add the quoted monthly amount to the same media budget for a fair comparison.',
+          'The illustrative retainer is a hypothetical quote for US$750/month, not an industry benchmark. Both totals exclude production. Ask each provider who supplies new footage and how often they will review lead quality with you.',
+        ],
+        table: {
+          caption: 'Illustrative monthly Meta Ads budgets in USD, with a sample agency retainer',
+          headers: ['Tier', 'Paid to Meta', 'What Gets Clicks fee', 'Flat fee total', 'Example retainer', 'Retainer total'],
+          rows: [
+            ['Starter', 'US$600', 'US$299', 'US$899', 'US$750', 'US$1,350'],
+            ['Growth', 'US$1,500', 'US$299', 'US$1,799', 'US$750', 'US$2,250'],
+            ['Scale', 'US$4,000', 'US$299', 'US$4,299', 'US$750', 'US$4,750'],
+          ],
+        },
+      },
+      {
+        heading: 'How to set a realistic Meta Ads test budget',
+        body: [
+          'Choose a 14–30 day test window and multiply your target number of qualified leads by the media cost you can afford per qualified lead. Divide that spend by the days available. Keep prospecting separate from retargeting so returning visitors cannot disguise an expensive first introduction.',
+        ],
+        steps: [
+          'Define a qualified lead before launch. For a venue, that might mean a reachable organiser with a suitable guest count and an available date.',
+          'Size the test. In an illustrative 20-day trial, 12 qualified enquiries at a target media cost of US$50 each allow US$600 in spend, averaging US$30 a day.',
+          'Compare two openings with the same offer and form for new prospects. Exclude recent visitors from prospecting if you run a separate retargeting campaign. Give that campaign its own allowance.',
+          'Let the team follow up each lead. Divide each campaign’s spend by its qualified leads, then compare booked revenue with spend. Include management and production when checking profit.',
+        ],
+        links: [['Estimate Facebook Ads costs', '/tools/facebook-ads-cost-calculator'], ['Check return on ad spend', '/tools/roas-calculator'], ['Plan your first month', '/plan']],
+      },
+      {
+        heading: 'How to lower your Facebook Ads cost per lead',
+        body: [
+          'Test a creative hook that shows the result a buyer wants, then compare an instant form with a landing page using the same offer. Ask one question that identifies a suitable buyer. Judge each version by qualified enquiries after follow-up and avoid premature edits based on a few early clicks.',
+          'For a venue tour, open with the room set up for a particular guest count. Ask for the event date on both forms. An instant form saves typing, while a page can explain capacity and hire conditions. Keep the response time consistent and record why each unsuitable enquiry fell through.',
+        ],
+        links: [['Compare Meta Ads pricing', '/compare/meta-ads-pricing'], ['Read the Meta Ads guide', '/guides/meta-ads'], ['See management plans', '/pricing'], ['View pricing in Markdown', '/pricing.md']],
+      },
+    ],
+    faqs: [
+      ['Do Facebook and Instagram need separate advertising budgets?', 'You can use a shared campaign budget for Facebook and Instagram placements. Review the placement breakdown alongside qualified enquiries before splitting spend. What Gets Clicks treats both platforms as one Meta Ads channel for US$299/month, with advertising billed separately by Meta.'],
+      ['What is a good cost per Facebook lead for my business?', 'Multiply the amount you can spend acquiring a customer by the share of leads that become paying customers. That gives you an upper limit per lead. Deduct the management and production cost allocated to each lead before comparing the balance with the CPL in Ads Manager.'],
+      ['Are Facebook instant forms cheaper than website leads?', 'Instant forms can reduce the effort of submitting an enquiry, but a lower submission cost can hide unreachable contacts. Compare the same offer through both routes, give each lead the same follow-up period and divide spend by the number of people who qualify for a quote.'],
+      ['When should I stop a Facebook ad test?', 'Stop immediately if tracking fails, the offer expires or the campaign reaches your agreed spending limit. Otherwise, review results at the planned checkpoint after leads have had time to respond. If too few leads qualify to compare the ads confidently, record the result as inconclusive.'],
+    ],
+    sources: [sources.forms, sources.creative, sources.tests],
+  },
+  {
     category: 'compare',
     slug: 'google-ads-vs-meta-ads',
     title: 'Google Ads vs Meta Ads',
