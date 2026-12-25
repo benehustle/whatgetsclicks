@@ -10,7 +10,9 @@ import { base, brand, meta, published } from '@/lib/seo'
 import s from '@/components/Article.module.css'
 import c from './industry.module.css'
 
+const marketplaces=['etsy-sellers','amazon-sellers']
 const publicationDate=(slug:string)=>
+  marketplaces.includes(slug)?'2026-12-25':
   ['accountants','cleaning-companies'].includes(slug)?'2026-12-24':
   ['healthcare','b2b','insurance-agents'].includes(slug)?'2026-12-23':published
 const siblings:Record<string,string[]>={
@@ -25,7 +27,9 @@ const siblings:Record<string,string[]>={
   hvac:['plumbers','roofers'], 'moving-companies':['real-estate','local-businesses','cleaning-companies'],
   'car-dealerships':['insurance-agents','local-businesses'],
   restaurants:['hotels','local-businesses'], hotels:['restaurants','real-estate'],
-  ecommerce:['shopify-stores','saas'], 'shopify-stores':['ecommerce','small-businesses'],
+  'etsy-sellers':['amazon-sellers','ecommerce','shopify-stores'],
+  'amazon-sellers':['etsy-sellers','ecommerce','shopify-stores'],
+  ecommerce:['shopify-stores','saas',...marketplaces], 'shopify-stores':['ecommerce','small-businesses',...marketplaces],
   'local-businesses':['small-businesses','restaurants'], 'small-businesses':['local-businesses','b2b']
 }
 const playbooks = {...first, ...second}
@@ -48,7 +52,7 @@ function lookup(slug:string) {
   const item=industries.find(i=>i.slug===slug)
   const book=playbooks[slug]
   if (!item || !book) notFound()
-  const name = ['b2b','saas','shopify-stores','hvac','accountants'].includes(slug) ? item.name : item.name.toLowerCase()
+  const name = [...marketplaces,'b2b','saas','shopify-stores','hvac','accountants'].includes(slug) ? item.name : item.name.toLowerCase()
   const title = 'Google Ads, Meta Ads and SEO for '+name
   const path = '/industries/'+slug
   const description = 'A marketing playbook for '+name+' with search terms, sample ads, a worked budget, a landing page checklist and a first campaign experiment.'
@@ -80,7 +84,7 @@ function Budget({scenario,slug}:{scenario:number[],slug:string}) {
   const [spend,cpc,rate]=scenario
   const clicks=spend/cpc
   const outcomes=clicks*rate/100
-  const action=['ecommerce','shopify-stores'].includes(slug)?'order':
+  const action=[...marketplaces,'ecommerce','shopify-stores'].includes(slug)?'order':
     ['restaurants','hotels'].includes(slug)?'reservation':slug==='saas'?'trial signup':'enquiry'
   const plural=action==='enquiry'?'enquiries':action+'s'
   return <section id="budget">
@@ -101,6 +105,12 @@ export default async function Industry({params}:Props) {
   const {slug}=await params
   const {book:b,item,title,path,description}=lookup(slug)
   const references=[...commonReferences]
+  if(slug==='etsy-sellers') references.push(
+    ['Etsy · Listing titles and search relevance','https://www.etsy.com/seller-handbook/article/1399426136697'],
+    ['Etsy · Offsite Ads','https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work'])
+  if(slug==='amazon-sellers') references.push(
+    ['Amazon · Listing SEO','https://sell.amazon.com/blog/amazon-seo'],
+    ['Amazon Ads · Amazon Attribution','https://advertising.amazon.com/solutions/products/amazon-attribution'])
   if(slug==='healthcare'||slug==='insurance-agents'){
     references.push(['Meta · Advertising standards','https://eventsmanager.facebook.com/business/learn/lessons/advertising-standards-best-practices'])
   }

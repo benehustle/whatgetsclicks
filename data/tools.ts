@@ -34,7 +34,7 @@ export const tools:Tool[]=[
     example:'A $750 campaign gets 500 clicks. That makes each click $1.50 on average. At the same price, reaching 600 clicks costs $900, so you need another $150.',
     tip:'Choose a consistent click type. If your goal is website traffic, count clicks through to the site across all campaigns.',
     faq:[['Why is my CPC different from my bid?','A bid is the price you offer. Average CPC uses what you actually spent across all clicks.'],['Should I aim for the cheapest clicks?','Track what the clicks turn into. A $3 click converting at 10% costs $30 per lead. A $1 click converting at 2% costs $50 per lead.']],
-    related:[google,conversion,lead]
+    related:[google,conversion,'ad-headline-generator']
   },
   {
     slug:conversion,title:'Conversion rate calculator',
@@ -108,6 +108,20 @@ export const tools:Tool[]=[
       ['Should I exclude competitor names and reviews?', 'Exclude a competitor name only when the search conflicts with your campaign goal. Someone comparing providers or reading reviews may be close to buying. Inspect the actual query and sales outcome first, then consider excluding a specific support or login search while keeping comparison searches eligible.'],
       ['Do I need both singular and plural negative keywords?', 'Add both forms when each would attract unwanted traffic. For example, a negative for “job” can leave “jobs” eligible. Check the Search terms report for related words and synonyms too. Review each variation separately because a small wording change can also signal a different buying intention.']
     ],
-    related:[cpc,google,lead]
+    related:[cpc,google,'ad-headline-generator']
+  },
+  {
+    slug:'ad-headline-generator',title:'Google Ads headline generator',
+    description:'Draft Google Ads headlines and descriptions with character counts, plus Meta hooks. Copy or download your ideas as TXT or CSV. Free, no sign-up.',
+    fields:[],
+    formula:'A good Google Ads headline names the product or service a customer searched for and gives them a reason to look closer. Choose a concrete detail such as the service area, the type of customer you help or a buying option the landing page explains.',
+    example:'A Google responsive search ad headline can contain up to 30 characters. Each description can contain up to 90 characters. Spaces and punctuation count towards those limits. Google counts double-width characters in languages such as Japanese, Chinese and Korean as two characters each.',
+    tip:'Write down the conditions that make a click worth paying for. Put the most useful condition into a headline, such as the property type you service or the location you cover. Make sure a visitor can confirm that condition immediately on the destination page.',
+    faq:[
+      ['Can I use this headline generator without an account?', 'You can generate and download ad drafts without creating an account. The tool combines your inputs with writing templates in your browser. Start with an example or enter your own service, then review the wording and confirm each offer before copying anything into an advertising account.'],
+      ['Why does a draft exceed the character limit?', 'A template can combine a long business name with a location or audience and run out of space. The count shows how much to remove. Try the service name alone and move the location into a separate headline. Bulk exports skip drafts that exceed the Google limits.'],
+      ['Can I reuse Google Ads headlines on Facebook?', 'Use a search headline as a starting point for a Facebook hook. Someone scrolling through a feed may need more context than a person who just searched for the service. Pair the opening line with an image or demonstration that explains why the offer is relevant.']
+    ],
+    related:['negative-keyword-generator',cpc,google]
   }
 ]

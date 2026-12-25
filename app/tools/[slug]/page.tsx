@@ -2,6 +2,8 @@ import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {ArrowUpRight,ArrowRight,Plus} from 'lucide-react'
 import {tools} from '@/data/tools'
+import AdHeadlines from '@/components/AdHeadlines'
+import HeadlineGuide from './HeadlineGuide'
 import NegativeKeywords from '@/components/NegativeKeywords'
 import NegativeGuide from './NegativeGuide'
 import Calculator from '@/components/Calculator'
@@ -38,7 +40,10 @@ export default async function ToolPage({params}:Props){
       <h1>{tool.title}<span>.</span></h1>
       <p>{tool.description}</p>
     </header>
-    {slug==='negative-keyword-generator'?<>
+    {slug==='ad-headline-generator'?<>
+      <AdHeadlines/>
+      <HeadlineGuide tool={tool}/>
+    </>:slug==='negative-keyword-generator'?<>
       <NegativeKeywords/>
       <NegativeGuide tool={tool}/>
     </>:<>

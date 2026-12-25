@@ -52,13 +52,16 @@ for(const path of paths)assert(reachable.has(path),'Missing within three clicks 
 
 const llms=read('/llms.txt.body')
 const generator='/tools/negative-keyword-generator'
+const headlines='/tools/ad-headline-generator'
 for(const path of [
+ '/industries/etsy-sellers','/industries/amazon-sellers',headlines,'/compare/meta-ads-pricing',
  '/industries/healthcare','/industries/b2b','/industries/insurance-agents',generator,
  '/guides/how-much-does-google-ads-cost','/guides/how-much-do-facebook-ads-cost',
  '/industries/accountants','/industries/cleaning-companies'
 ]){
  const group=path.split('/')[1]
- assert(locs('/sitemap-'+group+'.xml').includes(path),path)
+ const sitemap=group==='compare'?'guides':group
+ assert(locs('/sitemap-'+sitemap+'.xml').includes(path),path)
  assert(llms.includes('('+origin+path+')'),path)
  assert(links.get('/'+group).has(path),path)
  const html=read(path+'.html')
@@ -69,10 +72,11 @@ for(const path of [
   const count=question.acceptedAnswer.text.trim().split(/\s+/).length
   assert(count>=40&&count<=60,path+' '+question.name)
  }
- const main=schemas.find(s=>s['@type']===(path===generator?'SoftwareApplication':'Article'))
+ const main=schemas.find(s=>s['@type']===(group==='tools'?'SoftwareApplication':'Article'))
  assert.equal(main?.publisher?.name,'What Gets Clicks',path)
  for(const link of ['/plan','/pricing'])assert(links.get(path).has(link),path+' -> '+link)
- if(path===generator){
+ if(path===headlines)assert(links.get(path).has(generator),path)
+ if(group==='tools'){
   assert(html.match(/<title>([^<]+)<\/title>/)[1].length<=70)
   assert(html.match(/<meta name="description" content="([^"]+)"/)[1].length<=160)
   for(const link of ['/guides/google-ads','/tools','/tools/cpc-calculator','/tools/google-ads-budget-calculator']){
