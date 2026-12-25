@@ -350,5 +350,33 @@ export const industries = [
     "uk": 60,
     "ca": 60,
     "au": 80
+  },
+  {
+    "slug": "etsy-sellers",
+    "name": "Etsy sellers",
+    "volume": [
+      10,
+      2400,
+      70,
+      null
+    ],
+    "us": 2480,
+    "uk": 280,
+    "ca": 280,
+    "au": 190
+  },
+  {
+    "slug": "amazon-sellers",
+    "name": "Amazon sellers",
+    "volume": [
+      50,
+      720,
+      210,
+      null
+    ],
+    "us": 980,
+    "uk": 170,
+    "ca": 140,
+    "au": 90
   }
 ]

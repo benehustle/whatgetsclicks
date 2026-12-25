@@ -104,3 +104,8 @@
 .scroll table{border-collapse:collapse;width:100%;min-width:650px;text-align:left}
 .scroll th,.scroll td{padding:14px;border-bottom:1px solid #aaa99e;vertical-align:top}
 .scroll thead{background:var(--ink);color:var(--cream)}
+.draft{overflow-wrap:anywhere;min-width:0}
+.draft small{display:block;margin-top:5px;font-variant-numeric:tabular-nums;color:#cccac2}
+.draft strong{color:var(--yellow)}
+.copyDraft{border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:8px 12px}
+.copyDraft:hover{color:var(--yellow)}

@@ -678,10 +678,28 @@ export const articles: Article[] = [
     category: 'compare',
     slug: 'meta-ads-pricing',
     datePublished: '2026-12-22',
-    title: 'How much do Meta and Facebook Ads cost?',
-    description: 'Compare Meta Ads ad spend, agency retainers and flat-fee management, see illustrative cost examples and budget Facebook and Instagram campaigns safely.',
+    dateModified: '2026-12-25',
+    title: 'What do Facebook ads cost and how does Meta charge?',
+    description: 'See how Facebook charges for ads, what clicks and impressions mean for your bill and how to add management fees to your Meta Ads budget.',
     intro: 'Start with two figures. How much will you pay Meta to show your ads, and how much will you pay someone to manage them? Add both before deciding what you can afford to pay for a booked job.',
     sections: [
+      {
+        heading: 'How does Facebook charge for ads?',
+        body: [
+          'Facebook uses an auction to decide which ads to show. Your ad set’s billing event determines when you incur a charge, for example when someone sees your ad or clicks its link. Meta weighs the bid, estimated likelihood of action and ad quality when comparing competing ads.',
+          'Check the billing event alongside the performance goal. For example, an ad set can aim for link clicks while you pay for impressions. Dividing spend by link clicks gives an average cost per link click in either case. That figure alone cannot tell you which event triggered a charge.',
+        ],
+        table: {
+          caption: 'Meta billing events where available for your ad set',
+          headers: ['Billing event', 'When a charge accrues', 'What to check'],
+          rows: [
+            ['Impressions', 'Meta shows the ad, even if nobody clicks', 'Compare spend per thousand impressions (CPM) with the enquiries those impressions produced'],
+            ['Link clicks', 'Someone clicks the link in the ad', 'Check how many clicks become landing page views before counting enquiries'],
+            ['Clicks (all)', 'Someone clicks anywhere on the ad', 'Separate link clicks from other interactions when estimating website traffic'],
+          ],
+        },
+        links: [['Read the Facebook Ads cost guide', '/guides/how-much-do-facebook-ads-cost'], ['Estimate Facebook advertising costs', '/tools/facebook-ads-cost-calculator']],
+      },
       {
         heading: 'How much does Meta Ads management cost each month?',
         body: [
@@ -743,12 +761,17 @@ export const articles: Article[] = [
       },
     ],
     faqs: [
-      ['Do Facebook and Instagram count as two channels?', 'No. Both sit within Meta Ads, so managing them together costs US$299 a month with What Gets Clicks. Ad spend is separate.'],
-      ['Is US$500 a recommended starting budget?', 'No. It is an illustrative amount. Use your job margin, booking rate and available cash to set a test limit you can afford.'],
-      ['Will my management fee rise if I increase ad spend?', 'The What Gets Clicks fee depends on how many channels you choose. Changing spend alone leaves the management fee unchanged.'],
-      ['Why is my cost per lead higher than the figure in Ads Manager?', 'Check whether you included management costs or removed duplicate and invalid enquiries. Use the same dates and lead definition before comparing the figures.'],
+      ['Do Facebook and Instagram count as two channels?', 'Facebook and Instagram together count as one Meta Ads channel at What Gets Clicks. Management costs US$299 a month for that channel. If you also choose Google Ads or SEO, the two-channel fee is US$499 a month. You pay advertising spend separately.'],
+      ['Is US$500 a recommended starting budget?', 'US$500 is an illustrative advertising budget. Set a test limit using the contribution from a completed job, the share of enquiries that become bookings and the cash you can spare while waiting for payment. Allow room for management fees before committing money to Meta.'],
+      ['Will my management fee rise if I increase ad spend?', 'Increasing ad spend alone leaves your What Gets Clicks management fee unchanged. The monthly fee depends on the number of channels you choose. One costs US$299, any two cost US$499 and all three cost US$699. Additional advertising spend goes to the platform separately.'],
+      ['Why is my cost per lead higher than the figure in Ads Manager?', 'Your cost per lead can be higher if you include management fees or remove duplicate and invalid enquiries. Match the campaign dates and lead definition first. Then divide advertising spend alone by the same lead count before adding fees and filtering for qualified enquiries.'],
     ],
-    sources: [sources.forms, sources.creative],
+    sources: [
+      ['Meta for Business · Ad auctions', 'https://secure.facebook.com/business/ads/ad-auction'],
+      ['Meta · Auction bids, estimated action rates and ad quality', 'https://business.secure.facebook.com/business/m/small-business/am-advertiser-success-center/ad-creation'],
+      ['Meta Marketing API · Billing events and optimisation goals', 'https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-placement/'],
+      sources.forms, sources.creative,
+    ],
     tool: 'facebook-ads-cost-calculator',
     channels: ['meta'],
   },
