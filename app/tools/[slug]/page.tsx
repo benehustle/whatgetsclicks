@@ -7,7 +7,7 @@ import HeadlineGuide from './HeadlineGuide'
 import NegativeKeywords from '@/components/NegativeKeywords'
 import NegativeGuide from './NegativeGuide'
 import Calculator from '@/components/Calculator'
-import {Crumbs} from '@/components/Common'
+import {Crumbs,Faq} from '@/components/Common'
 import {meta,base,brand} from '@/lib/seo'
 import s from './tools.module.css'
 
@@ -18,8 +18,15 @@ export async function generateMetadata({params}:Props){
   const {slug}=await params
   const tool=tools.find(t=>t.slug===slug)
   if(!tool)notFound()
-  return meta('Free '+tool.title,tool.description,'/tools/'+slug)
+  return meta('Free '+(tool.seoTitle??tool.title),tool.description,'/tools/'+slug)
 }
+function PlanPrompt(){
+  return <div className={s.prompt}>
+    <h3>Ready to put it to work?</h3>
+    <Link className="btn dark" href="/plan">Get my free plan <ArrowRight size={18}/></Link>
+  </div>
+}
+
 export default async function ToolPage({params}:Props){
   const {slug}=await params
   const tool=tools.find(t=>t.slug===slug)
@@ -46,6 +53,22 @@ export default async function ToolPage({params}:Props){
     </>:slug==='negative-keyword-generator'?<>
       <NegativeKeywords/>
       <NegativeGuide tool={tool}/>
+    </>:slug==='google-ads-budget-calculator'?<>
+      <div id="calculator"><Calculator slug={slug}/></div>
+      <div className={s.reading}>
+        <p>By the <strong>{brand} editorial team</strong></p>
+        <h2>How do I estimate Google Ads costs with a budget calculator?</h2>
+        <p>Enter your monthly lead or sales target, expected conversion rate and average cost per click. The calculator divides your target by the conversion rate to estimate the clicks you need, rounds up to a whole click and multiplies by the cost per click to estimate monthly ad spend.</p>
+        <h3>How it works</h3>
+        <p>{tool.formula}</p>
+        <h3>Illustrative worked example in USD</h3>
+        <p>{tool.example}</p>
+        <h3>How to use this number</h3>
+        <p>{tool.tip}</p>
+        <p><Link href={path+'#calculator'}>Try another budget</Link> or read the <Link href="/guides/google-ads">Google Ads guide</Link>. Add <Link href="/pricing">management fees</Link> separately to estimate your total outlay.</p>
+        <Faq faqs={tool.faq}/>
+        <PlanPrompt/>
+      </div>
     </>:<>
     <Calculator slug={slug}/>
     <div className={s.guide}>
@@ -63,9 +86,7 @@ export default async function ToolPage({params}:Props){
           <summary>{q}<Plus size={21} aria-hidden/></summary>
           <p>{a}</p>
         </details>)}
-        <div className={s.prompt}><h3>Ready to put it to work?</h3>
-          <Link className="btn dark" href="/plan">Get my free plan <ArrowRight size={18}/></Link>
-        </div>
+        <PlanPrompt/>
       </div>
     </div>
     </>}

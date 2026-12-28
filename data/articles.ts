@@ -473,10 +473,27 @@ export const articles: Article[] = [
   {
     category: 'compare',
     slug: 'google-ads-management-cost',
-    title: 'How much does Google Ads management cost?',
-    description: 'Separate your Google Ads budget from management fees, estimate the first invoice and calculate how many new customers cover the cost.',
-    intro: 'Google Ads management at What Gets Clicks costs US$299 per month. Your advertising budget is separate. With US$1,000 of media, the two items total US$1,299 before any applicable taxes or additional work. Whether that makes sense depends on what a new customer contributes.',
+    title: 'Google Ads Management Pricing and Monthly Fees',
+    dateModified: '2026-12-28',
+    description: 'Compare Google Ads management pricing by flat fee, percentage of spend or hourly rate. See what US$299 a month covers and budget separately for clicks.',
+    intro: 'Google Ads management at What Gets Clicks costs US$299 per month. Your advertising budget is separate. In an illustrative month with US$1,000 of media, the two items total US$1,299 before any applicable taxes or additional work. Whether that makes sense depends on what a new customer contributes.',
     sections: [
+      {
+        heading: 'How much does Google Ads management cost per month?',
+        body: [
+          'What Gets Clicks charges a flat monthly fee of US$299 for Google Ads alone, US$499 for any two channels or US$699 for all three. Ad spend is separate. Other providers may charge a percentage of ad spend or an hourly rate, so the monthly total can vary.',
+        ],
+        table: {
+          caption: 'How to compare monthly management quotes',
+          headers: ['Fee model', 'Monthly calculation', 'What to check'],
+          rows: [
+            ['Flat monthly fee', 'Agreed fee for the scope of work', 'Which campaigns and reporting tasks are included?'],
+            ['Percentage of ad spend', 'Billable spend multiplied by the agreed rate', 'Does a minimum, cap or higher spend tier change the fee?'],
+            ['Hourly', 'Hours worked multiplied by the hourly rate', 'Who approves extra hours for setup or troubleshooting?'],
+          ],
+        },
+        links: [['Compare channel pricing', '/pricing'], ['Plan your campaigns', '/plan'], ['Compare flat and percentage fees', '/compare/flat-fee-vs-percentage-of-ad-spend']],
+      },
       {
         heading: 'Separate the charges on the quote',
         body: [
@@ -493,7 +510,7 @@ export const articles: Article[] = [
       {
         heading: 'Work out the price per new customer',
         body: [
-          'Using the US$1,299 example, suppose 30 inquiries produce six new customers. The media cost per inquiry is $33.33. Including management raises it to $43.30. The customer acquisition cost for those two expenses is $216.50.',
+          'Using the US$1,299 example, suppose 30 enquiries produce six new customers. The media cost per enquiry is $33.33. Including management raises it to $43.30. The customer acquisition cost for those two expenses is $216.50.',
           'At $300 contribution per customer before marketing, five customers cover the two charges. Six customers leave $501 for other overhead and profit. At only four customers you would be $99 short. Replace the job count and margin with figures from a group of leads that has finished buying.',
         ],
       },
@@ -507,15 +524,15 @@ export const articles: Article[] = [
       {
         heading: 'Ask to see one real decision',
         body: [
-          'Give each provider the same situation. “We had 25 inquiries last month. Ten were outside our area and five were repeat customers. What would you look at first?” A useful answer should connect location settings, actual searches and your lead records to a specific action you can verify.',
+          'Give each provider the same situation. “We had 25 enquiries last month. Ten were outside our area and five were repeat customers. What would you look at first?” A useful answer should connect location settings, actual searches and your lead records to a specific action you can verify.',
           'Ask who can approve higher spend and how you will see changes. Keep access to your own account so you can compare the provider’s report with Google’s numbers.',
         ],
       },
     ],
     faqs: [
-      ['Does the US$299 include clicks?', 'No. The $299 is the monthly management price for one channel. Your Google Ads spend is an additional cost.'],
-      ['What happens if I add another channel?', 'At What Gets Clicks, any two channels cost US$499 per month. Google Ads, Meta Ads and SEO together cost US$699 per month. Paid media is separate.'],
-      ['Is management worth it on a small budget?', 'Calculate the extra customers, savings or time needed to cover the fee. If that improvement looks unlikely, fixing tracking or the landing page yourself may be the better first investment.'],
+      ['Does the US$299 include clicks?', 'The US$299 monthly fee covers management of one channel. Google charges separately for advertising. To estimate your total monthly outlay, add your planned Google Ads spend to the management fee, then check the quote for any additional work and applicable taxes.'],
+      ['What happens if I add another channel?', 'What Gets Clicks charges US$499 per month in total for any two channels. You can pair Google Ads with Meta Ads or SEO. Managing all three costs US$699 per month. Set aside a separate advertising budget for each paid platform you use.'],
+      ['Is management worth it on a small budget?', 'Management is worth considering when the extra profit or time saved can cover the fee. Divide the monthly fee by the contribution from one extra customer and round up. If that many additional sales would exceed your capacity, focus on improving the existing campaign yourself.'],
     ],
     sources: [sources.fees, sources.budget, sources.access],
     tool: 'google-ads-budget-calculator',

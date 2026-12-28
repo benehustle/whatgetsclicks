@@ -98,7 +98,7 @@
 .reading h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.16;letter-spacing:-.045em;margin:36px 0 12px}
 .reading p,.reading ol{max-width:76ch}
 .reading li{margin-block:10px}
-.reading a{text-decoration:underline;text-underline-offset:3px}
+.reading a:not(:global(.btn)){text-decoration:underline;text-underline-offset:3px}
 .reading :global(.faq){margin-bottom:24px}
 .scroll{overflow-x:auto;margin-block:20px}
 .scroll table{border-collapse:collapse;width:100%;min-width:650px;text-align:left}

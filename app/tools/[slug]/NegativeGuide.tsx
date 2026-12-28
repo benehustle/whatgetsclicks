@@ -9,6 +9,14 @@ export default function NegativeGuide({tool}:{tool:Tool}){
     <p>By the <strong>{brand} editorial team</strong></p>
     <h2>What is a Google Ads negative keyword list?</h2>
     <p>{tool.formula}</p>
+    <h2>How do I find negative keywords for a Google Ads campaign?</h2>
+    <p>Find negative keywords by comparing the searches that triggered your ads with the work you actually sell. Use the generator as a negative keyword finder for your industry, then check each suggestion against customer enquiries before deciding which searches to block.</p>
+    <ol>
+      <li>Choose your industry and list services you cannot supply, such as tool hire for a plumbing business.</li>
+      <li>Open the Search terms report and pick out queries such as “drain snake hire” that match those gaps.</li>
+      <li>Compare each phrase with a booking you want to keep, such as “hire a plumber to clear a drain”.</li>
+      <li>Choose a match type that preserves that booking and export the reviewed list.</li>
+    </ol>
     <h2>How do negative keyword match types work in Google Ads?</h2>
     <p>{tool.example}</p>
     <div className={s.scroll} tabIndex={0} role="region" aria-label="Negative match comparison">
