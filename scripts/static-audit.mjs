@@ -52,8 +52,20 @@ for(const path of paths)assert(reachable.has(path),'Missing within three clicks 
 
 const llms=read('/llms.txt.body')
 const generator='/tools/negative-keyword-generator'
+const answerHeadings={
+ '/industries/electricians':[
+  'How do Google Ads work for electricians?',
+  'Do Meta ads work for electricians?',
+  'How can an electrician improve local SEO?'
+ ],
+ [generator]:['How do I find negative keywords for a Google Ads campaign?'],
+ '/tools/google-ads-budget-calculator':['How do I estimate Google Ads costs with a budget calculator?'],
+ '/compare/google-ads-management-cost':['How much does Google Ads management cost per month?']
+}
 const headlines='/tools/ad-headline-generator'
 for(const path of [
+ '/industries/real-estate-investors','/industries/pest-control','/industries/photographers',
+ '/industries/electricians','/compare/google-ads-management-cost','/tools/google-ads-budget-calculator',
  '/industries/etsy-sellers','/industries/amazon-sellers',headlines,'/compare/meta-ads-pricing',
  '/industries/healthcare','/industries/b2b','/industries/insurance-agents',generator,
  '/guides/how-much-does-google-ads-cost','/guides/how-much-do-facebook-ads-cost',
@@ -65,6 +77,12 @@ for(const path of [
  assert(llms.includes('('+origin+path+')'),path)
  assert(links.get('/'+group).has(path),path)
  const html=read(path+'.html')
+ for(const heading of answerHeadings[path]??[]){
+  const answer=html.split('<h2>'+heading+'</h2>')[1]?.match(/^\s*<p>([^<]+)<\/p>/)?.[1]
+  assert(answer,path+' missing opening answer for '+heading)
+  const words=answer.trim().split(/\s+/).length
+  assert(words>=40&&words<=60,path+' '+heading+' ('+words+' words)')
+ }
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]))
  const faq=schemas.find(s=>s['@type']==='FAQPage')
  assert(faq?.mainEntity.length>=3,path)

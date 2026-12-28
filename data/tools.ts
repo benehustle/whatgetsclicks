@@ -2,6 +2,7 @@ export type ToolField = {key:string,label:string,initial:number,kind:'cash'|'cou
 export type Tool = {
   slug:string
   title:string
+  seoTitle?:string
   description:string
   fields:ToolField[]
   formula:string
@@ -48,12 +49,17 @@ export const tools:Tool[]=[
   },
   {
     slug:google,title:'Google Ads budget calculator',
-    description:'Start with the number of leads or sales you want each month. Estimate the clicks, ad spend and cost per result you need.',
+    seoTitle:'Google Ads Cost Calculator for Monthly Budgets',
+    description:'Use the free Google Ads cost calculator to estimate monthly ad spend, clicks and cost per lead or sale from your target, conversion rate and cost per click.',
     fields:[count('goal','Monthly lead target',40),pct('rate','Click-to-lead rate',5,'Use your own campaign history where possible.'),cash('cpc','Average cost per click',3)],
     formula:'Clicks needed = monthly target ÷ conversion rate as a decimal, rounded up. Monthly spend = clicks × CPC. Expected cost per result = CPC ÷ conversion rate.',
     example:'An electrician wants 40 enquiries a month. With a 5% conversion rate, that takes 800 clicks. At $3 a click the monthly budget is $2,400, or $60 per enquiry.',
     tip:'Run a second scenario with more expensive clicks and a lower conversion rate. Compare the resulting cost per sale with your gross profit per sale.',
-    faq:[['How do I choose a conversion rate?','Divide leads or sales from past campaigns by the clicks that produced them. For a new campaign, test several assumptions and update them as data comes in.'],['Does this include management fees?','The budget covers media spend. Add management, creative and tracking costs when planning total cash outlay.']],
+    faq:[
+      ['How do I choose a conversion rate?','Divide leads or sales by clicks from the same campaign and period, then multiply by 100 to get a percentage. Choose the outcome that matches your monthly target. For a new campaign, test several assumptions and update the estimate once you have enough completed enquiries or sales.'],
+      ['Does this include management fees?','The Google Ads budget calculator estimates ad spend alone. Add management, creative and tracking costs separately when planning your monthly cash outlay. What Gets Clicks charges US$299 per month to manage Google Ads as a single channel. You pay Google separately for advertising.'],
+      ['What cost per click should I enter?','Use the average cost per click for the searches and locations you plan to target. Divide campaign spend by clicks over the same period. If you have no history, try a range of estimates from Keyword Planner and see how each changes your monthly budget.']
+    ],
     related:[cpc,conversion,booked]
   },
   {
@@ -98,7 +104,8 @@ export const tools:Tool[]=[
   },
   {
     slug:'negative-keyword-generator',title:'Negative keyword list generator',
-    description:'Build a Google Ads negative keyword list by industry. Review suggested exclusions, choose broad, phrase or exact match, then copy or download your list.',
+    seoTitle:'Negative Keyword Tool for Google Ads',
+    description:'Use this free negative keyword tool to generate a Google Ads list by industry. Review suggestions, choose match types and copy or download your exclusions.',
     fields:[],
     formula:'A Google Ads negative keyword list is a reusable set of search terms that can prevent your ads from appearing. Attach a shared list to campaigns that need the same exclusions. For example, several plumbing campaigns could exclude recruitment searches while a separate hiring campaign stays eligible.',
     example:'Negative broad match blocks searches containing every specified word in any order. Negative phrase match requires the words together in the same order. Negative exact match blocks only the complete search with no extra words. Negative keywords do not automatically cover every close variant, so check singular and plural forms separately.',

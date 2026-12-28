@@ -11,26 +11,31 @@ import s from '@/components/Article.module.css'
 import c from './industry.module.css'
 
 const marketplaces=['etsy-sellers','amazon-sellers']
+const december28=['real-estate-investors','pest-control','photographers']
 const publicationDate=(slug:string)=>
+  december28.includes(slug)?'2026-12-28':
   marketplaces.includes(slug)?'2026-12-25':
   ['accountants','cleaning-companies'].includes(slug)?'2026-12-24':
   ['healthcare','b2b','insurance-agents'].includes(slug)?'2026-12-23':published
 const siblings:Record<string,string[]>={
-  accountants:['law-firms','b2b'], 'cleaning-companies':['local-businesses','moving-companies'],
+  accountants:['law-firms','b2b'], 'cleaning-companies':['local-businesses','moving-companies','pest-control'],
   healthcare:['dentists','therapists'], b2b:['saas','small-businesses'],
   'insurance-agents':['real-estate','law-firms'], dentists:['healthcare','med-spas'],
-  saas:['b2b','ecommerce'], 'real-estate':['insurance-agents','contractors'],
+  saas:['b2b','ecommerce'], 'real-estate':['insurance-agents','contractors','real-estate-investors','photographers'],
   'law-firms':['insurance-agents','b2b','accountants'], 'med-spas':['healthcare','chiropractors'],
   therapists:['healthcare','local-businesses'], chiropractors:['healthcare','therapists'],
-  contractors:['roofers','electricians'], roofers:['contractors','hvac'],
-  plumbers:['hvac','electricians'], electricians:['plumbers','contractors'],
+  contractors:['roofers','electricians','real-estate-investors'], roofers:['contractors','hvac'],
+  plumbers:['hvac','electricians','pest-control'], electricians:['plumbers','contractors'],
   hvac:['plumbers','roofers'], 'moving-companies':['real-estate','local-businesses','cleaning-companies'],
   'car-dealerships':['insurance-agents','local-businesses'],
   restaurants:['hotels','local-businesses'], hotels:['restaurants','real-estate'],
+  'real-estate-investors':['real-estate','contractors'],
+  'pest-control':['cleaning-companies','plumbers'],
+  photographers:['real-estate','local-businesses'],
   'etsy-sellers':['amazon-sellers','ecommerce','shopify-stores'],
   'amazon-sellers':['etsy-sellers','ecommerce','shopify-stores'],
   ecommerce:['shopify-stores','saas',...marketplaces], 'shopify-stores':['ecommerce','small-businesses',...marketplaces],
-  'local-businesses':['small-businesses','restaurants'], 'small-businesses':['local-businesses','b2b']
+  'local-businesses':['small-businesses','restaurants','photographers'], 'small-businesses':['local-businesses','b2b']
 }
 const playbooks = {...first, ...second}
 type Props = { params: Promise<{ slug: string }> }
@@ -41,6 +46,38 @@ const contents = [
   ['start','Where to start'], ['google-ads','Google Ads'], ['meta-ads','Meta Ads'],
   ['seo','SEO'], ['budget','Worked budget'], ['checklist','Landing page checklist'],
   ['test','First experiment'], ['demand','Marketing search data']
+]
+const electricianSections = [
+  {
+    id:'electrician-search', label:'Search campaigns',
+    heading:'How do Google Ads work for electricians?',
+    answer:'Google Search ads let electricians bid to appear when someone searches for a service in their area. A repair ad can lead straight to a phone call, while an installation ad can collect quote requests. Track each enquiry through to a completed job to judge the cost.',
+    steps:[
+      'Group “electrician available today” separately from “ceiling fan installation quote”.',
+      'Show the call option during staffed hours and send quote requests to the estimator.',
+      'Divide spend for each group by the new jobs its customers paid for.'
+    ]
+  },
+  {
+    id:'electrician-social', label:'Facebook and Instagram',
+    heading:'Do Meta ads work for electricians?',
+    answer:'Meta ads can help electrical contractors win planned work on Facebook and Instagram. A short video showing how new lighting changes a shop gives owners a reason to request a quote. For an urgent fault, prioritise search ads that reach people already looking for help.',
+    steps:[
+      'Film the same display before and after installation with the shop owner’s permission.',
+      'Ask which rooms need lighting and when the premises can close for work.',
+      'Compare the cost per accepted quote across the two platforms, including follow-up time.'
+    ]
+  },
+  {
+    id:'electrician-local', label:'Local visibility',
+    heading:'How can an electrician improve local SEO?',
+    answer:'An electrician can improve local SEO by keeping the Google Business Profile accurate and publishing service pages that explain where the team works. Use completed projects to answer local questions about access, scheduling and equipment, then link each example to the relevant booking option.',
+    steps:[
+      'Check the phone number, service areas and holiday hours against the duty roster.',
+      'Describe how the crew arranged building access for a recent apartment lighting job.',
+      'Invite customers to review completed work and log which suburbs generate bookings.'
+    ]
+  }
 ]
 const research='/research/ads-benchmarks'
 const commonReferences = [
@@ -53,9 +90,11 @@ function lookup(slug:string) {
   const book=playbooks[slug]
   if (!item || !book) notFound()
   const name = [...marketplaces,'b2b','saas','shopify-stores','hvac','accountants'].includes(slug) ? item.name : item.name.toLowerCase()
-  const title = 'Google Ads, Meta Ads and SEO for '+name
+  const title = slug==='electricians' ? 'Google Ads, Meta Ads and SEO for Electricians: Playbook' : 'Google Ads, Meta Ads and SEO for '+name
   const path = '/industries/'+slug
-  const description = 'A marketing playbook for '+name+' with search terms, sample ads, a worked budget, a landing page checklist and a first campaign experiment.'
+  const description = slug==='electricians'
+    ? 'Plan Google Ads and Meta ads for electricians. Compare urgent repair searches with Facebook and Instagram ads for installations, improve local SEO and track booked jobs.'
+    : 'A marketing playbook for '+name+' with search terms, sample ads, a worked budget, a landing page checklist and a first campaign experiment.'
   return {item, book, title, description, path}
 }
 
@@ -89,7 +128,9 @@ function Budget({scenario,slug}:{scenario:number[],slug:string}) {
   const plural=action==='enquiry'?'enquiries':action+'s'
   return <section id="budget">
     <h2>What could {usd(spend)} buy?</h2>
-    <p>Suppose you spend {usd(spend)} on ads in a month, pay {usd(cpc)} per click and turn {rate}% of clicks into {plural}. These inputs are illustrative. Actual costs and conversion rates depend on your market and offer.</p>
+    {december28.includes(slug)||slug==='electricians'?
+      <p>In this illustrative scenario, {usd(spend)} in monthly ad spend could generate {format(outcomes)} enquiries at {usd(spend/outcomes)} each. That assumes {format(clicks)} clicks at {usd(cpc)} per click and a {rate}% enquiry rate. Actual costs and conversion rates depend on your market and offer.</p>:
+      <p>Suppose you spend {usd(spend)} on ads in a month, pay {usd(cpc)} per click and turn {rate}% of clicks into {plural}. These inputs are illustrative. Actual costs and conversion rates depend on your market and offer.</p>}
     <div className={c.math}>
       <strong>{usd(spend/outcomes)} per {action}</strong>
       <p>{usd(spend)} ÷ {usd(cpc)} = {format(clicks)} clicks<br/>
@@ -105,6 +146,8 @@ export default async function Industry({params}:Props) {
   const {slug}=await params
   const {book:b,item,title,path,description}=lookup(slug)
   const references=[...commonReferences]
+  if(slug==='real-estate-investors') references.push(
+    ['Meta · Special Ad Category (housing ads)','https://www.facebook.com/business/help/298000447747885'])
   if(slug==='etsy-sellers') references.push(
     ['Etsy · Listing titles and search relevance','https://www.etsy.com/seller-handbook/article/1399426136697'],
     ['Etsy · Offsite Ads','https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work'])
@@ -115,6 +158,8 @@ export default async function Industry({params}:Props) {
     references.push(['Meta · Advertising standards','https://eventsmanager.facebook.com/business/learn/lessons/advertising-standards-best-practices'])
   }
   if(slug==='b2b') references.push(['Google Ads · Enhanced conversions for leads','https://support.google.com/google-ads/answer/11021502?hl=en'])
+  const extra=slug==='electricians'?electricianSections:[]
+  const navigation=contents.flatMap(entry=>entry[0]==='budget'?[...extra.map(({id,label})=>[id,label]),entry]:[entry])
   const related=siblings[slug] ?? ['local-businesses','small-businesses']
   const date=publicationDate(slug)
   const plan='/plan?industry='+slug
@@ -135,7 +180,7 @@ export default async function Industry({params}:Props) {
           <aside className={s.aside}>
             <nav aria-label="In this playbook">
               <span className="eyebrow">In this playbook</span>
-              <ol>{contents.map(([id,label])=><li key={id}><a href={'#'+id}>{label}</a></li>)}</ol>
+              <ol>{navigation.map(([id,label])=><li key={id}><a href={'#'+id}>{label}</a></li>)}</ol>
               <div className={s.shortcuts}><a href="#questions">Common questions</a><a href="#sources">Sources</a></div>
             </nav>
             <Link href={plan} className={s.tool}><span className="eyebrow"><Calculator size={17} aria-hidden/> Free 30-day plan</span>
@@ -156,6 +201,11 @@ export default async function Industry({params}:Props) {
               <Example text={b.ads[2]} label="Example opening for Facebook or Instagram"/>
             </section>
             <section id="seo"><h2>Search engine optimisation</h2><CopyBlock text={b.seo}/></section>
+            {extra.map(({id,heading,answer,steps})=><section key={id} id={id}>
+              <h2>{heading}</h2>
+              <p>{answer}</p>
+              <ol>{steps.map(step=><li key={step}>{step}</li>)}</ol>
+            </section>)}
             <Budget slug={slug} scenario={b.scenario}/>
             <section id="checklist"><h2>Landing page checklist</h2><CampaignChecklist key={slug} items={b.checklist}/></section>
             <section id="test"><h2>Your first experiment</h2><CopyBlock text={b.test}/></section>

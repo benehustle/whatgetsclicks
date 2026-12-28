@@ -378,5 +378,47 @@ export const industries = [
     "uk": 170,
     "ca": 140,
     "au": 90
+  },
+  {
+    "slug": "real-estate-investors",
+    "name": "Real estate investors",
+    "volume": [
+      140,
+      110,
+      320,
+      null
+    ],
+    "us": 570,
+    "uk": 30,
+    "ca": 40,
+    "au": 40
+  },
+  {
+    "slug": "pest-control",
+    "name": "Pest control",
+    "volume": [
+      30,
+      390,
+      20,
+      null
+    ],
+    "us": 440,
+    "uk": 50,
+    "ca": 70,
+    "au": 70
+  },
+  {
+    "slug": "photographers",
+    "name": "Photographers",
+    "volume": [
+      50,
+      390,
+      70,
+      10
+    ],
+    "us": 520,
+    "uk": 100,
+    "ca": 40,
+    "au": 50
   }
 ]
