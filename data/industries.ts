@@ -420,5 +420,8 @@ export const industries = [
     "uk": 100,
     "ca": 40,
     "au": 50
-  }
+  },
+  {slug:'nonprofits', name:'Nonprofits', volume:[720,320,260,30], us:1330, uk:100, ca:110, au:60},
+  {slug:'apps', name:'App developers', volume:[390,140,20,10], us:560, uk:140, ca:80, au:80},
+  {slug:'doctors', name:'Doctors', volume:[70,210,210,10], us:500, uk:40, ca:90, au:90}
 ]

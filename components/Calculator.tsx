@@ -118,6 +118,7 @@ function Interactive({tool}:{tool:Tool}){
         </select>
       </div>
       <p className={s.micro}>Sample figures are illustrative. Changing currency keeps the same amounts.</p>
+      {slug==='customer-acquisition-cost-calculator'&&<p className={s.micro}>Use one period for costs and new customers. Enter margins as money per customer. Use zero for unknown margins.</p>}
       {slug==='roas-calculator'&&modes('marginMode','Product costs','Gross margin')}
       {slug==='cpc-calculator'&&modes('projectMode','Find CPC','Plan clicks')}
       {slug==='google-ads-budget-calculator'&&modes('sales','Leads','Sales')}

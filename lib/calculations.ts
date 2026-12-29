@@ -11,6 +11,7 @@ const floor=(x:number)=>Math.floor(Number(x.toPrecision(14)))
 
 export function calculate(slug:string,n:Numbers,o:ToolOptions={}):Outcome {
   const keys:Record<string,string[]>={
+    'customer-acquisition-cost-calculator':['spend','salesCosts','customers','lifetime','monthly'],
     'roas-calculator':['spend','revenue',o.marginMode?'margin':'cost'],
     'cpc-calculator':o.projectMode?['budget','cpc','target']:['spend','clicks'],
     'conversion-rate-calculator':['visitors','conversions','target'],
@@ -27,10 +28,22 @@ export function calculate(slug:string,n:Numbers,o:ToolOptions={}):Outcome {
   if(required.some(k=>n[k]>1e10))return invalid('Enter values up to 10 billion.')
   const percents=['margin','rate','ctr',...(slug==='conversion-rate-calculator'?['target']:[])]
   if(required.some(k=>percents.includes(k)&&n[k]>100))return invalid('Percentages must be between 0 and 100.')
-  const counts=['visitors','conversions','goal','traffic','leads','qualified','clicks','gLeads','gJobs','mLeads','mJobs',...(slug==='cpc-calculator'?['target']:[])]
+  const counts=['customers','visitors','conversions','goal','traffic','leads','qualified','clicks','gLeads','gJobs','mLeads','mJobs',...(slug==='cpc-calculator'?['target']:[])]
   if(required.some(k=>counts.includes(k)&&!Number.isInteger(n[k])))return invalid('Use whole numbers for counts.')
   if(required.some(k=>n[k]>0&&n[k]<0.000001))return invalid('Use at least 0.000001 for positive values.')
   switch(slug){
+    case 'customer-acquisition-cost-calculator':{
+      if(!n.customers)return invalid('Enter at least one new customer to calculate CAC.')
+      const total=n.spend+n.salesCosts
+      const cac=total/n.customers
+      return {results:[
+        metric('Customer acquisition cost',cac),
+        metric('Total acquisition costs',total),
+        metric('Advertising per new customer',n.spend/n.customers),
+        metric('LTV:CAC',n.lifetime>0?divide(n.lifetime,cac):null,'ratio'),
+        metric('CAC payback',divide(cac,n.monthly),'months')
+      ],note:'A dash means the relevant margin is unavailable or CAC is zero for the ratio. Payback assumes a steady monthly gross margin.'}
+    }
     case 'roas-calculator':{
       if(!n.spend)return invalid('Enter ad spend above zero to calculate ROAS.')
       const gross=o.marginMode?n.revenue*n.margin/100:n.revenue-n.cost

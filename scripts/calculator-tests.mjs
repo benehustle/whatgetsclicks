@@ -103,3 +103,20 @@ test('Input validation rejects malformed data and inconsistent funnel counts', (
     assert.deepEqual(result.results, []);
   }
 });
+
+test('CAC includes sales costs and uses gross margin for value and payback', () => {
+  const slug = 'customer-acquisition-cost-calculator';
+  const inputs = { spend: 1500, salesCosts: 900, customers: 20, lifetime: 360, monthly: 30 };
+  check(slug, inputs, [120, 2400, 75, 3, 4]);
+  check(slug, { ...inputs, spend: 0 }, [45, 900, 0, 8, 1.5]);
+  for (const patch of [{ customers: 0 }, { customers: 1.2 }, { spend: NaN }, { salesCosts: -1 }, { monthly: -5 }]) {
+    assert.ok(calculate(slug, { ...inputs, ...patch }).error);
+  }
+  for (const [patch, expected] of [
+    [{ monthly: 0 }, [120, 2400, 75, 3, null]],
+    [{ lifetime: 0 }, [120, 2400, 75, null, 4]],
+    [{ spend: 0, salesCosts: 0 }, [0, 0, 0, null, 0]]
+  ]) {
+    assert.deepEqual(calculate(slug, { ...inputs, ...patch }).results.map(r => r.value), expected);
+  }
+});
