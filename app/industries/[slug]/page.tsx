@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ArrowUpRight, Calculator } from 'lucide-react'
 import { industries } from '@/data/industries'
+import { sections, comparisons } from '@/data/industry-sections'
 import { first } from '@/data/industries-a'
 import { second } from '@/data/industries-b'
 import { Callout, Faq, Intro, Schema } from '@/components/Common'
@@ -12,18 +13,28 @@ import c from './industry.module.css'
 
 const marketplaces=['etsy-sellers','amazon-sellers']
 const december28=['real-estate-investors','pest-control','photographers']
+const december29=['nonprofits','apps','doctors']
+const updates:Record<string,[string,string]>={
+  'insurance-agents':['Google Ads for insurance brokers and agents, Meta Ads and SEO','Plan Google Ads for insurance brokers and agents by policy line. Track quote requests through to bound policies and compare Meta Ads and local SEO.'],
+  therapists:['Google Ads (formerly AdWords) for therapists and counsellors','Google Ads management for therapists, counsellors and psychologists. Compare agency fees, protect client privacy and match searches to open appointments.'],
+  plumbers:['Meta Ads for plumbers on Facebook and Instagram, Google Ads and SEO','Compare Meta ads for plumbers with Google Search. Plan Facebook ads for installations, route urgent calls to dispatch and measure cost per booked job.']
+}
 const publicationDate=(slug:string)=>
+  december29.includes(slug)?'2026-12-29':
   december28.includes(slug)?'2026-12-28':
   marketplaces.includes(slug)?'2026-12-25':
   ['accountants','cleaning-companies'].includes(slug)?'2026-12-24':
   ['healthcare','b2b','insurance-agents'].includes(slug)?'2026-12-23':published
 const siblings:Record<string,string[]>={
+  nonprofits:['small-businesses', 'local-businesses', 'b2b'],
+  doctors:['healthcare', 'dentists', 'therapists'],
+  apps:['saas', 'b2b', 'ecommerce'],
   accountants:['law-firms','b2b'], 'cleaning-companies':['local-businesses','moving-companies','pest-control'],
-  healthcare:['dentists','therapists'], b2b:['saas','small-businesses'],
-  'insurance-agents':['real-estate','law-firms'], dentists:['healthcare','med-spas'],
-  saas:['b2b','ecommerce'], 'real-estate':['insurance-agents','contractors','real-estate-investors','photographers'],
+  healthcare:['dentists','therapists','doctors'], b2b:['saas','small-businesses','apps','nonprofits'],
+  'insurance-agents':['real-estate','law-firms'], dentists:['healthcare','med-spas','doctors'],
+  saas:['b2b','ecommerce','apps'], 'real-estate':['insurance-agents','contractors','real-estate-investors','photographers'],
   'law-firms':['insurance-agents','b2b','accountants'], 'med-spas':['healthcare','chiropractors'],
-  therapists:['healthcare','local-businesses'], chiropractors:['healthcare','therapists'],
+  therapists:['healthcare','local-businesses','doctors'], chiropractors:['healthcare','therapists'],
   contractors:['roofers','electricians','real-estate-investors'], roofers:['contractors','hvac'],
   plumbers:['hvac','electricians','pest-control'], electricians:['plumbers','contractors'],
   hvac:['plumbers','roofers'], 'moving-companies':['real-estate','local-businesses','cleaning-companies'],
@@ -34,8 +45,8 @@ const siblings:Record<string,string[]>={
   photographers:['real-estate','local-businesses'],
   'etsy-sellers':['amazon-sellers','ecommerce','shopify-stores'],
   'amazon-sellers':['etsy-sellers','ecommerce','shopify-stores'],
-  ecommerce:['shopify-stores','saas',...marketplaces], 'shopify-stores':['ecommerce','small-businesses',...marketplaces],
-  'local-businesses':['small-businesses','restaurants','photographers'], 'small-businesses':['local-businesses','b2b']
+  ecommerce:['shopify-stores','saas',...marketplaces,'apps'], 'shopify-stores':['ecommerce','small-businesses',...marketplaces],
+  'local-businesses':['small-businesses','restaurants','photographers','nonprofits'], 'small-businesses':['local-businesses','b2b','nonprofits']
 }
 const playbooks = {...first, ...second}
 type Props = { params: Promise<{ slug: string }> }
@@ -95,14 +106,14 @@ function lookup(slug:string) {
   const description = slug==='electricians'
     ? 'Plan Google Ads and Meta ads for electricians. Compare urgent repair searches with Facebook and Instagram ads for installations, improve local SEO and track booked jobs.'
     : 'A marketing playbook for '+name+' with search terms, sample ads, a worked budget, a landing page checklist and a first campaign experiment.'
-  return {item, book, title, description, path}
+  return {item, book, title:updates[slug]?.[0]??title, description:updates[slug]?.[1]??description, path}
 }
 
 export async function generateMetadata({params}:Props) {
   const {slug}=await params
   const {title, description, path} = lookup(slug)
   const m=meta(title,description,path)
-  return {...m,openGraph:{...m.openGraph,type:'article' as const,publishedTime:publicationDate(slug),authors:[brand]}}
+  return {...m,openGraph:{...m.openGraph,type:'article' as const,publishedTime:publicationDate(slug),modifiedTime:updates[slug]?'2026-12-29':undefined,authors:[brand]}}
 }
 
 function CopyBlock({text}:{text:string}) {
@@ -123,12 +134,14 @@ function Budget({scenario,slug}:{scenario:number[],slug:string}) {
   const [spend,cpc,rate]=scenario
   const clicks=spend/cpc
   const outcomes=clicks*rate/100
-  const action=[...marketplaces,'ecommerce','shopify-stores'].includes(slug)?'order':
+  const action=slug==='nonprofits'?'donation':slug==='apps'?'install':[...marketplaces,'ecommerce','shopify-stores'].includes(slug)?'order':
     ['restaurants','hotels'].includes(slug)?'reservation':slug==='saas'?'trial signup':'enquiry'
   const plural=action==='enquiry'?'enquiries':action+'s'
   return <section id="budget">
     <h2>What could {usd(spend)} buy?</h2>
-    {december28.includes(slug)||slug==='electricians'?
+    {sections[slug]?
+      <p>In this illustrative monthly budget, {usd(spend)} in advertising spend buys {format(clicks)} clicks at {usd(cpc)} each. If {rate}% of those clicks turn into {plural}, the campaign generates {format(outcomes)} {plural} at {usd(spend/outcomes)} per {action}. Use your own campaign figures to check how the result changes.</p>:
+      december28.includes(slug)||slug==='electricians'?
       <p>In this illustrative scenario, {usd(spend)} in monthly ad spend could generate {format(outcomes)} enquiries at {usd(spend/outcomes)} each. That assumes {format(clicks)} clicks at {usd(cpc)} per click and a {rate}% enquiry rate. Actual costs and conversion rates depend on your market and offer.</p>:
       <p>Suppose you spend {usd(spend)} on ads in a month, pay {usd(cpc)} per click and turn {rate}% of clicks into {plural}. These inputs are illustrative. Actual costs and conversion rates depend on your market and offer.</p>}
     <div className={c.math}>
@@ -158,8 +171,16 @@ export default async function Industry({params}:Props) {
     references.push(['Meta · Advertising standards','https://eventsmanager.facebook.com/business/learn/lessons/advertising-standards-best-practices'])
   }
   if(slug==='b2b') references.push(['Google Ads · Enhanced conversions for leads','https://support.google.com/google-ads/answer/11021502?hl=en'])
-  const extra=slug==='electricians'?electricianSections:[]
-  const navigation=contents.flatMap(entry=>entry[0]==='budget'?[...extra.map(({id,label})=>[id,label]),entry]:[entry])
+  if(slug==='nonprofits') references.push(
+    ['Google Ad Grants','https://support.google.com/nonprofits/answer/18865830?hl=en'],
+    ['Ad Grants policy compliance','https://support.google.com/nonprofits/answer/9314402'])
+  if(slug==='apps') references.push(['Google Ads · About App campaigns','https://support.google.com/google-ads/answer/6247380?hl=en'])
+  if(slug==='doctors') references.push(
+    ['Google Ads · Healthcare and Medicines policy update, October 2025','https://support.google.com/adspolicy/answer/16606361?hl=en'],
+    ['HHS · HIPAA','https://www.hhs.gov/hipaa/index.html'])
+  const extra=slug==='electricians'?electricianSections:sections[slug]??[]
+  const comparison=comparisons[slug]
+  const navigation=contents.flatMap(entry=>entry[0]==='budget'?[...extra.map(({id,label})=>[id,label]),...(comparison?[[ 'channels','Channel comparison' ]]:[]),entry]:[entry])
   const related=siblings[slug] ?? ['local-businesses','small-businesses']
   const date=publicationDate(slug)
   const plan='/plan?industry='+slug
@@ -170,12 +191,12 @@ export default async function Industry({params}:Props) {
   return <>
     <article className={s.story}>
       <Schema data={{'@type':'Article',headline:title,description,url:base+path,mainEntityOfPage:base+path,
-        datePublished:date,author:org,publisher:org,image:base+'/brand/social.jpg',articleSection:'Industry playbooks',
+        datePublished:date,dateModified:updates[slug]?'2026-12-29':undefined,author:org,publisher:org,image:base+'/brand/social.jpg',articleSection:'Industry playbooks',
         citation:[base+research,...references.map(([,url])=>url)]}}/>
       <Intro title={title} text={lead} label={'Industry playbook  /  '+Math.ceil((words+300)/210)+' min read'}
         items={[[ 'Industry playbooks','/industries' ],[item.name,path]]}/>
       <div className="wrap">
-        <div className={s.byline}><strong>{brand} editorial team</strong><time dateTime={date}>{date.slice(-2)} December 2026</time></div>
+        <div className={s.byline}><strong>{brand} editorial team</strong><time dateTime={date}>{date.slice(-2)} December 2026</time>{updates[slug]&&<time dateTime="2026-12-29">Updated 29 December 2026</time>}</div>
         <div className={s.reader}>
           <aside className={s.aside}>
             <nav aria-label="In this playbook">
@@ -206,6 +227,12 @@ export default async function Industry({params}:Props) {
               <p>{answer}</p>
               <ol>{steps.map(step=><li key={step}>{step}</li>)}</ol>
             </section>)}
+            {comparison&&<section id="channels">
+              <h2>Choosing a channel</h2>
+              <table className={c.channels}><thead><tr><th scope="col">Channel</th><th scope="col">When to use it</th></tr></thead>
+                <tbody>{['Google Ads','Meta Ads','SEO'].map((channel,i)=><tr key={channel}><th scope="row">{channel}</th><td>{comparison[i]}</td></tr>)}</tbody>
+              </table>
+            </section>}
             <Budget slug={slug} scenario={b.scenario}/>
             <section id="checklist"><h2>Landing page checklist</h2><CampaignChecklist key={slug} items={b.checklist}/></section>
             <section id="test"><h2>Your first experiment</h2><CopyBlock text={b.test}/></section>
@@ -223,7 +250,7 @@ export default async function Industry({params}:Props) {
               <h2>Sources and method</h2>
               <p>{brand} wrote the example campaigns and exercises. The research report documents the keyword data. Review all suggested ad copy against your own offer and applicable advertising requirements.</p>
               <Link href={research}>Marketing search demand by industry<ArrowUpRight size={18} aria-hidden/></Link>
-              {references.map(([label,href])=><a key={href} href={href}>{label}<ArrowUpRight size={18} aria-hidden/></a>)}
+              {references.map(([label,href])=><a key={href} href={href}>{label}{sections[slug]&&' · accessed 29 December 2026'}<ArrowUpRight size={18} aria-hidden/></a>)}
             </section>
             <Link className="btn" href={plan}>Get my free 30-day plan <ArrowRight aria-hidden/></Link>
           </div>
@@ -242,6 +269,7 @@ export default async function Industry({params}:Props) {
         <Link href="/industries">All industry playbooks<ArrowUpRight aria-hidden/></Link>
       </div>
     </section>
-    <Callout/>
+    <Callout title={sections[slug]?'Compare management options':undefined}
+      text={slug==='nonprofits'?'If your organisation can manage an eligible Ad Grants account itself, paid management is optional. Our one-channel fee is US$299 per month. Ad spend is separate.':undefined}/>
   </>
 }

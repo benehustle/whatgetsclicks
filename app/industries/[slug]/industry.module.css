@@ -38,3 +38,6 @@
 }
 @media print{.exclusions>*{display:block}.exclusions button,.progress button{display:none}}
 @media(min-width:960px){.links.links{grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}}
+.body .channels :is(th,td){text-align:left;vertical-align:top}
+.body .channels td:last-child{font-weight:400}
+.body .channels tbody th{border-bottom:1px solid #14141250}

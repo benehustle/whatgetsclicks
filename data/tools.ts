@@ -14,6 +14,7 @@ export type Tool = {
 const cash=(key:string,label:string,initial:number,hint?:string):ToolField=>({key,label,initial,kind:'cash',hint})
 const count=(key:string,label:string,initial:number,hint?:string):ToolField=>({key,label,initial,kind:'count',hint})
 const pct=(key:string,label:string,initial:number,hint?:string):ToolField=>({key,label,initial,kind:'pct',hint})
+const cac='customer-acquisition-cost-calculator'
 const roas='roas-calculator',cpc='cpc-calculator',conversion='conversion-rate-calculator',google='google-ads-budget-calculator',meta='facebook-ads-cost-calculator',seo='seo-roi-calculator',lead='cost-per-lead-calculator',booked='booked-job-calculator'
 
 export const tools:Tool[]=[
@@ -29,13 +30,18 @@ export const tools:Tool[]=[
   },
   {
     slug:cpc,title:'CPC calculator',
-    description:'Work out the average cost of a click or estimate how much traffic a new campaign can buy within your budget.',
+    seoTitle:'Google Ads CPC Calculator | Cost per Click',
+    description:'Calculate average cost per click from Google Ads spend and clicks. Use the CPC estimator to plan a pay per click budget or price a traffic target.',
     fields:[cash('spend','Ad spend',750),count('clicks','Clicks',500),cash('budget','Available budget',750),cash('cpc','Expected cost per click',1.5),count('target','Target clicks',600)],
     formula:'Average CPC = ad spend ÷ clicks. Projected clicks = budget ÷ expected CPC, rounded down. Target spend = target clicks × expected CPC.',
     example:'A $750 campaign gets 500 clicks. That makes each click $1.50 on average. At the same price, reaching 600 clicks costs $900, so you need another $150.',
     tip:'Choose a consistent click type. If your goal is website traffic, count clicks through to the site across all campaigns.',
-    faq:[['Why is my CPC different from my bid?','A bid is the price you offer. Average CPC uses what you actually spent across all clicks.'],['Should I aim for the cheapest clicks?','Track what the clicks turn into. A $3 click converting at 10% costs $30 per lead. A $1 click converting at 2% costs $50 per lead.']],
-    related:[google,conversion,'ad-headline-generator']
+    faq:[
+      ['Why is my CPC different from my bid?', 'A bid tells the platform what you are willing to offer in an auction. Average CPC measures what you actually paid across the clicks you received. Compare spend and clicks for the same dates and campaign before comparing that average with a bid setting.'],
+      ['Should I aim for the cheapest clicks?', 'Choose clicks that bring in worthwhile enquiries at a sustainable cost. In an illustrative campaign, a $3 click converting at 10% costs $30 per lead. A $1 click converting at 2% costs $50 per lead. Check how many leads become paying customers before moving budget.'],
+      ['How can I estimate clicks before launch?', 'Divide the available advertising budget by an expected average cost per click and round down to whole clicks. Use a comparable campaign or a planning estimate as a starting point. Try a higher click price as well to see how much traffic you could lose.']
+    ],
+    related:[cac,google,conversion,'ad-headline-generator']
   },
   {
     slug:conversion,title:'Conversion rate calculator',
@@ -84,13 +90,18 @@ export const tools:Tool[]=[
   },
   {
     slug:lead,title:'Cost per lead calculator',
-    description:'Find your cost per enquiry, the share that qualify and how much each sales-ready lead actually costs.',
+    seoTitle:'Cost per Lead Calculator | Qualified CPL',
+    description:'Calculate cost per lead, cost per qualified lead and qualification rate from campaign spend and enquiries. Compare lead quality before changing your budget.',
     fields:[cash('spend','Campaign spend',1800),count('leads','Total leads',60),count('qualified','Qualified leads',36,'Use your sales team’s definition of a good fit.')],
     formula:'CPL = spend ÷ total leads. Qualified CPL = spend ÷ qualified leads. Qualification rate = qualified leads ÷ total leads × 100.',
     example:'A campaign spends $1,800 for 60 enquiries. Of those, 36 are in the service area and match the job type. That is $30 per enquiry, $50 per qualified lead and a 60% qualification rate.',
     tip:'Compare campaigns using the same spend definition and give your team time to contact the leads before judging quality.',
-    faq:[['Should I include agency fees?','For a full acquisition cost, add fees and creative costs to spend. Use media spend alone to compare results with an ad platform report.'],['What makes a lead qualified?','Agree on a simple rule before counting. For a trades business it could be a reachable homeowner in the service area requesting work you offer.']],
-    related:[booked,google,meta]
+    faq:[
+      ['Should I include agency fees?', 'Include agency fees and creative costs when you want the full cost of generating enquiries. Use media spend alone to reconcile results with the ad platform. Label each calculation and split shared costs consistently so a change in accounting does not look like a change in performance.'],
+      ['What makes a lead qualified?', 'A qualified lead meets the requirements your sales team sets before reviewing enquiries. For a trades business, that might mean a reachable homeowner inside the service area requesting work the crew offers. Record why leads fail the test so you can improve targeting or follow-up.'],
+      ['How should I count repeat enquiries?', 'Count a call and a form submission from the same person about the same job as one lead. Keep a reference in your sales records so later messages update that enquiry. Apply the same rule to every channel before calculating the cost per lead.']
+    ],
+    related:[cac,booked,google,meta,cpc]
   },
   {
     slug:booked,title:'Cost per booked job calculator',
@@ -130,5 +141,26 @@ export const tools:Tool[]=[
       ['Can I reuse Google Ads headlines on Facebook?', 'Use a search headline as a starting point for a Facebook hook. Someone scrolling through a feed may need more context than a person who just searched for the service. Pair the opening line with an image or demonstration that explains why the offer is relevant.']
     ],
     related:['negative-keyword-generator',cpc,google]
+  },
+  {
+    slug:cac,title:'Customer acquisition cost calculator',
+    seoTitle:'Customer Acquisition Cost Calculator (CAC)',
+    description:'Calculate CAC, ad spend per new customer, LTV:CAC and payback in months using sales costs and gross margin. Try an illustrative example or enter your figures.',
+    fields:[
+      cash('spend','Advertising spend',1500),
+      cash('salesCosts','Other marketing and sales costs',900,'Include management, staff, software and commissions. Exclude the ad spend above.'),
+      count('customers','New paying customers',20,'Count each first-time buyer once.'),
+      cash('lifetime','Lifetime gross margin per customer',360,'Expected lifetime revenue less direct costs.'),
+      cash('monthly','Monthly gross margin per customer',30)
+    ],
+    formula:'CAC = (advertising spend + other marketing and sales costs) ÷ new customers. Advertising-only cost = ad spend ÷ new customers. LTV:CAC = lifetime gross margin per customer ÷ CAC. Payback in months = CAC ÷ monthly gross margin per customer.',
+    example:'In one month a business spends $1,500 on ads and $900 on other acquisition costs. Its 20 new customers cost $2,400 ÷ 20 = $120 each, including $75 in advertising. Lifetime gross margin of $360 per customer gives a 3× ratio. At $30 gross margin per month, payback takes four months.',
+    tip:'A ratio below one means expected lifetime gross margin falls short of acquisition cost. Above one, the remainder still has to cover overheads. Test shorter retention and slower payback against your cash reserves before increasing spend.',
+    faq:[
+      ['Which costs belong in CAC?', 'Include advertising, management, commissions and the share of salaries and software used to win new customers. Allocate shared costs using a consistent rule, such as time spent on new sales. Keep delivery costs in gross margin and exclude spending devoted solely to retaining existing buyers.'],
+      ['Can I use revenue for lifetime value?', 'Use lifetime gross margin in this calculator so the ratio reflects what remains after direct costs. For a store, subtract product and fulfilment costs from expected sales after refunds. For a subscription, allow for direct service costs and the time customers typically stay.'],
+      ['How do I handle a long sales cycle?', 'Match acquisition spending to the customers it helped win where your records allow. Group prospects by the month they first enquired and wait for deals to close. If you use calendar totals instead, label the result clearly and compare several periods before drawing conclusions.']
+    ],
+    related:[lead,cpc,google,roas]
   }
 ]

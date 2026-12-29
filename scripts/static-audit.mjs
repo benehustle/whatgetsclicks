@@ -53,6 +53,15 @@ for(const path of paths)assert(reachable.has(path),'Missing within three clicks 
 const llms=read('/llms.txt.body')
 const generator='/tools/negative-keyword-generator'
 const answerHeadings={
+ '/industries/nonprofits':['When should nonprofits use Google Ad Grants or paid Google Ads?','How can a nonprofit make online donations easier?'],
+ '/industries/apps':['How should app developers measure acquisition beyond installs?','Why separate iOS and Android app campaigns?'],
+ '/industries/doctors':['How can doctors advertise new-patient registration responsibly?','What belongs on an individual doctor’s profile?'],
+ '/industries/insurance-agents':['How should insurance brokers structure Google Ads?','How do you track quote requests from insurance leads?'],
+ '/industries/therapists':['Does Google Ads work for therapists?','What does managed Google Ads for a therapy practice include?'],
+ '/industries/plumbers':['Do Meta ads on Facebook work for plumbers?','When should plumbers choose Google Ads instead of Meta Ads?'],
+ '/tools/customer-acquisition-cost-calculator':['What is customer acquisition cost?','How do you calculate customer acquisition cost?'],
+ '/tools/cpc-calculator':['How do you calculate CPC in Google Ads?'],
+ '/tools/cost-per-lead-calculator':['How do you calculate cost per lead?'],
  '/industries/electricians':[
   'How do Google Ads work for electricians?',
   'Do Meta ads work for electricians?',
@@ -63,11 +72,23 @@ const answerHeadings={
  '/compare/google-ads-management-cost':['How much does Google Ads management cost per month?']
 }
 const headlines='/tools/ad-headline-generator'
+const december29=[
+ '/industries/nonprofits',
+ '/industries/apps',
+ '/industries/doctors',
+ '/industries/therapists',
+ '/industries/plumbers',
+ '/tools/customer-acquisition-cost-calculator',
+ '/tools/cpc-calculator',
+ '/tools/cost-per-lead-calculator',
+ '/industries/insurance-agents'
+]
 for(const path of [
+ ...december29,
  '/industries/real-estate-investors','/industries/pest-control','/industries/photographers',
  '/industries/electricians','/compare/google-ads-management-cost','/tools/google-ads-budget-calculator',
  '/industries/etsy-sellers','/industries/amazon-sellers',headlines,'/compare/meta-ads-pricing',
- '/industries/healthcare','/industries/b2b','/industries/insurance-agents',generator,
+ '/industries/healthcare','/industries/b2b',generator,
  '/guides/how-much-does-google-ads-cost','/guides/how-much-do-facebook-ads-cost',
  '/industries/accountants','/industries/cleaning-companies'
 ]){
@@ -77,6 +98,15 @@ for(const path of [
  assert(llms.includes('('+origin+path+')'),path)
  assert(links.get('/'+group).has(path),path)
  const html=read(path+'.html')
+ if(december29.includes(path)){
+  assert(html.replace(/<!-- -->/g,'').includes('What Gets Clicks editorial team'),path)
+  assert(html.includes('accessed 29 December 2026'),path)
+  if(group==='industries'){
+   const budget=html.match(/<section id="budget"><h2>.*?<\/h2><p>(.*?)<\/p>/)?.[1]
+   const words=budget?.replace(/<!-- -->/g,'').trim().split(/\s+/).length
+   assert(words>=40&&words<=60,path+' budget answer')
+  }
+ }
  for(const heading of answerHeadings[path]??[]){
   const answer=html.split('<h2>'+heading+'</h2>')[1]?.match(/^\s*<p>([^<]+)<\/p>/)?.[1]
   assert(answer,path+' missing opening answer for '+heading)

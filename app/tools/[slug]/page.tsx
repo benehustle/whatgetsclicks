@@ -6,6 +6,7 @@ import AdHeadlines from '@/components/AdHeadlines'
 import HeadlineGuide from './HeadlineGuide'
 import NegativeKeywords from '@/components/NegativeKeywords'
 import NegativeGuide from './NegativeGuide'
+import {AcquisitionGuide} from './AcquisitionGuide'
 import Calculator from '@/components/Calculator'
 import {Crumbs,Faq} from '@/components/Common'
 import {meta,base,brand} from '@/lib/seo'
@@ -20,9 +21,9 @@ export async function generateMetadata({params}:Props){
   if(!tool)notFound()
   return meta('Free '+(tool.seoTitle??tool.title),tool.description,'/tools/'+slug)
 }
-function PlanPrompt(){
+function PlanPrompt({heading='Ready to put it to work?'}:{heading?:string}){
   return <div className={s.prompt}>
-    <h3>Ready to put it to work?</h3>
+    <h3>{heading}</h3>
     <Link className="btn dark" href="/plan">Get my free plan <ArrowRight size={18}/></Link>
   </div>
 }
@@ -53,6 +54,10 @@ export default async function ToolPage({params}:Props){
     </>:slug==='negative-keyword-generator'?<>
       <NegativeKeywords/>
       <NegativeGuide tool={tool}/>
+    </>:['customer-acquisition-cost-calculator','cpc-calculator','cost-per-lead-calculator'].includes(slug)?<>
+      <div id="calculator"><Calculator slug={slug}/></div>
+      <AcquisitionGuide tool={tool}/>
+      <PlanPrompt heading="Plan your next campaign"/>
     </>:slug==='google-ads-budget-calculator'?<>
       <div id="calculator"><Calculator slug={slug}/></div>
       <div className={s.reading}>
