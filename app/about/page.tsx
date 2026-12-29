@@ -1,3 +1,4 @@
+import {disclosure} from '@/lib/partners'
 import Link from 'next/link'
 import {ArrowRight} from 'lucide-react'
 import {Callout,Crumbs,Rows,Schema} from '@/components/Common'
@@ -22,9 +23,10 @@ export default function About(){
     <img src="/brand/runner.webp" width="480" height="480" alt=""/>
    </header>
    <section className="twocol section rule">
-    <div><span className="eyebrow">Our business model</span><h2>Learn for free. Hire us if you need help.</h2>
-     <p>We earn money from monthly marketing management. Our guides, calculators and planning tools are free to use whether you become a client or do the work yourself.</p>
-     <Link className="plainlink" href="/pricing">See our fees <ArrowRight/></Link>
+    <div><span className="eyebrow">Our business model</span><h2>Learn for free.</h2>
+     <p>Use our guides, calculators and planner to do the work yourself. If you want help, we point you to the connected business that handles that work.</p>
+     <p>{disclosure}</p>
+     <Link className="plainlink" href="/pricing">Compare partner prices <ArrowRight/></Link>
     </div>
     <Rows rows={[
      ['/guides','Learn the basics','Understand how each channel works and when it makes sense.'],

@@ -51,7 +51,7 @@ export const sections:Record<string,Section[]>={
       steps:['Ask reception which session times remain open.','Write factual ads about location, availability and fees without implying a diagnosis.','Keep booking data, symptoms and client contact details away from advertising platforms.']
     },{
       id:'management',label:'Management fees',heading:'What does managed Google Ads for a therapy practice include?',
-      answer:'Managed Google Ads for therapists should cover campaign planning, search term reviews, budget adjustments and privacy checks on enquiry routes. What Gets Clicks charges US$299 per month for one channel, US$499 for any two or US$699 for three. Advertising spend is separate.',
+      answer:'Managed Google Ads for therapists should cover campaign planning, search term reviews, budget adjustments and privacy checks on enquiry routes. Ask how the manager will match searches to available appointments and keep sensitive details out of reports. Advertising spend is separate.',
       steps:['Agree which practitioners, locations and appointment formats to promote.','Check that booking forms and private pages do not send data to ad platforms.','Review search terms and available hours with reception before moving budget.']
     }
   ],

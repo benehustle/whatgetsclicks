@@ -1,3 +1,4 @@
+import PartnerHandoff from '@/components/PartnerHandoff'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {ArrowUpRight,ArrowRight,Plus} from 'lucide-react'
@@ -32,6 +33,9 @@ export default async function ToolPage({params}:Props){
   const {slug}=await params
   const tool=tools.find(t=>t.slug===slug)
   if(!tool)notFound()
+  const partner=slug==='facebook-ads-cost-calculator'?'meta'
+    :slug==='google-ads-budget-calculator'?'google'
+    :slug==='seo-roi-calculator'?'seo':null
   const path='/tools/'+slug
   const schema={
     '@context':'https://schema.org','@type':'SoftwareApplication',
@@ -95,6 +99,7 @@ export default async function ToolPage({params}:Props){
       </div>
     </div>
     </>}
+    {partner&&<PartnerHandoff brands={[partner]} placement={slug} variant="compact"/>}
     <section className={s.more}>
       <h2>Related tools</h2>
       <div>{tool.related.map(key=>{

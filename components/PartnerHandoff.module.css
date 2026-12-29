@@ -1,0 +1,16 @@
+.grid,.card,.links{display:grid;gap:16px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:white;border:2px solid var(--ink);border-radius:12px;padding:clamp(20px,3vw,38px);align-content:space-between}
+.card h2,.card h3,.compact>h2{font-size:clamp(26px,3vw,40px);margin:8px 0}
+.links{justify-items:start;gap:10px}
+.links strong{display:block;margin-top:6px}
+.switcher,.grid+small{font-size:14px;color:var(--muted)}
+.switcher button{text-decoration:underline;padding:5px}
+.switcher button[aria-pressed=true]{font-weight:800;color:var(--ink);text-decoration:none}
+.grid+small{display:block;margin-top:16px;max-width:100ch}
+.compact{margin-block:32px}
+.compact .card{display:flex;align-items:center;flex-wrap:wrap;background:var(--yellow);justify-content:space-between;padding:22px;font-size:16px}
+.compact .links{flex:1 1 320px}
+.compact .card h2,.compact .card h3{font-size:26px}
+.cards>.grid:not(:first-child),.compact>.grid:not(:first-child){margin-top:20px}
+@media print{.compact{display:none}}

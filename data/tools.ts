@@ -63,7 +63,7 @@ export const tools:Tool[]=[
     tip:'Run a second scenario with more expensive clicks and a lower conversion rate. Compare the resulting cost per sale with your gross profit per sale.',
     faq:[
       ['How do I choose a conversion rate?','Divide leads or sales by clicks from the same campaign and period, then multiply by 100 to get a percentage. Choose the outcome that matches your monthly target. For a new campaign, test several assumptions and update the estimate once you have enough completed enquiries or sales.'],
-      ['Does this include management fees?','The Google Ads budget calculator estimates ad spend alone. Add management, creative and tracking costs separately when planning your monthly cash outlay. What Gets Clicks charges US$299 per month to manage Google Ads as a single channel. You pay Google separately for advertising.'],
+      ['Does this include management fees?','The Google Ads budget calculator estimates ad spend alone. Add management, creative and tracking costs separately when planning your monthly cash outlay. Use your quote to check whether the fee changes as you increase your budget. You pay Google separately for advertising.'],
       ['What cost per click should I enter?','Use the average cost per click for the searches and locations you plan to target. Divide campaign spend by clicks over the same period. If you have no history, try a range of estimates from Keyword Planner and see how each changes your monthly budget.']
     ],
     related:[cpc,conversion,booked]
@@ -83,7 +83,7 @@ export const tools:Tool[]=[
     description:'Estimate what additional organic traffic could be worth, the number of leads needed to break even and the return on your SEO fee.',
     fields:[cash('investment','Monthly SEO investment',299),count('traffic','Extra organic visits per month',500,'Only include visits above your baseline.'),pct('rate','Visit-to-lead rate',2),cash('value','Expected profit per lead',60,'Multiply the chance of a sale by gross profit per sale.')],
     formula:'Extra leads = additional visits × conversion rate. Monthly value = leads × expected profit per lead. ROI = (value − investment) ÷ investment × 100. Payback = one fee ÷ monthly value. Break-even leads = fee ÷ lead value, rounded up.',
-    example:'An extra 500 visits at a 2% conversion rate bring 10 leads. At $60 each that is $600 in monthly value. After the $299 fee, the return is $301, or about 101% ROI. Five leads cover the fee.',
+    example:'An extra 500 visits at a 2% conversion rate bring 10 leads. At $60 each that is $600 in monthly value. After an illustrative US$299 investment, the return is $301, or about 101% ROI. Five leads cover the fee.',
     tip:'Compare similar seasons and allow for brand demand. Only assign the lift you can reasonably attribute to SEO.',
     faq:[['How do I value a lead?','If one in five leads buys and each sale contributes $300 before marketing costs, a lead is worth $60 on average.'],['When will the campaign pay for itself?','This estimate covers one month of fees once traffic reaches your scenario. To measure full payback, track cumulative fees and actual incremental profit from the start.']],
     related:[conversion,lead,roas]
@@ -108,8 +108,8 @@ export const tools:Tool[]=[
     description:'Compare Google Ads and Meta Ads using jobs booked, lead quality and optional management fees for the same period.',
     fields:[cash('gSpend','Ad spend',3000),count('gLeads','Leads',40),count('gJobs','Jobs booked',10),cash('gFee','Management fee',299),cash('mSpend','Ad spend',3000),count('mLeads','Leads',100),count('mJobs','Jobs booked',6),cash('mFee','Management fee',299)],
     formula:'Cost per job = (ad spend + selected management fee) ÷ booked jobs. Booking rate = first bookings ÷ unique leads × 100. Compare each channel over the same period.',
-    example:'Google brings 40 leads and 10 jobs. Meta brings 100 leads and six jobs. At $3,000 in ads and $299 in fees per channel, each Google booking costs $329.90 and each Meta booking costs $549.83.',
-    tip:'For the US$499 Google Ads and Meta Ads bundle, you can allocate US$249.50 to each channel. Count each customer once and attribute each booking to a single source. Allow enough time for recent leads to book.',
+    example:'Google brings 40 leads and 10 jobs. Meta brings 100 leads and six jobs. With $3,000 in ads and an illustrative US$299 management fee per channel, each Google booking costs $329.90 and each Meta booking costs $549.83.',
+    tip:'Enter your actual management fees, or switch them off to compare ad spend alone. Count each customer once and attribute each booking to a single source. Allow enough time for recent leads to book.',
     faq:[['Why does the platform with cheaper leads cost more per job?','A smaller share of those enquiries may book. Follow-up speed, service area and customer intent can all change the outcome.'],['Does a lower cost per job mean higher profit?','Job size, cancellations and direct delivery costs also matter. Compare the expected gross profit from a booking with its acquisition cost.']],
     related:[lead,google,meta]
   },

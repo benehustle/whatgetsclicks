@@ -29,6 +29,6 @@ export function Faq({faqs}:{faqs:[string,string][]}){
   '@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}
  }))}}/><h2>Common questions</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}<Plus aria-hidden/></summary><p>{a}</p></details>)}</div>
 }
-export function Callout({label='Get expert help',title='Want us to run it?',text='Choose Google Ads, Meta Ads or SEO. Management starts at US$299 a month. Ad spend is separate.',href='/pricing',action='See pricing'}:{label?:string,title?:string,text?:string,href?:string,action?:string}){
+export function Callout({label='Get expert help',title='Need a hand?',text='Find a connected business for Google Ads, Facebook and Instagram ads, SEO or a website.',href='/get-started',action='Choose who can help'}:{label?:string,title?:string,text?:string,href?:string,action?:string}){
  return <aside className="callout"><div className="wrap"><div><span className="eyebrow">{label}</span><h2>{title}</h2><p>{text}</p></div><Link className="btn dark" href={href}>{action} <ArrowRight/></Link></div></aside>
 }

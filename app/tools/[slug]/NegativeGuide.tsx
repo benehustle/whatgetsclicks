@@ -39,7 +39,7 @@ export default function NegativeGuide({tool}:{tool:Tool}){
       <li><strong>Apply narrowly.</strong> Paste one formatted term per line into a shared list for campaigns with the same exclusions. Keep exceptions at campaign or ad group level. Record the date and save the previous list.</li>
       <li><strong>Audit next week.</strong> Compare the report with the previous week. Check whether unwanted variants still cost money and whether valuable searches disappeared. Investigate conflicts and remove overly broad exclusions.</li>
     </ol>
-    <p>Use the <Link href="/guides/google-ads">Google Ads guide</Link> to plan your campaign or <Link href="/plan">build a free 30-day plan</Link>. What Gets Clicks offers <Link href="/pricing">single-channel Google Ads management for US$299/month</Link>. Ad spend is separate.</p>
+    <p>Use the <Link href="/guides/google-ads">Google Ads guide</Link> to plan your campaign or <Link href="/plan">build a free 30-day plan</Link>. For outside help, check <Link href="/pricing">partner pricing</Link>. Ad spend is separate.</p>
     <Faq faqs={tool.faq}/>
     <Link href="/tools">Browse all free tools</Link>
   </div>

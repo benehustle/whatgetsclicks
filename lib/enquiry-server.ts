@@ -1,29 +1,6 @@
 import {createHash} from 'node:crypto'
-import Stripe from 'stripe'
-import {base} from './seo'
 
 export const canDeliver=()=>Boolean(process.env.RESEND_API_KEY?.trim() && process.env.ENQUIRY_FROM?.trim())
-export const canCheckout=()=>process.env.STRIPE_CHECKOUT_ENABLED==='true' && Boolean(process.env.STRIPE_SECRET_KEY?.trim())
-export function stripeClient(){
- if(!canCheckout())throw Error('Checkout disabled')
- return new Stripe(process.env.STRIPE_SECRET_KEY!,{timeout:10000,maxNetworkRetries:1})
-}
-export const sessionKey='wgc_checkout'
-export function checkoutBase(){
- const origin=new URL(process.env.CHECKOUT_ORIGIN||base)
- if(origin.protocol!=='https:'&&!(origin.protocol==='http:'&&['localhost','127.0.0.1'].includes(origin.hostname)))throw Error('Invalid checkout origin')
- return origin.origin
-}
-export async function paymentState(id?:string){
- if(!id||!/^cs_(test|live)_[a-zA-Z0-9]{8,190}$/.test(id)||!canCheckout())return null
- try{
-  const session=await stripeClient().checkout.sessions.retrieve(id)
-  if(session.metadata?.site!=='whatgetsclicks'||session.mode!=='subscription')return null
-  return {paid:session.status==='complete'&&session.payment_status==='paid',
-   retry:session.status==='open'&&session.url?.startsWith('https://checkout.stripe.com/')?session.url:null}
- } catch {return null}
-}
-
 export function failure(status:number){return Response.json({ok:false},{status})}
 // Per-instance backstop. Production traffic should also be limited at the edge.
 const hits=new Map<string,{until:number,count:number}>()

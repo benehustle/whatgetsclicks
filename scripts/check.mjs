@@ -5,9 +5,16 @@ import {second} from '../data/industries-b.ts'
 import {industries} from '../data/industries.ts'
 import {articles} from '../data/articles.ts'
 import {tools} from '../data/tools.ts'
-import {price,parseChannels} from '../lib/plans.ts'
+import {partnerUrl,brandKeys,partners} from '../lib/partners.ts'
+import {parseChannels} from '../lib/plans.ts'
 for(const asset of ['cursor.svg','wordmark.svg','google.webp','meta.webp','seo.webp','runner.webp','avatar.png','social.jpg','reverse.svg'])assert(fs.existsSync('public/brand/'+asset))
-assert.deepEqual([0,1,2,3].map(price),[0,299,499,699])
+assert.deepEqual(brandKeys,['meta','google','seo','web'])
+for(const key of brandKeys){
+ const url=new URL(partnerUrl(partners[key].url+'?existing=yes','test'))
+ assert.deepEqual(Object.fromEntries(url.searchParams),{
+  existing:'yes',utm_source:'whatgetsclicks',utm_medium:'referral',utm_campaign:'partner-handoff',utm_content:'test'
+ })
+}
 assert.deepEqual(parseChannels('google,seo,seo,invalid'),['google','seo'])
 const seen=new Map()
 const records={...first,...second}
@@ -34,4 +41,4 @@ for(const article of articles){
  assert(article.sources.length&&article.sources.every(([,link])=>new URL(link).protocol==='https:'))
 }
 for(const t of tools)assert(t.related.every(other=>slugs.has(other)),t.slug)
-console.log('Validated prices, assets, '+industries.length+' playbooks, '+articles.length+' articles and '+tools.length+' tools.')
+console.log('Validated partner links, assets, '+industries.length+' playbooks, '+articles.length+' articles and '+tools.length+' tools.')

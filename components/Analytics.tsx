@@ -19,7 +19,7 @@ export default function Analytics(){
   browser.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname})
   const event=(e:Event)=>{
    const {event,...props}=(e as CustomEvent).detail
-   browser.gtag?.('event',event,props)
+   browser.gtag?.('event',event,event==='partner_click'?{...props,transport_type:'beacon'}:props)
   }
   const click=(e:MouseEvent)=>{
    const href=(e.target as Element)?.closest?.('a.btn, a.plainlink')?.getAttribute('href')

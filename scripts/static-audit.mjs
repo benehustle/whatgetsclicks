@@ -4,6 +4,62 @@ import assert from 'node:assert/strict'
 const dir='.next/server/app'
 const read=p=>fs.readFileSync(dir+p,'utf8')
 const origin='https://whatgetsclicks.com'
+import {disclosure} from '../lib/partners.ts'
+const partnerHosts=new Map([
+ ['metaadsguys.com','meta'],['metaadsguys.com.au','meta'],['metaadsguys.co.nz','meta'],
+ ['thegaguys.com.au','google'],['seoguys.au','seo'],['webguys.com.au','web']
+])
+function checkPricing(content,path){
+ let text=content.replaceAll('<!-- -->','').replace(/&#36;|&dollar;/g,'$')
+ // The existing terms must retain their original billing paragraph.
+ if(path==='/terms.html')text=text.replace('Monthly fees are US$299 for one service, US$499 for any two, or US$699 for all three.','')
+ assert(!/US\$(499|699)|(?<!A)\$499|\bany (two|2)\b/i.test(text),'Old bundle pricing on '+path)
+}
+function checkPartner(href,path,tag){
+ const url=new URL(href.replaceAll('&amp;','&'),origin)
+ const key=partnerHosts.get(url.hostname.replace(/^www\./,''))
+ if(!key)return
+ assert.equal(url.searchParams.get('utm_source'),'whatgetsclicks',path)
+ assert.equal(url.searchParams.get('utm_medium'),'referral',path)
+ assert.equal(url.searchParams.get('utm_campaign'),'partner-handoff',path)
+ assert.match(url.searchParams.get('utm_content')??'',/^[a-z0-9-]+$/,path)
+ if(tag){
+  assert(tag.includes('data-partner="'+key+'"'),path)
+  if(key==='meta')assert.equal(url.origin+url.pathname,'https://metaadsguys.com/',path)
+ }
+ return key
+}
+for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>f.endsWith('.html'))){
+ const html=read('/'+file).replace(/<script>self\.__next_f[\s\S]*?<\/script>/g,'')
+ checkPricing(html,'/'+file)
+ const keys=[]
+ for(const [tag,href] of html.matchAll(/<a\b[^>]*?href="([^"]+)"[^>]*>/g)){
+  const key=checkPartner(href,file,tag)
+  if(key)keys.push(key)
+ }
+ if(['pricing.html','services.html'].includes(file))assert.deepEqual(keys,['meta','google','seo','web'],file)
+ const expected={
+  'meta-ads-management.html':'meta','google-ads-management.html':'google','seo.html':'seo',
+  'guides/meta-ads.html':'meta','guides/google-ads.html':'google','guides/seo.html':'seo',
+  'guides/how-much-do-facebook-ads-cost.html':'meta','compare/meta-ads-pricing.html':'meta',
+  'tools/facebook-ads-cost-calculator.html':'meta','tools/google-ads-budget-calculator.html':'google',
+  'tools/seo-roi-calculator.html':'seo'
+ }
+ if(expected[file])assert.deepEqual(keys,[expected[file]],file)
+ if(file.startsWith('industries/'))assert.equal(keys.length,0,file)
+ if(keys.length)assert.equal(html.split(disclosure).length,2,file)
+}
+for(const path of ['/pricing.md','/llms.txt']){
+ const body=read(path+'.body')
+ checkPricing(body,path)
+ assert.equal(body.split(disclosure).length,2,path)
+ for(const name of ['Meta Ads Guys','Google Ads Guys','SEO Guys','Web Guys'])assert(body.includes(name),path)
+ const hosts=new Set()
+ for(const [,href] of body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)){
+  if(checkPartner(href,path))hosts.add(new URL(href).hostname)
+ }
+ assert.deepEqual(hosts,new Set(partnerHosts.keys()),path)
+}
 const locs=path=>[...read(path+'.body').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>{
  const u=new URL(m[1])
  assert.equal(u.origin,origin)
@@ -19,7 +75,7 @@ for(const p of paths){
  if(p==='/contact')continue // dynamic
  if(p.endsWith('.md')){
   const markdown=read(p+'.body').trim()
-  assert(markdown.startsWith('# ')&&markdown.includes('US$299'),p)
+  assert(markdown.startsWith('# '),p)
   continue
  }
  const html=read(p==='/'?'/index.html':p+'.html')

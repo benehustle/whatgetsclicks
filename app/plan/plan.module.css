@@ -78,9 +78,9 @@
 .resultGrid > div {padding:clamp(1.35rem,2.8vw,2.65rem)}
 .focus {background:var(--yellow)}
 .progress {background:white;border-left:2px solid var(--ink);display:flex;flex-direction:column}
-.resultGrid h2, .hire h2 {font-size:clamp(2.25rem,3.65vw,3.9rem);margin:.32em 0}
+.resultGrid h2 {font-size:clamp(2.25rem,3.65vw,3.9rem);margin:.32em 0}
 .resultGrid p + p {margin-top:.75rem}
-.resultGrid p, .hire p {line-height:1.48}
+.resultGrid p {line-height:1.48}
 .count {font-size:.94rem;font-weight:750;padding:1rem 0 .5rem;margin-top:auto}
 .progress progress {width:100%;height:12px;border:0;border-radius:6px;overflow:hidden;background:#e8e5db;color:var(--orange);accent-color:var(--orange)}
 .progress progress::-webkit-progress-bar {background:#e8e5db}
@@ -101,9 +101,6 @@
 .plan .method {font-size:.95rem;line-height:1.55;margin:1.5rem 0;max-width:96ch;color:#514f48}
 .links a {font-weight:730;text-decoration:underline;text-underline-offset:4px;min-height:44px;line-height:1.35}
 .links a svg {flex:none}
-.hire {margin-top:2.8rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;background:var(--orange);border-radius:12px;padding:clamp(1.5rem,3.5vw,3.8rem)}
-.hire > div {max-width:48rem}
-.hire > a {flex-shrink:0}
 @media (max-width:850px) {
  .builder {grid-template-columns:1fr;gap:1.6rem}
  .lead {position:relative}
@@ -113,7 +110,6 @@
  .progress {border-left:0;border-top:2px solid var(--ink)}
  .resultGrid, .week {grid-template-columns:1fr}
  .week {gap:.5rem}
- .hire {align-items:start;flex-direction:column;gap:1.4rem}
 }
 @media (max-width:540px) {
  .sheet {padding:1.15rem;gap:1.15rem;box-shadow:4px 4px 0 var(--ink)}
@@ -130,7 +126,7 @@
  :global(body):has(.plan) :global(header),
  :global(body):has(.plan) :global(footer),
  :global(body):has(.plan) :global(nav),
- .actions,.hire,.links,.progress progress {display:none!important}
+ .actions,.links,.progress progress {display:none!important}
  .plan {font-size:10pt!important;width:100%!important;max-width:none!important;padding:0;margin:0}
  .plan h1 {font-size:24pt}
  .plan h2, .week h2 {font-size:15pt}

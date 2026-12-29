@@ -16,7 +16,7 @@ export type Article = {
   faqs: [string, string][]
   sources: [string, string][]
   tool: string
-  channels: string[]
+  channels: import('@/lib/plans').Channel[]
 }
 
 const sources = {
@@ -49,7 +49,7 @@ export const articles: Article[] = [
         body: [
           'Take a recent invoice and subtract the labor, parts, travel and other costs you incur to deliver that job. From what remains, reserve enough to cover overhead and your desired profit. The balance is your maximum acquisition cost.',
           'Suppose a US$600 repair costs $350 to deliver. You want $150 left for overhead and profit, so you can spend $100 winning the job. If one in four inquiries becomes a paid repair, your total marketing allowance is $25 per inquiry.',
-          'Allow for fixed costs before setting bids or budgets. Across 40 expected inquiries, that gives you $1,000 in total. A $299 management fee leaves $701 for ads, or about $17.53 per inquiry. If 10% of clicks produce inquiries, you can afford an average click of about $1.75. These figures illustrate a spending limit. Replace every assumption with your own numbers.',
+          'Allow for fixed costs before setting bids or budgets. Across 40 expected enquiries, that gives you $1,000 in total. An illustrative US$299 management fee leaves $701 for ads, or about $17.53 per enquiry. If 10% of clicks produce enquiries, you can afford an average click of about $1.75. These figures illustrate a spending limit. Replace every assumption with your own numbers.',
         ],
       },
       {
@@ -244,12 +244,12 @@ export const articles: Article[] = [
     category: 'guides',
     slug: 'how-much-does-google-ads-cost',
     title: 'How much does Google Ads cost?',
-    description: 'Estimate Google Ads spend from clicks and job margins. Compare percentage fees with flat US$299/month management and calculate your break-even CPC.',
+    description: 'Estimate Google Ads spend from clicks and job margins. Compare illustrative flat and percentage fees and calculate your break-even CPC.',
     datePublished: '2026-12-24',
     dateModified: '2026-12-24',
     tool: 'google-ads-budget-calculator',
     channels: ['google'],
-    intro: 'Google Ads costs you the spend you pay directly to Google, plus any management and production fees. What Gets Clicks charges US$299/month to manage Google Ads alone. To decide how much to put into clicks, start with the jobs you can deliver this month.',
+    intro: 'Google Ads costs include the spend you pay directly to Google, plus any management and production fees. To decide how much to put into clicks, start with the jobs you can deliver this month.',
     sections: [
       {
         heading: 'What determines your monthly Google Ads cost?',
@@ -267,7 +267,7 @@ export const articles: Article[] = [
         ],
         table: {
           caption: 'Illustrative monthly Google Ads budgets in USD, including management in both totals',
-          headers: ['Tier', 'Paid to Google', 'What Gets Clicks fee', 'Flat fee total', 'Example 15% fee', 'Percentage total'],
+          headers: ['Tier', 'Paid to Google', 'Example flat fee', 'Flat fee total', 'Example 15% fee', 'Percentage total'],
           rows: [
             ['Starter', 'US$1,000', 'US$299', 'US$1,299', 'US$150', 'US$1,150'],
             ['Growth', 'US$3,000', 'US$299', 'US$3,299', 'US$450', 'US$3,450'],
@@ -285,7 +285,7 @@ export const articles: Article[] = [
           'Subtract delivery costs and allocated overheads from the job price. Assume US$200 remains per job and you have room for five jobs.',
           'At a 25% close rate, five jobs require 20 enquiries. Each enquiry can support US$50 in total acquisition costs.',
           'At a 10% landing page conversion rate, plan for 200 clicks to generate those 20 enquiries.',
-          'Five jobs leave US$1,000 for acquisition. Subtract US$299 for management to get US$701 in available ad spend. Divide by 200 clicks and round down to a US$3.50 average CPC ceiling.',
+          'Five jobs leave US$1,000 for acquisition. Subtract an illustrative US$299 for management to get US$701 in available ad spend. Divide by 200 clicks and round down to a US$3.50 average CPC ceiling.',
         ],
         links: [['Model your Google Ads budget', '/tools/google-ads-budget-calculator'], ['Calculate your average CPC', '/tools/cpc-calculator'], ['Build a marketing plan', '/plan']],
       },
@@ -302,7 +302,7 @@ export const articles: Article[] = [
       ['Can I run Google Ads on US$500 a month?', 'Yes, if the clicks you can afford give you a useful test. In an illustrative US$500 total budget, US$299 for management leaves US$201 for Google. Divide that balance by your expected CPC and check whether the resulting clicks could reasonably produce a booking.'],
       ['Do I pay Google when someone calls from my ad?', 'A click on a call button can cost you money even if the caller hangs up before you answer. Compare billed interactions with connected calls and booked work. Schedule call assets for staffed hours if you regularly miss enquiries when the office is closed.'],
       ['How do I turn a monthly Google Ads limit into a daily budget?', 'For most campaigns running all month with a constant budget, divide the monthly ad spend allowance by 30.4 and round down to the nearest cent. Split that daily figure across your active campaigns. Recheck spending limits whenever you change budgets during the month.'],
-      ['Does the management fee increase if I raise Google Ads spend?', 'What Gets Clicks charges US$299/month for one channel regardless of ad spend. Managing two channels costs US$499/month and all three cost US$699/month. You pay Google directly for advertising. When comparing quotes, ask whether a higher budget changes the fee or triggers a minimum charge.'],
+      ['Does the management fee increase if I raise Google Ads spend?', 'A percentage fee rises with your budget unless a cap applies. A flat fee may stay the same within an agreed spending range. When comparing quotes, ask whether a higher budget changes the fee, triggers a minimum charge or adds work.'],
     ],
     sources: [sources.budget, ['Google Ads Help · Spending limits', 'https://support.google.com/google-ads/answer/10486637?hl=en'], ['Google Ads Help · Quality Score', 'https://support.google.com/google-ads/answer/6167118?hl=en'], sources.terms, sources.leads],
   },
@@ -310,12 +310,12 @@ export const articles: Article[] = [
     category: 'guides',
     slug: 'how-much-do-facebook-ads-cost',
     title: 'How much do Facebook Ads cost?',
-    description: 'Plan Meta Ads spend, see what drives Facebook CPM and CPL, and compare a sample agency retainer with flat US$299/month management.',
+    description: 'Plan Meta Ads spend, see what drives Facebook CPM and CPL, and compare two illustrative monthly management fees.',
     datePublished: '2026-12-24',
     dateModified: '2026-12-24',
     tool: 'facebook-ads-cost-calculator',
     channels: ['meta'],
-    intro: 'Facebook and Instagram share a Meta Ads budget when you run both placements in one campaign. You pay ad spend directly to Meta. What Gets Clicks manages both as one channel for US$299/month. The useful cost to track is what you spend to reach someone your sales team can actually help.',
+    intro: 'Facebook and Instagram share a Meta Ads budget when you run both placements in one campaign. You pay ad spend directly to Meta. The useful cost to track is what you spend to reach someone your sales team can actually help.',
     sections: [
       {
         heading: 'What drives your Facebook and Instagram Ads cost?',
@@ -327,12 +327,12 @@ export const articles: Article[] = [
       {
         heading: 'How much do Facebook Ads cost per month with management?',
         body: [
-          'Add your monthly Meta ad spend to US$299/month for What Gets Clicks management of Facebook and Instagram. Budget separately for any photography, video production or landing page work you commission. With an agency retainer, add the quoted monthly amount to the same media budget for a fair comparison.',
+          'Add your monthly Meta ad spend to an illustrative US$299 monthly management fee. Budget separately for any photography, video production or landing page work you commission. With an agency retainer, add the quoted monthly amount to the same media budget for a fair comparison.',
           'The illustrative retainer is a hypothetical quote for US$750/month, not an industry benchmark. Both totals exclude production. Ask each provider who supplies new footage and how often they will review lead quality with you.',
         ],
         table: {
           caption: 'Illustrative monthly Meta Ads budgets in USD, with a sample agency retainer',
-          headers: ['Tier', 'Paid to Meta', 'What Gets Clicks fee', 'Flat fee total', 'Example retainer', 'Retainer total'],
+          headers: ['Tier', 'Paid to Meta', 'Example flat fee', 'Flat fee total', 'Example retainer', 'Retainer total'],
           rows: [
             ['Starter', 'US$600', 'US$299', 'US$899', 'US$750', 'US$1,350'],
             ['Growth', 'US$1,500', 'US$299', 'US$1,799', 'US$750', 'US$2,250'],
@@ -359,11 +359,11 @@ export const articles: Article[] = [
           'Test a creative hook that shows the result a buyer wants, then compare an instant form with a landing page using the same offer. Ask one question that identifies a suitable buyer. Judge each version by qualified enquiries after follow-up and avoid premature edits based on a few early clicks.',
           'For a venue tour, open with the room set up for a particular guest count. Ask for the event date on both forms. An instant form saves typing, while a page can explain capacity and hire conditions. Keep the response time consistent and record why each unsuitable enquiry fell through.',
         ],
-        links: [['Compare Meta Ads pricing', '/compare/meta-ads-pricing'], ['Read the Meta Ads guide', '/guides/meta-ads'], ['See management plans', '/pricing'], ['View pricing in Markdown', '/pricing.md']],
+        links: [['Compare Meta Ads pricing', '/compare/meta-ads-pricing'], ['Read the Meta Ads guide', '/guides/meta-ads'], ['See partner pricing', '/pricing'], ['View pricing in Markdown', '/pricing.md']],
       },
     ],
     faqs: [
-      ['Do Facebook and Instagram need separate advertising budgets?', 'You can use a shared campaign budget for Facebook and Instagram placements. Review the placement breakdown alongside qualified enquiries before splitting spend. What Gets Clicks treats both platforms as one Meta Ads channel for US$299/month, with advertising billed separately by Meta.'],
+      ['Do Facebook and Instagram need separate advertising budgets?', 'You can use a shared campaign budget for Facebook and Instagram placements. Review the placement breakdown alongside qualified enquiries before splitting spend. Check that your creative works in each placement and that your team can follow up the enquiries promptly in each market.'],
       ['What is a good cost per Facebook lead for my business?', 'Multiply the amount you can spend acquiring a customer by the share of leads that become paying customers. That gives you an upper limit per lead. Deduct the management and production cost allocated to each lead before comparing the balance with the CPL in Ads Manager.'],
       ['Are Facebook instant forms cheaper than website leads?', 'Instant forms can reduce the effort of submitting an enquiry, but a lower submission cost can hide unreachable contacts. Compare the same offer through both routes, give each lead the same follow-up period and divide spend by the number of people who qualify for a quote.'],
       ['When should I stop a Facebook ad test?', 'Stop immediately if tracking fails, the offer expires or the campaign reaches your agreed spending limit. Otherwise, review results at the planned checkpoint after leads have had time to respond. If too few leads qualify to compare the ads confidently, record the result as inconclusive.'],
@@ -414,7 +414,7 @@ export const articles: Article[] = [
     faqs: [
       ['Which platform is cheaper?', 'The answer depends on what you buy. For a service business, divide all acquisition costs by new paying customers on each channel. Check the contribution from those customers as well as the cost.'],
       ['Should I split a small budget equally?', 'An equal split is useful only if both sides have enough spend and time to produce a useful comparison. Test one offer first when splitting the budget would leave each side with too little evidence.'],
-      ['How much is management for both?', 'What Gets Clicks charges US$499 per month for Google Ads and Meta Ads together, or US$299 per month for one channel. Advertising spend is separate.'],
+      ['How much is management for both?', 'Add the quoted Google Ads and Meta Ads fees to your two media budgets. Check whether both quotes include tracking setup so you can spot overlapping work.'],
     ],
     sources: [sources.search, sources.forms, sources.leads, sources.tests],
     tool: 'booked-job-calculator',
@@ -464,7 +464,7 @@ export const articles: Article[] = [
     faqs: [
       ['Does advertising improve my organic ranking?', 'Google says buying ads has no effect on inclusion or ranking in organic search. Paid search can help you learn which offers and language customers respond to.'],
       ['Can I stop ads once I rank organically?', 'Try a measured reduction on a specific set of searches. Compare total qualified business before and after, allowing for seasonality and changes in demand. Keep an eye on inquiries you may lose as well as media savings.'],
-      ['What does it cost to manage both?', 'At What Gets Clicks, Google Ads and SEO together are US$499 per month. The media budget is separate. Include any additional work your site requires when comparing total costs.'],
+      ['What does it cost to manage both?', 'Add Google Ads management, media spend and the cost of SEO over the same period. Include setup, content and any development work your site needs.'],
     ],
     sources: [sources.search, sources.starter, sources.seo, sources.performance],
     tool: 'seo-roi-calculator',
@@ -475,13 +475,13 @@ export const articles: Article[] = [
     slug: 'google-ads-management-cost',
     title: 'Google Ads Management Pricing and Monthly Fees',
     dateModified: '2026-12-28',
-    description: 'Compare Google Ads management pricing by flat fee, percentage of spend or hourly rate. See what US$299 a month covers and budget separately for clicks.',
-    intro: 'Google Ads management at What Gets Clicks costs US$299 per month. Your advertising budget is separate. In an illustrative month with US$1,000 of media, the two items total US$1,299 before any applicable taxes or additional work. Whether that makes sense depends on what a new customer contributes.',
+    description: 'Compare Google Ads management pricing by flat fee, percentage of spend or hourly rate. Work out the cost per customer including clicks and fees.',
+    intro: 'Allow for management and advertising separately. An illustrative US$299 monthly management fee plus US$1,000 in media comes to US$1,299 before taxes or additional work. Whether that makes sense depends on what a new customer contributes.',
     sections: [
       {
         heading: 'How much does Google Ads management cost per month?',
         body: [
-          'What Gets Clicks charges a flat monthly fee of US$299 for Google Ads alone, US$499 for any two channels or US$699 for all three. Ad spend is separate. Other providers may charge a percentage of ad spend or an hourly rate, so the monthly total can vary.',
+          'Google Ads management can cost a flat monthly fee, a percentage of advertising spend or an hourly rate. For example, an illustrative US$299 monthly fee stays fixed within the quoted scope. A percentage fee changes with spend. Add the advertising budget separately in each case.',
         ],
         table: {
           caption: 'How to compare monthly management quotes',
@@ -517,7 +517,7 @@ export const articles: Article[] = [
       {
         heading: 'Measure the extra value of hiring someone',
         body: [
-          'If you already spend $1,000 and intend to keep doing so, the decision to hire a manager adds $299. At $150 contribution per extra job, two more jobs cover that fee by $1. Compare against the results you could reasonably expect running the account yourself.',
+          'If you already spend $1,000 and intend to keep doing so, hiring a manager adds an illustrative US$299. At $150 contribution per extra job, two more jobs cover that fee by $1. Compare against the results you could reasonably expect running the account yourself.',
           'Count time savings separately. If managing campaigns takes four hours a month, the fee works out to $74.75 per hour freed up, assuming all four hours disappear. Include the time you will still spend approving changes and reviewing results.',
         ],
       },
@@ -530,8 +530,8 @@ export const articles: Article[] = [
       },
     ],
     faqs: [
-      ['Does the US$299 include clicks?', 'The US$299 monthly fee covers management of one channel. Google charges separately for advertising. To estimate your total monthly outlay, add your planned Google Ads spend to the management fee, then check the quote for any additional work and applicable taxes.'],
-      ['What happens if I add another channel?', 'What Gets Clicks charges US$499 per month in total for any two channels. You can pair Google Ads with Meta Ads or SEO. Managing all three costs US$699 per month. Set aside a separate advertising budget for each paid platform you use.'],
+      ['Does the example fee include clicks?', 'The illustrative US$299 monthly fee covers management of one channel. Google charges separately for advertising. To estimate your total monthly outlay, add your planned Google Ads spend to the management fee, then check the quote for any additional work and applicable taxes.'],
+      ['What happens if I add another channel?', 'Ask for a separate quote covering the extra work. Check which tasks overlap, particularly conversion tracking and reporting. Allow for creative production or website changes, then set aside a separate advertising budget for each paid platform you plan to use.'],
       ['Is management worth it on a small budget?', 'Management is worth considering when the extra profit or time saved can cover the fee. Divide the monthly fee by the contribution from one extra customer and round up. If that many additional sales would exceed your capacity, focus on improving the existing campaign yourself.'],
     ],
     sources: [sources.fees, sources.budget, sources.access],
@@ -543,20 +543,20 @@ export const articles: Article[] = [
     slug: 'flat-fee-vs-percentage-of-ad-spend',
     title: 'Flat fee vs percentage of ad spend',
     description: 'Compare fixed and percentage management fees with a crossover calculation, minimum charges and a seasonal budget example.',
-    intro: 'Divide the fixed monthly fee by the percentage written as a decimal. A US$299 flat fee and an illustrative 15% fee cost the same at about US$1,993.33 in monthly ad spend. That shortcut works when the percentage plan has no minimum, cap or base fee and the scope is equivalent.',
+    intro: 'Divide the fixed monthly fee by the percentage written as a decimal. An illustrative US$299 flat fee and a hypothetical 15% fee cost the same at about US$1,993.33 in monthly ad spend. That shortcut works when the percentage plan has no minimum, cap or base fee and the scope is equivalent.',
     sections: [
       {
         heading: 'Price three different months',
         body: [
           'A flat fee stays the same within the agreed scope. A percentage moves with the amount used for billing. For a seasonal business, the cheapest structure in the slow month may cost more over the full year.',
-          'At a hypothetical 15%, $800 of monthly media costs $120 to manage, $2,000 costs $300 and $5,000 costs $750. At $299 flat, the management bill for those three months totals $897. The percentage bills add up to $1,170. That is a $273 difference for the same $7,800 of media.',
+          'At a hypothetical 15%, $800 of monthly media costs $120 to manage, $2,000 costs $300 and $5,000 costs $750. At an illustrative US$299 flat fee, the management bill for those three months totals $897. The percentage bills add up to $1,170. That is a $273 difference for the same $7,800 of media.',
         ],
       },
       {
         heading: 'Look for the minimum and the base fee',
         body: [
           'If a proposal says “15% with a $250 minimum,” the $800 month costs $250 to manage. The minimum replaces the lower figure. If it says “$250 plus 15%,” the same month costs $370. A single word changes the bill by $120.',
-          'For a base fee plus a percentage, subtract the base from the flat fee before dividing by the percentage. A $99 base plus 10% meets a $299 flat fee at $2,000 of media. If a proposal has tiers, run each month through the actual schedule.',
+          'For a base fee plus a percentage, subtract the base from the flat fee before dividing by the percentage. A $99 base plus 10% meets an illustrative US$299 flat fee at $2,000 of media. If a proposal has tiers, run each month through the actual schedule.',
         ],
       },
       {
@@ -575,7 +575,7 @@ export const articles: Article[] = [
         heading: 'Put the fee difference in business terms',
         body: [
           'At $5,000 of spend the example percentage fee is $451 higher. If each additional sale contributes $200 before marketing, that provider would need to deliver the equivalent of three extra sales to cover the difference, assuming everything else stays equal.',
-          'A provider may also save you production costs or staff time. Estimate those benefits separately and ask for evidence of the extra work. What Gets Clicks uses a US$299 monthly fee for one channel, with media spend separate.',
+          'A provider may also save you production costs or staff time. Estimate those benefits separately and ask for evidence of the extra work. Keep media spend separate in both quotes.',
         ],
       },
     ],
@@ -644,7 +644,7 @@ export const articles: Article[] = [
     slug: 'seo-pricing',
     title: 'How much does SEO cost?',
     description: 'Compare SEO audits, projects and monthly retainers, estimate implementation costs and decide how much extra business would justify the work.',
-    intro: 'What Gets Clicks prices SEO at US$299 per month as a single channel. To compare that with another quote, choose one page on your website and ask each provider what they would investigate, who would make the changes and how you would know whether the work helped.',
+    intro: 'To compare SEO quotes, choose one page on your website and ask each provider what they would investigate, who would make the changes and how you would know whether the work helped.',
     sections: [
       {
         heading: 'Choose a way to buy the work',
@@ -669,7 +669,7 @@ export const articles: Article[] = [
       {
         heading: 'Calculate the sales needed to cover the work',
         body: [
-          'Suppose you plan for three months of service at US$299 and a separately quoted $450 developer task. The total is $1,347. At $90 contribution per extra order after product, shipping and other variable costs, 15 additional orders would cover the investment.',
+          'Suppose you plan for three months of service at an illustrative US$299 per month and a separately quoted $450 developer task. The total is $1,347. At $90 contribution per extra order after product, shipping and other variable costs, 15 additional orders would cover the investment.',
           'If 2% of comparable organic visits become orders, 15 orders would require about 750 additional visits at the same rate. A better product page might also convert existing visitors more often. Model those two effects separately so you do not count the same order twice.',
           'Three months is a budgeting example. Search visibility can take longer to change. Compare actual incremental contribution with all costs over a period that fits the buying cycle, and include ongoing costs if you extend the project.',
         ],
@@ -720,7 +720,7 @@ export const articles: Article[] = [
       {
         heading: 'How much does Meta Ads management cost each month?',
         body: [
-          'What Gets Clicks charges US$299 a month to manage Meta Ads across Facebook and Instagram. Any two channels cost US$499 a month and all three cost US$699. You pay ad spend separately. To compare quotes, ask how the fee changes when you increase or reduce your advertising budget.',
+          'Monthly management depends on the work you need and how the provider charges. Compare fixed quotes with hourly rates and percentage fees at your planned spend. Ask who supplies creative assets, checks lead quality and reviews the budget. Allow for payments to Meta separately.',
         ],
         table: {
           caption: 'Monthly management options, excluding ad spend',
@@ -730,15 +730,15 @@ export const articles: Article[] = [
             ['Freelancer', 'Use the quoted hours and rate or project fee', 'Does the quote cover ongoing reviews?'],
             ['Percentage-of-spend agency', 'Multiply spend by the agreed rate', 'Check minimum fees and rate bands'],
             ['Traditional agency retainer', 'Use the monthly quote plus approved extras', 'Check creative revisions and reporting'],
-            ['What Gets Clicks flat fee', 'US$299/month for one channel, US$499/month for two or US$699/month for three', 'Meta Ads counts as one channel alongside Google Ads and SEO'],
+            ['Flat-fee specialist', 'Allow for the agreed monthly scope', 'Which assets and placements does the quote cover?'],
           ],
         },
-        links: [['See Meta Ads inclusions', '/meta-ads-management'], ['Compare monthly plans', '/pricing']],
+        links: [['Explore Meta Ads management', '/meta-ads-management'], ['Compare partner pricing', '/pricing']],
       },
       {
         heading: 'How do Meta ad spend and management fees stay separate?',
         body: [
-          'Pay Meta directly for advertising through your business ad account. Pay What Gets Clicks separately for campaign management. For a single Meta Ads plan, add US$299 to the amount you expect Meta to bill each month, then allow for applicable taxes and separately agreed work.',
+          'Pay Meta directly for advertising through your business ad account. For this example, add an illustrative US$299 management fee to the amount you expect Meta to bill each month, then allow for applicable taxes and separately agreed work.',
           'Reconcile the platform charges against the same campaign dates as the management invoice. If someone quotes a single monthly total, ask how much of it will reach Meta.',
         ],
         table: {
@@ -756,7 +756,7 @@ export const articles: Article[] = [
       {
         heading: 'What extra costs belong in a Facebook and Instagram Ads budget?',
         body: [
-          'Allow for the work needed to turn an ad response into a booking. That can include photography, video production, landing page changes, conversion tracking and staff time to follow up enquiries. What Gets Clicks tests ad copy and creative using your assets. Confirm any production or development costs separately.',
+          'Allow for the work needed to turn an ad response into a booking. That can include photography, video production, landing page changes, conversion tracking and staff time to follow up enquiries. Ask who will test ad copy and creative using your assets. Confirm any production or development costs separately.',
           'Use these checks before signing a quote.',
         ],
         steps: [
@@ -778,9 +778,9 @@ export const articles: Article[] = [
       },
     ],
     faqs: [
-      ['Do Facebook and Instagram count as two channels?', 'Facebook and Instagram together count as one Meta Ads channel at What Gets Clicks. Management costs US$299 a month for that channel. If you also choose Google Ads or SEO, the two-channel fee is US$499 a month. You pay advertising spend separately.'],
+      ['Do Facebook and Instagram count as two channels?', 'Facebook and Instagram are placements you can use in the same Meta campaign. Ask whether the management quote covers both placements, including creative variations and reporting. Check the breakdown by placement before deciding whether to split the budget or change the ads.'],
       ['Is US$500 a recommended starting budget?', 'US$500 is an illustrative advertising budget. Set a test limit using the contribution from a completed job, the share of enquiries that become bookings and the cash you can spare while waiting for payment. Allow room for management fees before committing money to Meta.'],
-      ['Will my management fee rise if I increase ad spend?', 'Increasing ad spend alone leaves your What Gets Clicks management fee unchanged. The monthly fee depends on the number of channels you choose. One costs US$299, any two cost US$499 and all three cost US$699. Additional advertising spend goes to the platform separately.'],
+      ['Will my management fee rise if I increase ad spend?', 'A percentage fee generally rises as spend increases. A flat fee can stay the same within the agreed scope. Check for minimum charges, spending bands and extra creative work before increasing the budget. You still pay Meta for the additional advertising.'],
       ['Why is my cost per lead higher than the figure in Ads Manager?', 'Your cost per lead can be higher if you include management fees or remove duplicate and invalid enquiries. Match the campaign dates and lead definition first. Then divide advertising spend alone by the same lead count before adding fees and filtering for qualified enquiries.'],
     ],
     sources: [
@@ -811,7 +811,7 @@ export const articles: Article[] = [
           rows: [
             ['Demand type', 'Introduce an offer while people browse', 'Answer existing search demand'],
             ['Speed to first enquiries', 'Enquiries can start once ads run', 'Discovery and indexing take time. Enquiries may follow later'],
-            ['What Gets Clicks fees', 'US$299/month plus ad spend', 'US$299/month alone or US$499/month for both channels together, plus Meta ad spend'],
+            ['Costs to allow for', 'Ad spend, creative production and management', 'Technical fixes, content and ongoing reviews'],
             ['Creative and content', 'Images, footage, copy and a response path', 'Useful pages, technical access and subject expertise'],
             ['Compounding effect', 'Test findings can inform later campaigns. Paid delivery stops when paused', 'Useful pages can keep attracting searches as you improve the site'],
             ['Best fit', 'A visual offer with a clear next step', 'Recurring questions about services, products or locations'],
@@ -847,7 +847,6 @@ export const articles: Article[] = [
           rows: [
             ['Meta Ads alone', '6 × US$299', 'US$6,000', 'US$7,794'],
             ['SEO alone', '6 × US$299', 'US$0', 'US$1,794'],
-            ['Both channels', '6 × US$499', 'US$6,000', 'US$8,994'],
           ],
         },
         steps: [
@@ -856,13 +855,13 @@ export const articles: Article[] = [
           'Match calls and forms to a single customer record so a return visit through search does not count as another job.',
           'Each month, subtract cumulative spend from the contribution on paid jobs. Review outstanding quotes separately.',
         ],
-        links: [['Check bundle pricing', '/pricing'], ['Plan your first month', '/plan']],
+        links: [['Check partner pricing', '/pricing'], ['Plan your first month', '/plan']],
       },
     ],
     faqs: [
       ['Can I run Meta Ads while waiting for SEO work to take effect?', 'Yes. Use a separate ad budget and keep a record of page changes so you can interpret changes in enquiry quality.'],
       ['Does paying for Meta Ads improve Google rankings?', 'Buying Meta ads does not buy organic placement on Google. You can use questions from ad responses to improve your website.'],
-      ['How much does adding SEO to Meta Ads cost?', 'Management rises from US$299 to US$499 a month with What Gets Clicks, a difference of US$200. You still pay Meta directly.'],
+      ['How much does adding SEO to Meta Ads cost?', 'Add the SEO quote, setup and any development costs to your existing Meta budget. Convert weekly and monthly charges to the same period first.'],
       ['Is six months a guaranteed payback period?', 'No. Six months is an illustrative budgeting window. Payback depends on costs, job margins and how long customers take to book and pay.'],
     ],
     sources: [sources.forms, sources.creative, sources.starter, sources.performance],
@@ -884,9 +883,9 @@ export const articles: Article[] = [
         ],
         table: {
           caption: 'Marketing responsibilities and costs, with ad spend separate in every model',
-          headers: ['Decision', 'In-house marketer', 'Traditional agency retainer', 'What Gets Clicks flat-fee subscription'],
+          headers: ['Decision', 'In-house marketer', 'Traditional agency retainer', 'Flat-fee specialist'],
           rows: [
-            ['Monthly cash cost', 'Pay, payroll on-costs and tools', 'Quoted retainer plus approved extras', 'US$299 for one channel, US$499 for two or US$699 for three'],
+            ['Monthly cash cost', 'Pay, payroll on-costs and tools', 'Quoted retainer plus approved extras', 'Fixed fee for agreed tasks'],
             ['Ramp time', 'Recruitment, notice and induction', 'Briefing, access and team scheduling', 'Scope confirmation, access and asset checks'],
             ['Channel coverage', 'Depends on the hire’s skills', 'Depends on named specialists and scope', 'Google Ads, Meta Ads and SEO'],
             ['Day-to-day work', 'Coordinate offers and work with sales', 'Deliver work against the agreed brief', 'Manage selected campaigns or prioritise SEO improvements'],
@@ -910,7 +909,7 @@ export const articles: Article[] = [
         heading: 'When does an agency or flat-fee subscription make more sense?',
         body: [
           'Choose an agency when a project needs several specialists working to one deadline and the quote covers their work. Choose flat-fee management when your team can supply existing pages and creative assets but needs someone to manage ads, review lead quality or improve organic search visibility.',
-          'Ask each provider to describe what happens when a campaign sends customers to a broken booking form. Who can diagnose the problem, who can edit the site and who approves the repair? What Gets Clicks scopes website builds, custom development, photography and video production separately.',
+          'Ask each provider to describe what happens when a campaign sends customers to a broken booking form. Who can diagnose the problem, who can edit the site and who approves the repair? Check whether website builds, custom development, photography and video production cost extra.',
         ],
         links: [['See how management works', '/how-it-works'], ['Compare flat fees and percentage fees', '/compare/flat-fee-vs-percentage-of-ad-spend']],
       },
@@ -930,7 +929,7 @@ export const articles: Article[] = [
     ],
     faqs: [
       ['Can an in-house marketer work with a flat-fee provider?', 'Yes. Your marketer can own offers and sales feedback while the provider manages selected channels. Agree who can change budgets and publish edits.'],
-      ['Does a three-channel plan include a new website?', 'No. The US$699 monthly fee covers Google Ads, Meta Ads and SEO management. Website builds and custom development are scoped separately.'],
+      ['Does marketing management include a new website?', 'Check the scope in writing. Ask for a separate breakdown of design, development, hosting and maintenance before comparing quotes.'],
       ['How can I compare two very different agency quotes?', 'Give both providers the same list of tasks. Ask them to identify the person responsible, the output, the approval process and any separate charges for each task.'],
       ['What should I have before a provider leaves?', 'Confirm you can sign in as an administrator, access billing and export reports. Collect agreed assets and outstanding tasks, then remove access that is no longer needed.'],
     ],
