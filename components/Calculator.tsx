@@ -122,7 +122,7 @@ function Interactive({tool}:{tool:Tool}){
       {slug==='roas-calculator'&&modes('marginMode','Product costs','Gross margin')}
       {slug==='cpc-calculator'&&modes('projectMode','Find CPC','Plan clicks')}
       {slug==='google-ads-budget-calculator'&&modes('sales','Leads','Sales')}
-      {booked?<><label className={s.check}><input type="checkbox" checked={!!options.fees} onChange={e=>{setOptions({fees:e.target.checked});edited()}}/> Include management fees</label>
+      {booked?<><label className={s.check}><input type="checkbox" checked={!!options.fees} onChange={e=>{setOptions({fees:e.target.checked});edited()}}/> Include estimated management fees</label>
         <div className={s.compare}>{['Google Ads','Meta Ads'].map((name,i)=><fieldset key={name}>
           <legend>{name}</legend>
           {fields.filter(f=>f.key.startsWith(i?'m':'g')).map(renderField)}

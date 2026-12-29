@@ -11,7 +11,7 @@ export const metadata={metadataBase:new URL(base),icons:{icon:'/favicon.svg',app
 export const viewport={themeColor:'#faf7ed',width:'device-width',initialScale:1}
 const groups=[
  ['Learn',['Guides','/guides'],['Industry playbooks','/industries'],['Comparisons','/compare'],['Research','/research'],['Free calculators','/tools'],['My marketing plan','/plan']],
- ['Management',['Google Ads','/google-ads-management'],['Meta Ads','/meta-ads-management'],['SEO','/seo'],['Plans & pricing','/pricing'],['How it works','/how-it-works'],['Get started','/get-started']],
+ ['Get help',['Google Ads','/google-ads-management'],['Meta Ads','/meta-ads-management'],['SEO','/seo'],['Partner pricing','/pricing'],['How it works','/how-it-works'],['Get started','/get-started']],
  ['Company',['About us','/about'],['Contact','/contact'],['Privacy','/privacy'],['Terms','/terms']]
 ] as const
 export default function Layout({children}:{children:React.ReactNode}){
@@ -21,7 +21,7 @@ export default function Layout({children}:{children:React.ReactNode}){
  <main id="main">{children}</main>
  <footer><div className="wrap"><div className="footgrid"><div><Link href="/"><img src="/brand/reverse.svg" alt={brand} width="300" height="30"/></Link><p>Practical marketing advice for business owners.</p><a href={'mailto:'+address}>{address}</a></div>
  {groups.map(([title,...items])=><div key={title}><strong>{title}</strong>{items.map(([text,url])=><Link key={url} href={url}>{text}</Link>)}</div>)}</div>
- <div className="footline"><span>© 2026 What Gets Clicks</span><span>Management fees in USD. Ad spend is separate.</span></div></div></footer>
+ <div className="footline"><span>© 2026 What Gets Clicks</span><span>Free guides and tools. Get help directly from our connected brands.</span></div></div></footer>
  <Schema data={{'@type':'Organization','@id':base+'/#org',name:brand,url:base,logo:base+'/brand/avatar.png',email:address}}/>
  <Analytics/>
  </body></html>

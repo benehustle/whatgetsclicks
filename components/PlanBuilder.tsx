@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import PartnerHandoff from './PartnerHandoff'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Pencil, Printer, RotateCcw, Save } from 'lucide-react'
 import { audiences, buildPlan, calculators, channels, goals, starter, websiteHost, type Brief, type Industry } from './PlanLogic'
 import s from '@/app/plan/plan.module.css'
@@ -249,14 +250,7 @@ export default function PlanBuilder({ industries }: { industries: Industry[] }) 
         {industry && <Link href={'/industries/' + industry.slug}>{industry.name} marketing guide <ArrowUpRight size={18}/></Link>}
         <Link href={'/tools/' + calculator.slug}>{calculator.name} <ArrowUpRight size={18}/></Link>
       </div>
-      <aside className={s.hire}>
-        <div>
-          <div className="eyebrow">Optional management</div>
-          <h2>Want help with {channel}?</h2>
-          <p>One channel US$299/month, any two US$499/month or all three US$699/month. Ad spend is separate.</p>
-        </div>
-        <Link href={'/get-started?channels=' + result.channel} className="btn dark">Get expert help <ArrowRight size={19}/></Link>
-      </aside>
+      <PartnerHandoff brands={[result.channel]} placement="plan" variant="compact" heading={'Want help with '+channel+'?'}/>
     </article>
   )
 }

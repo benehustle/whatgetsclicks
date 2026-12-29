@@ -1,10 +1,15 @@
-import {Intro,Callout,Rows} from '@/components/Common'
+import {Intro,Rows,Title} from '@/components/Common'
 import Services from '@/components/Services'
+import PartnerHandoff from '@/components/PartnerHandoff'
+import {brandKeys} from '@/lib/partners'
 import {meta} from '@/lib/seo'
-export const metadata=meta('Google Ads, Meta Ads and SEO management','Get expert help with Google Ads, Meta Ads and SEO management. See deliverables, compare channels and choose a monthly plan.','/services')
+
+export const metadata=meta('Where to get help with advertising, SEO and websites','Explore what Google Ads, Meta Ads and SEO management involve and find a connected business for marketing or a new website.','/services')
 export default function Page(){return <>
-<Intro title="Let us manage it." text="Start with the channel most likely to win your next customer. Add another when you can see where it fits." items={[['Services','/services']]}/>
-<Services/>
-<section className="wrap section twocol"><div><h2>Before you choose</h2><p>See how we work, what you’ll pay and how to decide where to start.</p></div>
-<Rows rows={[[ '/how-it-works','Onboarding and reporting'],['/pricing','Compare monthly fees'],['/plan','Build a free plan']]}/></section>
-<Callout label="Monthly pricing" title="Pick one, two or all three." text="US$299 for one channel, US$499 for two or US$699 for all three each month. Ad spend is separate."/></>}
+ <Intro title="Where do you need help?" text="Start with the job you want done. Choose a team below or read the channel guides to see what to ask for." items={[['Services','/services']]}/>
+ <div className="wrap section"><PartnerHandoff brands={brandKeys} placement="services" variant="cards"/></div>
+ <div className="wrap rule"><Title title="What does management involve?"/></div>
+ <Services/>
+ <section className="wrap section twocol"><h2>Before you choose</h2>
+ <Rows rows={[[ '/how-it-works','How to get help'],['/pricing','Compare partner prices'],['/plan','Build a free plan']]}/></section>
+</>}

@@ -1,6 +1,7 @@
 export const channelNames = { google:'Google Ads',meta:'Meta Ads',seo:'SEO' } as const
 export type Channel = keyof typeof channelNames
 export const channels = Object.keys(channelNames) as Channel[]
+// Retained solely for the existing legal terms.
 export function price(count:number){return [0,299,499,699][count]??0}
 export function parseChannels(v:string){
  return channels.filter(c=>v.split(',').includes(c))

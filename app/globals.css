@@ -167,20 +167,6 @@ footer{background:var(--ink);color:var(--cream);font-size:16px}
 .finder,.finder label{display:flex;align-items:center;gap:12px}.finder{justify-content:space-between;margin-bottom:32px;flex-wrap:wrap}
 .finder label{border:2px solid;border-radius:10px;padding:12px 17px;width:min(100%,565px);background:#fffdf7}
 .finder input{background:none;border:0;flex:1;min-width:0;outline:0}.finder label:focus-within{box-shadow:0 0 0 3px #4165e2}
-.bundle{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:stretch}
-.bundle h2{font-size:clamp(30px,3.4vw,50px);margin-bottom:23px}
-.choices{display:grid;gap:12px}
-.choices label{display:flex;align-items:center;cursor:pointer;gap:20px;padding:20px;border:2px solid;border-radius:10px;position:relative;font-size:16px}
-.choices label:has(:checked){background:var(--yellow)}.choices label:focus-within{outline:3px solid #325ae3;outline-offset:2px}
-.choices label input{position:absolute;opacity:0;width:1px;height:1px}
-.pick{height:30px;width:30px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;color:transparent;flex:none}
-.choices label:has(:checked) .pick{background:var(--ink);color:var(--cream)}
-.choices b{display:block;font-size:23px;letter-spacing:-.04em}
-.bundle aside{background:var(--orange);padding:clamp(26px,3.6vw,50px);border-radius:10px}
-.bundle aside h2{font-size:clamp(52px,6vw,88px);margin:25px 0}
-.bundle aside h2 span{font-size:20px;letter-spacing:-.025em;display:inline-block}
-.bundle aside p{margin:12px 0 23px}
-.bundle aside .btn{width:100%;margin-bottom:20px}.bundle aside a:hover{background:var(--cream);color:var(--ink)}
 .servicecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
 .servicecards>div{display:flex;align-items:start;flex-direction:column}
 .channelart{width:100%;padding:6%;aspect-ratio:2.1;display:block}
@@ -194,4 +180,4 @@ footer{background:var(--ink);color:var(--cream);font-size:16px}
 .scope{margin-top:32px;font-size:19px}
 .process{display:grid;gap:30px}
 .process p{font-size:18px;line-height:1.6;margin-top:12px}
-@media(max-width:850px){.bundle,.servicecards{grid-template-columns:1fr;gap:32px}.servicecards{gap:52px}.channelart span{font-size:clamp(42px,10vw,80px)}.channelart{max-height:270px}.channelart img{max-width:310px}}
+@media(max-width:850px){.servicecards{grid-template-columns:1fr;gap:32px}.servicecards{gap:52px}.channelart span{font-size:clamp(42px,10vw,80px)}.channelart{max-height:270px}.channelart img{max-width:310px}}

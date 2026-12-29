@@ -5,7 +5,7 @@ import {meta,base,brand} from '@/lib/seo'
 import {tools} from '@/data/tools'
 import {industries} from '@/data/industries'
 import {articles} from '@/data/articles'
-export const metadata=meta("What Gets Clicks | Google Ads, Meta Ads & SEO","Free tools, guides and industry playbooks to help you win more customers. Get Google Ads, Meta Ads or SEO managed from US$299 a month.",'/')
+export const metadata=meta("What Gets Clicks | Google Ads, Meta Ads & SEO","Free tools, guides and industry playbooks to help you win more customers. Compare channels and build your own 30-day marketing plan.",'/')
 export default function Home(){
  return <>
  <Schema data={{'@type':'WebSite',name:brand,url:base,publisher:{'@id':base+'/#org'}}}/>
@@ -14,7 +14,7 @@ export default function Home(){
  <h1>What turns clicks <br/>into <em>customers?</em></h1>
  <p>Practical guides and free tools for Google Ads, Meta Ads and SEO.</p>
  <div className="actions"><Link className="btn" href="/guides">Explore free guides <ArrowRight/></Link>
- <Link className="plainlink" href="/pricing">Management from US$299/mo</Link></div>
+ <Link className="plainlink" href="/get-started">Choose who can help</Link></div>
  </div><img className="mascot" src="/brand/runner.webp" width="1060" height="1060" fetchPriority="high" alt=""/></section>
  <section className="section rule"><Title title="Start here" href="/guides" action="All guides"/><Covers/></section>
  <section className="planstrip section">

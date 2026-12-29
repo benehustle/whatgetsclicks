@@ -270,6 +270,6 @@ export default async function Industry({params}:Props) {
       </div>
     </section>
     <Callout title={sections[slug]?'Compare management options':undefined}
-      text={slug==='nonprofits'?'If your organisation can manage an eligible Ad Grants account itself, paid management is optional. Our one-channel fee is US$299 per month. Ad spend is separate.':undefined}/>
+      text={slug==='nonprofits'?'If your organisation can manage an eligible Ad Grants account itself, paid management is optional. Compare outside help with the staff time you would save.':undefined}/>
   </>
 }

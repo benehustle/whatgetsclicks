@@ -1,3 +1,4 @@
+import PartnerHandoff from './PartnerHandoff'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ArrowUpRight, Calculator } from 'lucide-react'
@@ -105,7 +106,7 @@ export default function Article({ item }: { item: Entry }) {
             <div id="questions"><Faq faqs={item.faqs}/></div>
             <section id="sources" className={s.sources}>
               <h2>Sources</h2>
-              <p>Platform guidance comes from the sources below. The calculations use illustrative figures. Prices for What Gets Clicks are in US dollars.</p>
+              <p>Platform guidance comes from the sources below. The calculations use illustrative figures.</p>
               {item.sources.map(([label, href]) => <a key={href} href={href}>{label}<ArrowUpRight size={18} aria-hidden/></a>)}
             </section>
             <Link className="btn" href="/plan">Get my free 30-day plan <ArrowRight aria-hidden/></Link>
@@ -123,6 +124,8 @@ export default function Article({ item }: { item: Entry }) {
         {industries.filter(i => examples.includes(i.slug)).map(i => <Link key={i.slug} href={'/industries/' + i.slug}>{i.name}<ArrowUpRight aria-hidden/></Link>)}
       </div>
     </section>
-    <Callout />
+    {item.channels.length===1
+      ? <div className="wrap"><PartnerHandoff brands={item.channels} placement={(guide?'guide-':'compare-')+item.slug} variant="compact"/></div>
+      : <Callout />}
   </>
 }
