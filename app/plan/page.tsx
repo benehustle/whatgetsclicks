@@ -1,3 +1,4 @@
+import { PlanningGuides } from '@/components/Common'
 import { meta } from '@/lib/seo'
 import { industries } from '@/data/industries'
 import PlanBuilder from '@/components/PlanBuilder'
@@ -9,5 +10,5 @@ export const metadata = meta(
 )
 
 export default function PlanPage() {
-  return <PlanBuilder industries={industries.map(({ name, slug }) => ({ name, slug }))} />
+  return <><PlanBuilder industries={industries.map(({ name, slug }) => ({ name, slug }))} /><PlanningGuides /></>
 }

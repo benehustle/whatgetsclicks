@@ -24,9 +24,12 @@ export default async function Service({params}:Props){
  const k=await lookup(params),s=services[k],name=channelNames[k],d=details[k]
  return <>
  <Intro items={[[ 'Services','/services' ],[name,s.path]]} title={name+' management'} text={s.line+' Here’s what to look for in a management proposal.'+(k==='seo'?'':' Advertising spend is separate.')} art={k}/>
- <section className="wrap section rule twocol"><div><h2>{d.heading}</h2><ul className="scope">{s.items.map(it=><li key={it}><Check/>{it}</li>)}</ul></div>
+ <section className="wrap section rule twocol"><div><h2>{d.heading}</h2>
+ {k==='seo'&&<p>Start with pages that attract relevant searches but leave visitors unsure how to enquire. Check the search terms, read the page on a phone and try the next step. Fix missing service details, unclear coverage and broken forms before commissioning more content.</p>}
+ {k==='google'&&<p>Match the searches in your Google Ads report with the jobs your team accepts. Review calls and quote requests by service and area, then check which enquiries became paid work. Use those patterns to decide which searches deserve more budget and which to exclude.</p>}
+ <ul className="scope">{s.items.map(it=><li key={it}><Check/>{it}</li>)}</ul></div>
  <div className="process">{d.copy.map((body,i)=><section key={i}><h3>{['Where to start','What to test','What to measure'][i]}</h3><p>{body}</p></section>)}</div></section>
- <div className="wrap section"><Title title="Do your own research"/><Rows rows={[[ '/guides/'+d.guide,'The '+name+' guide'],['/tools/'+d.tool,d.toolName],['/how-it-works','How to get help']]}/></div>
+ <div className="wrap section"><Title title="Do your own research"/><Rows rows={[[ '/guides/'+d.guide,'The '+name+' guide'],...(k==='seo'?[['/guides/how-much-does-seo-cost-australia','Compare Australian SEO quotes']]:k==='google'?[['/guides/google-ads-agency-cost-australia','Compare Australian Google Ads agency fees']]:[]),['/tools/'+d.tool,d.toolName],['/how-it-works','How to get help']]}/></div>
  <div className="wrap"><PartnerHandoff brands={[k]} placement={s.path.slice(1)} variant="compact"/></div>
  </>
 }

@@ -32,3 +32,15 @@ export function Faq({faqs}:{faqs:[string,string][]}){
 export function Callout({label='Get expert help',title='Need a hand?',text='Find a connected business for Google Ads, Facebook and Instagram ads, SEO or a website.',href='/get-started',action='Choose who can help'}:{label?:string,title?:string,text?:string,href?:string,action?:string}){
  return <aside className="callout"><div className="wrap"><div><span className="eyebrow">{label}</span><h2>{title}</h2><p>{text}</p></div><Link className="btn dark" href={href}>{action} <ArrowRight/></Link></div></aside>
 }
+
+export function PlanningGuides(){
+ return <section className="wrap section rule twocol">
+  <h2>Plan your budget and first campaign</h2>
+  <Rows rows={[
+   ['/guides/how-much-does-seo-cost-australia','Compare Australian SEO quotes'],
+   ['/guides/how-much-does-a-website-cost-australia','Budget for a website in Australia'],
+   ['/guides/google-ads-agency-cost-australia','Check Australian Google Ads agency fees'],
+   ['/industries/veterinarians','Plan a veterinary clinic campaign']
+  ]}/>
+ </section>
+}

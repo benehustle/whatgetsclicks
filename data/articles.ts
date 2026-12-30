@@ -2,6 +2,7 @@ export type Article = {
   category: 'guides' | 'compare'
   slug: string
   title: string
+  hubTitle?: string
   description: string
   intro: string
   datePublished?: string
@@ -16,7 +17,7 @@ export type Article = {
   faqs: [string, string][]
   sources: [string, string][]
   tool: string
-  channels: import('@/lib/plans').Channel[]
+  channels: import('@/lib/partners').Brand[]
 }
 
 const sources = {
@@ -36,6 +37,23 @@ const sources = {
   spam: ['Google Search Central · Spam policies', 'https://developers.google.com/search/docs/essentials/spam-policies'],
 } satisfies Record<string, [string, string]>
 
+const auSources = {
+  move: ['Google Search Central · Site moves with URL changes · accessed 30 December 2026', 'https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes'],
+  hiring: ['Google Search Central · Hiring an SEO · accessed 30 December 2026', 'https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=en'],
+  starter: ['Google Search Central · SEO starter guide · accessed 30 December 2026', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'],
+  local: ['Google Business Profile · Local ranking · accessed 30 December 2026', 'https://support.google.com/business/answer/7091?hl=en'],
+  profile: ['Google Business Profile · Representation guidelines · accessed 30 December 2026', 'https://support.google.com/business/answer/3038177?hl=en'],
+  pricing: ['ACCC · Component pricing · accessed 30 December 2026', 'https://www.accc.gov.au/business/selling-products-and-services/small-business-toolkit/pricing-and-unfair-selling-practices/component-pricing'],
+  business: ['business.gov.au · Set up a business website · accessed 30 December 2026', 'https://business.gov.au/online-and-digital/business-website/set-up-a-business-website'],
+  domain: ['auDA · .au domain names · accessed 30 December 2026', 'https://www.auda.org.au/au-domain-names/'],
+  guarantees: ['ACCC · Consumer guarantees relating to services · accessed 30 December 2026', 'https://www.accc.gov.au/business/selling-products-and-services/small-business-toolkit/consumer-rights-and-guarantees/consumer-guarantees-relating-to-services'],
+  fees: ['Google Ads · Transparency requirements · accessed 30 December 2026', 'https://support.google.com/adspolicy/answer/16489093?hl=en'],
+  budget: ['Google Ads · Average daily budgets · accessed 30 December 2026', 'https://support.google.com/google-ads/answer/6385083?hl=en'],
+  access: ['Google Ads · Account access levels · accessed 30 December 2026', 'https://support.google.com/google-ads/answer/9978556?hl=en'],
+  location: ['Google Ads · Geographic targeting · accessed 30 December 2026', 'https://support.google.com/google-ads/answer/2453995?hl=en-AU'],
+  leads: ['Google Ads · Qualified and converted leads · accessed 30 December 2026', 'https://support.google.com/google-ads/answer/11459091?hl=en'],
+} satisfies Record<string, [string, string]>
+
 export const articles: Article[] = [
   {
     category: 'guides',
@@ -43,8 +61,10 @@ export const articles: Article[] = [
     title: 'Google Ads for small businesses',
     description: 'Set a Google Search budget from your job margins, choose search terms, test lead tracking and decide what to change after the first inquiries.',
     intro: 'A customer searching for “garage door stuck open” needs someone who can come out. A customer searching for “new timber garage door” needs help choosing. Both could be excellent customers. Giving them the same ad, page and booking form makes life harder for both. Here’s how to build a first Search campaign around one of those jobs.',
+    dateModified: '2026-12-30',
     sections: [
       {
+        links: [['Compare Australian Google Ads agency costs', '/guides/google-ads-agency-cost-australia']],
         heading: 'Decide what you can pay for the job',
         body: [
           'Take a recent invoice and subtract the labor, parts, travel and other costs you incur to deliver that job. From what remains, reserve enough to cover overhead and your desired profit. The balance is your maximum acquisition cost.',
@@ -96,8 +116,8 @@ export const articles: Article[] = [
     ],
     faqs: [
       ['How much should I spend on Google Ads each day?', 'Start with a monthly amount you can afford to test after fees. Divide by 30.4 for most Search campaigns with a steady budget. Check whether that amount can buy enough relevant clicks at your estimated cost per click to learn anything useful.'],
-      ['Should I advertise my own business name?', 'Report brand searches separately. Existing customers and people who already know you may be easier to convert. If the budget is tight, test whether those ads produce additional bookings beyond what you would receive from organic search.'],
-      ['Why do Google Ads conversions exceed the leads in my inbox?', 'Check which actions are included, how often each counts and whether calls are reported separately. Compare the same date range and time zone. Test for duplicate tags and confirm that successful submissions reach the right inbox.'],
+      ['Should I advertise my own business name?', 'Report brand searches separately. Existing customers and people who already know you may be easier to convert. If the budget is tight, test whether those ads produce additional bookings beyond what you would receive from organic search. Compare new customers across similar trading periods.'],
+      ['Why do Google Ads conversions exceed the leads in my inbox?', 'Check which actions are included, how often each counts and whether calls are reported separately. Compare the same date range and time zone. Test for duplicate tags and confirm that successful submissions reach the right inbox. Check spam filters and any forwarding rules too.'],
     ],
     sources: [sources.search, sources.budget, sources.terms, sources.leads],
     tool: 'google-ads-budget-calculator',
@@ -180,8 +200,10 @@ export const articles: Article[] = [
     title: 'SEO for small businesses',
     description: 'Use Search Console, customer questions and sales records to improve the pages that can bring your business more qualified organic inquiries.',
     intro: 'Ask the person who sends your quotes which question they answer every day. Then open the page that sells that service. If the answer is missing, you have a useful place to start improving your search visibility and the experience of the people who already find you.',
+    dateModified: '2026-12-30',
     sections: [
       {
+        links: [['Compare Australian SEO quotes', '/guides/how-much-does-seo-cost-australia']],
         heading: 'Find the page closest to a sale',
         body: [
           'Start with a product or service you want to sell more often. In Google Search Console, open the search results performance report, select the page and examine the queries that bring it impressions and clicks. Filter by country when your audience spans several markets.',
@@ -232,9 +254,9 @@ export const articles: Article[] = [
       },
     ],
     faqs: [
-      ['How long does SEO take to work?', 'Google says changes can take anywhere from hours to several months to show an effect. Verify that the page was processed before evaluating it, then allow enough time for a useful sample of inquiries and sales.'],
-      ['Do I need a blog?', 'A strong product or service page may be the best first project. Add a separate guide when customers need a detailed answer that would interrupt the buying process on that page.'],
-      ['Can I use automation to build pages?', 'Yes, where it helps people access genuinely useful information. A searchable catalog built from verified specifications can be valuable. Review factual accuracy, remove duplicates and avoid publishing combinations that have no useful answer.'],
+      ['How long does SEO take to work?', 'Google says changes can take anywhere from hours to several months to show an effect. Verify that the page was processed before evaluating it, then allow enough time for a useful sample of enquiries and sales. Compare periods with similar trading conditions.'],
+      ['Do I need a blog?', 'A strong product or service page may be the best first project. Add a separate guide when customers need a detailed answer that would interrupt the buying process on that page. Link the guide back to the relevant product or booking form.'],
+      ['Can I use automation to build pages?', 'Yes, where it helps people access genuinely useful information. A searchable catalogue built from verified specifications can be valuable. Review factual accuracy, remove duplicates and avoid publishing combinations that have no useful answer. Check a sample on mobile before releasing a new template.'],
     ],
     sources: [sources.starter, sources.inspect, sources.performance, sources.spam],
     tool: 'seo-roi-calculator',
@@ -246,12 +268,13 @@ export const articles: Article[] = [
     title: 'How much does Google Ads cost?',
     description: 'Estimate Google Ads spend from clicks and job margins. Compare illustrative flat and percentage fees and calculate your break-even CPC.',
     datePublished: '2026-12-24',
-    dateModified: '2026-12-24',
+    dateModified: '2026-12-30',
     tool: 'google-ads-budget-calculator',
     channels: ['google'],
     intro: 'Google Ads costs include the spend you pay directly to Google, plus any management and production fees. To decide how much to put into clicks, start with the jobs you can deliver this month.',
     sections: [
       {
+        links: [['Compare Australian Google Ads agency costs', '/guides/google-ads-agency-cost-australia']],
         heading: 'What determines your monthly Google Ads cost?',
         body: [
           'For a Search campaign billed per click, monthly ad spend equals the number of clicks multiplied by the average cost per click (CPC). Your average daily budget sets spending limits. Competition in your industry, the search itself, your bid and ad quality influence the auction price.',
@@ -473,10 +496,10 @@ export const articles: Article[] = [
   {
     category: 'compare',
     slug: 'google-ads-management-cost',
-    title: 'Google Ads Management Pricing and Monthly Fees',
-    dateModified: '2026-12-28',
-    description: 'Compare Google Ads management pricing by flat fee, percentage of spend or hourly rate. Work out the cost per customer including clicks and fees.',
-    intro: 'Allow for management and advertising separately. An illustrative US$299 monthly management fee plus US$1,000 in media comes to US$1,299 before taxes or additional work. Whether that makes sense depends on what a new customer contributes.',
+    title: 'Google Ads management cost per month and pricing models',
+    dateModified: '2026-12-30',
+    description: 'Compare monthly Google Ads management fees by flat rate, percentage or hours. Calculate setup, ongoing costs and ad spend separately, with an Australian GST checklist.',
+    intro: 'What will you pay each month to manage Google Ads, and how much goes to Google? An illustrative US$299 management fee plus US$1,000 in clicks costs US$1,299 before taxes or extras. Use the same split to check a quote or price your own management work.',
     sections: [
       {
         heading: 'How much does Google Ads management cost per month?',
@@ -493,6 +516,18 @@ export const articles: Article[] = [
           ],
         },
         links: [['Compare channel pricing', '/pricing'], ['Plan your campaigns', '/plan'], ['Compare flat and percentage fees', '/compare/flat-fee-vs-percentage-of-ad-spend']],
+      },
+      {
+        heading: 'How can an Australian business calculate total Google Ads management fees per month?',
+        body: [
+          'Calculate monthly management fees in Australian dollars by adding the base charge, any spend-linked adjustments and recurring extras such as call reporting. Confirm the GST-inclusive total with the provider. Keep setup costs on the first invoice and Google advertising spend on a separate line.'
+        ],
+        steps: [
+          'Apply the quoted rate to the agreed billable spend or hours, checking minimums and caps. Use the quoted monthly amount for a fixed fee.',
+          'Add separately billed recurring work. For weekly charges, multiply by 52 and divide by 12 to estimate a monthly average.',
+          'Check whether GST is already included on each line. Request an itemised first invoice and an ongoing monthly total before adding your Google budget.'
+        ],
+        links: [['Compare Australian Google Ads agency costs and inclusions', '/guides/google-ads-agency-cost-australia']]
       },
       {
         heading: 'Separate the charges on the quote',
@@ -534,7 +569,7 @@ export const articles: Article[] = [
       ['What happens if I add another channel?', 'Ask for a separate quote covering the extra work. Check which tasks overlap, particularly conversion tracking and reporting. Allow for creative production or website changes, then set aside a separate advertising budget for each paid platform you plan to use.'],
       ['Is management worth it on a small budget?', 'Management is worth considering when the extra profit or time saved can cover the fee. Divide the monthly fee by the contribution from one extra customer and round up. If that many additional sales would exceed your capacity, focus on improving the existing campaign yourself.'],
     ],
-    sources: [sources.fees, sources.budget, sources.access],
+    sources: [auSources.fees, auSources.budget, auSources.access, auSources.pricing],
     tool: 'google-ads-budget-calculator',
     channels: ['google'],
   },
@@ -645,8 +680,10 @@ export const articles: Article[] = [
     title: 'How much does SEO cost?',
     description: 'Compare SEO audits, projects and monthly retainers, estimate implementation costs and decide how much extra business would justify the work.',
     intro: 'To compare SEO quotes, choose one page on your website and ask each provider what they would investigate, who would make the changes and how you would know whether the work helped.',
+    dateModified: '2026-12-30',
     sections: [
       {
+        links: [['Compare Australian SEO quotes', '/guides/how-much-does-seo-cost-australia']],
         heading: 'Choose a way to buy the work',
         body: [
           'An audit is useful when you have someone ready to implement changes but need help setting priorities. Ask for affected URLs, examples, likely impact, effort and a way to check each fix.',
@@ -683,9 +720,9 @@ export const articles: Article[] = [
       },
     ],
     faqs: [
-      ['Does Google charge for organic listings?', 'Google does not charge for inclusion in ordinary organic search results. SEO fees pay for work such as research, writing, technical improvements and measurement. Check exactly which tasks your quote covers.'],
-      ['How do I compare a fixed project with a retainer?', 'Choose the same evaluation period. Add implementation, review and maintenance costs to both quotes and compare the work that will actually be live by the end of that period.'],
-      ['Should I buy a certain number of articles every month?', 'Start with the decisions customers need help making. Improving a product category or fixing a page that cannot be indexed may have a stronger business case than publishing another article.'],
+      ['Does Google charge for organic listings?', 'Google does not charge for inclusion in ordinary organic search results. SEO fees pay for work such as research, writing, technical improvements and measurement. Check exactly which tasks your quote covers. Ask who publishes the changes and how you can verify them.'],
+      ['How do I compare a fixed project with a retainer?', 'Choose the same evaluation period. Add implementation, review and maintenance costs to both quotes and compare the work that will actually be live by the end of that period. Include the time your staff spend approving changes and checking results.'],
+      ['Should I buy a certain number of articles every month?', 'Start with the decisions customers need help making. Improving a product category or fixing a page that cannot be indexed may have a stronger business case than publishing another article. Ask which customer question each proposed article will answer and where readers should go next.'],
     ],
     sources: [sources.seo, sources.starter, sources.performance, sources.spam],
     tool: 'seo-roi-calculator',
@@ -936,5 +973,297 @@ export const articles: Article[] = [
     sources: [sources.access, sources.seo],
     tool: 'booked-job-calculator',
     channels: ['google', 'meta', 'seo'],
+  },
+  {
+    category: 'guides', slug: 'how-much-does-seo-cost-australia',
+    title: 'How much does SEO cost in Australia?',
+    hubTitle: 'SEO costs in Australia',
+    description: 'Compare Australian SEO quotes including GST. See what local, multi-location and national work involves, with monthly and weekly fees calculated over three and twelve months.',
+    intro: 'Basic SEO from SEO Guys starts at A$299/month inc GST. Advanced Growth costs A$299/week inc GST. The billing interval makes a big difference to your annual budget. Start with the places you serve and the changes your team can actually publish.',
+    datePublished: '2026-12-30', channels: ['seo'], tool: 'seo-roi-calculator',
+    sections: [
+      {
+        heading: 'What does an Australian SEO quote cover?',
+        body: [
+          'An Australian SEO quote should identify the services and locations you want to promote, the work the provider will complete and the total price including GST. Ask who will edit the website, manage the Google Business Profile and check whether enquiries turn into paying customers.',
+          'Consider a Newcastle electrician who wants more switchboard upgrades. A useful proposal might include reviewing the existing service page, interviewing the electrician about what happens during an inspection, rewriting the page and checking the quote form. “Optimise target keywords” leaves the buyer guessing which of those tasks will happen.',
+          'Request an Australian dollar total for the initial work and another for an ordinary billing period. Mark anything the supplier bills separately, including developer time, copy approvals and travel for photography. If quotes use different GST conventions, ask each provider for the amount payable before comparing them.'
+        ],
+        links: [['See what SEO management involves', '/seo'], ['Compare international SEO pricing models', '/compare/seo-pricing']]
+      },
+      {
+        heading: 'How does local SEO differ from statewide or national work?',
+        body: [
+          'Local SEO for a single suburb can focus on an accurate Google Business Profile and a service page that answers local booking questions. Statewide and national campaigns need a way to organise more services, explain regional differences and maintain useful content as coverage changes.',
+          'A mobile locksmith based in Geelong can explain where the van travels, how customers arrange access and when the phone is staffed. Check Google’s eligibility and address guidelines before listing a home base. A suburb in the service area does not automatically qualify for a separate profile.',
+          'A supplier shipping across Australia might instead need product categories that search engines can reach, clear freight restrictions and a way to retire discontinued stock. Ask to see a sample change to a category template before paying for individual product edits across the catalogue.'
+        ],
+        table: {
+          caption: 'How coverage changes the brief', headers: ['Coverage', 'Work to price', 'Evidence to request'],
+          rows: [
+            ['Single service area', 'Profile details, local jobs and a booking route', 'Test call from the service page'],
+            ['Multiple locations', 'Branch pages, eligible profiles and local phone numbers', 'Booking test for each branch'],
+            ['Statewide', 'Regional availability, travel conditions and service comparisons', 'Coverage checked by operations staff'],
+            ['National', 'Site structure, templates and editorial reviews', 'Sample pages checked after a template release']
+          ]
+        },
+        links: [['Plan the work with the practical SEO guide', '/guides/seo']]
+      },
+      {
+        heading: 'How much do monthly and weekly SEO fees add up to?',
+        body: [
+          'In this illustrative calculation from the quoted starting prices, three monthly Basic SEO payments total A$897 and thirteen weekly Advanced Growth payments total A$3,887. Over twelve months Basic SEO starts at A$3,588. Using fifty-two weeks as approximately twelve months gives A$15,548 for Advanced Growth, including GST.',
+          'SEO Guys offers Basic SEO from A$299/month inc GST, no setup fee. Advanced Growth A$299/week inc GST. Month-to-month. For businesses across Australia. SEO Guys serves Australian businesses. If you are based overseas, use your local quotes in the calculations below.',
+          'The illustrative calculations below assume continuous service at unchanged starting prices. Thirteen weeks approximates three months. A weekly direct debit can fall five times in a calendar month, so mark actual payment dates in your cash forecast. Ask how notice affects the final debit.'
+        ],
+        table: {
+          caption: 'Illustrative totals calculated from SEO Guys starting prices including GST',
+          headers: ['Service', 'About 3 months', 'About 12 months'],
+          rows: [
+            ['Basic SEO', '3 × A$299 = A$897 minimum', '12 × A$299 = A$3,588 minimum'],
+            ['Advanced Growth', '13 × A$299 = A$3,887', '52 × A$299 = A$15,548']
+          ]
+        },
+        links: [['Check partner prices and service areas', '/pricing']]
+      },
+      {
+        heading: 'Who will put the SEO recommendations into practice?',
+        body: [
+          'The person with permission and time to change your website determines how much of an SEO proposal you can use. Give every recommendation an owner, an approval date and a way to check the live result. Include any outside development costs in your comparison.',
+          'Illustrative planning example. A Brisbane practice has two clinics and one website editor available for half a day each month. Both location pages send visitors to the same booking calendar. Reception spends time redirecting callers to the other branch. Ask the supplier to fix that path before commissioning more articles.',
+          'Have each clinic manager verify hours and appointment types. Let the editor publish the correct booking links and have reception test them on a phone. Record wrong-branch calls before and after the change. If the calendar supplier must change its software, obtain that estimate before accepting the SEO quote.'
+        ],
+        links: [['Allow for a website rebuild or migration', '/guides/how-much-does-a-website-cost-australia']]
+      },
+      {
+        heading: 'How should you compare SEO quotes and spot red flags?',
+        body: [
+          'Compare SEO quotes against the same customer need, geographic coverage and delivery period. Ask each supplier to demonstrate a proposed fix and explain how you can verify it. Reject guaranteed rankings, requests to surrender account ownership and proposals that conceal where links will come from.',
+          'Google explains that local results depend on relevance, distance and prominence. A provider can improve the information available to a customer but cannot move your workshop closer to every searcher. Ask how reports distinguish people searching for your business name from people discovering your service.'
+        ],
+        steps: [
+          'Send each provider the same service list, branch details, website address and recent enquiry problems.',
+          'Request a sample first month. Mark each task as advice, drafting, implementation or testing.',
+          'Write down GST-inclusive payments over the same dates, then add outstanding work your staff or contractors must complete.',
+          'Agree on access to Search Console, the website and business profiles using accounts your business controls.',
+          'Schedule a review of published changes, qualified enquiries and booked work. Record what you keep on cancellation.'
+        ],
+        links: [['Set priorities in a free plan', '/plan'], ['Model the return on SEO', '/tools/seo-roi-calculator']]
+      },
+      {
+        heading: 'When should you budget for paid search as well?',
+        body: [
+          'Consider paid search when you have appointments to fill now and can afford to test a specific service while website improvements are underway. Keep separate records for paid clicks and unpaid search visits. Compare the contribution from booked work after deducting the costs of each channel.',
+          'For example, a flooring installer can advertise a cancellation slot while updating a guide to measuring rooms for a quote. Stop the short campaign when the slot fills. Keep checking whether readers of the measuring guide supply enough information for an accurate estimate.'
+        ],
+        links: [['Compare Google Ads with SEO', '/compare/google-ads-vs-seo'], ['Price Australian Google Ads agency help', '/guides/google-ads-agency-cost-australia']]
+      }
+    ],
+    faqs: [
+      ['Can I pay for an SEO audit alone?', 'Ask for a fixed scope that names the pages under review, the checks the auditor will perform and the format of the findings. Request a prioritised list with examples your developer can reproduce. Confirm whether the auditor will check fixes after publication.'],
+      ['Does every suburb need a separate page?', 'Create a suburb page when you can explain something useful that changes there, such as access arrangements, delivery limits or relevant completed projects. If customers across neighbouring suburbs follow the same process, a clear coverage section on the service page may answer their questions better.'],
+      ['How can I check whether an SEO report is useful?', 'Choose a change in the report and open the affected page. Check that the customer can find the promised information and complete the next step. Compare relevant searches and enquiries over similar trading periods, allowing for public holidays and changes in availability.'],
+      ['What should I keep when switching providers?', 'Retain access to the domain, hosting, content management system, business profiles, analytics and Search Console. Ask for an export of work completed, redirects and outstanding issues. Confirm rights to reuse copy and images before removing the outgoing supplier’s access and inviting a replacement.']
+    ],
+    sources: [auSources.hiring, auSources.starter, auSources.local, auSources.profile, auSources.pricing]
+  },
+  {
+    category: 'guides', slug: 'how-much-does-a-website-cost-australia',
+    title: 'How much does a website cost in Australia?',
+    hubTitle: 'Website costs in Australia',
+    description: 'Compare DIY, freelance, agency and five-page website costs in Australia. Check GST, hosting, domain renewals, ownership and an illustrative A$847 first year.',
+    intro: 'A five-page Web Guys website comes to A$847 including GST in an illustrative first year with eleven subsequent hosting payments. To compare that with a DIY build or a custom quote, list what you need customers to do and who will maintain it.',
+    datePublished: '2026-12-30', channels: ['web'], tool: 'conversion-rate-calculator',
+    sections: [
+      {
+        heading: 'Which website build suits an Australian small business?',
+        body: [
+          'A DIY builder suits owners who have time to write, design and maintain the site. A freelancer can handle a defined project with direct feedback. Choose a done-for-you five-page build for a straightforward enquiry path or a custom agency when systems and approvals need coordination.',
+          'Start with the last conversation that led to a sale. A fencing contractor might need customers to check the service area, see examples of gates, understand site access and submit a photo for an estimate. A useful brief describes that journey before specifying colours or page layouts.',
+          'Give each supplier the same enquiry to demonstrate. Watch what happens when the customer leaves out a required field or uploads a large photo. Ask who receives the request and whether the office can reply directly. These details can change the work involved even if the page count stays the same.'
+        ],
+        table: {
+          caption: 'Comparing website delivery options', headers: ['Option and fit', 'Your work', 'Control to check', 'Ongoing costs'],
+          rows: [
+            ['DIY builder for simple updates', 'Write copy, choose a template and test forms', 'Export limits and account recovery', 'Platform plan and paid extensions'],
+            ['Freelancer for a defined build', 'Supply a brief and approve drafts', 'Admin access and design rights', 'Hosting, licences and support time'],
+            ['Done-for-you five-page site for enquiries', 'Provide business details and review the preview', 'Editing rights and transfer terms', 'Hosting and changes outside scope'],
+            ['Custom agency for integrated systems', 'Coordinate staff, testing and approvals', 'Code, data and supplier accounts', 'Maintenance, integrations and releases']
+          ]
+        },
+        links: [['Plan marketing for a small business', '/industries/small-businesses'], ['Check local customer needs', '/industries/local-businesses']]
+      },
+      {
+        heading: 'What does a five-page website cost in the first year?',
+        body: [
+          'The illustrative first-year cost for the Web Guys five-page offer is A$847 including GST, assuming approval and eleven monthly hosting payments after the first month. The initial payment covers the first month of hosting. Confirm any extra requirements in writing before you approve the preview.',
+          'Web Guys charges A$29 to start, A$499 on approval, then A$29/month hosting from month two. GST included. The deposit secures the build and covers the first month of hosting. Review a live five-page preview before approving the build. Web Guys serves Australian small businesses only.',
+          'Illustrative calculation for the first 12 months. A$29 + A$499 + 11 × A$29 = A$847. This includes only the listed payments. Ask whether your preferred domain, business email, content production and future edits need separate arrangements.'
+        ],
+        table: {
+          caption: 'Illustrative payment schedule assuming eleven subsequent hosting payments',
+          headers: ['When', 'Payment', 'Running total including GST'],
+          rows: [
+            ['Start', 'A$29 deposit including first month of hosting', 'A$29'],
+            ['Approval', 'A$499', 'A$528'],
+            ['Months two to twelve', '11 × A$29 = A$319', 'A$847']
+          ]
+        },
+        links: [['Compare partner prices and coverage', '/pricing']]
+      },
+      {
+        heading: 'Which website costs recur after launch?',
+        body: [
+          'Allow for domain renewal, hosting, maintenance and any paid software that keeps enquiries, bookings or sales running. Copywriting, photography and migration may appear on the initial invoice. Ask how changes to staff, services or stock will affect your ongoing bill and who authorises extra work.',
+          'For a .com.au domain, check eligibility with auDA and confirm the proposed registrant with the registrar. Request the renewal price and expiry date. Find out where email is hosted before moving anything. An interruption to the inbox can make a functioning enquiry form look broken.',
+          'For photography, list the images you need by page and record permission to reuse them in advertising. For copywriting, specify who interviews staff, checks service claims and approves revisions. Ask the maintenance provider to explain how they restore a backup and who tests the form after software updates.'
+        ],
+        table: {
+          caption: 'Questions that reveal costs outside the build', headers: ['Item', 'Initial work', 'Later expense to check'],
+          rows: [
+            ['Domain and hosting', 'Registration and connection', 'Renewals, storage and recovery'],
+            ['Copy and photography', 'Interviews, shoot and editing', 'New staff portraits and usage licences'],
+            ['Booking system', 'Calendar rules and confirmations', 'Additional staff calendars and reminders'],
+            ['Online shop', 'Product import and delivery rules', 'Transaction charges and stock synchronisation']
+          ]
+        }
+      },
+      {
+        heading: 'When do bookings or ecommerce justify a custom quote?',
+        body: [
+          'Request a custom quote when a booking or order changes what another system must do. Reserving equipment, checking stock across branches or taking a deposit can require additional configuration and testing. Give the developer a normal transaction and a cancellation to demonstrate before agreeing on scope.',
+          'A surf school might sell lessons at different beaches. A place on the calendar also requires an instructor and a board in the right size. Ask what happens when the instructor changes beach, a class fills or weather forces a reschedule. Specify who contacts the customer and how the booking record changes.',
+          'For a shop, test a basket containing a bulky item and a product available only for collection. Confirm that delivery choices, payment and confirmation emails agree. Include the time staff spend correcting orders when comparing a manual process with an integration.'
+        ],
+        links: [['Measure completed enquiries or sales', '/tools/conversion-rate-calculator']]
+      },
+      {
+        heading: 'How do you protect search traffic during a rebuild?',
+        body: [
+          'Keep useful page addresses whenever possible. If addresses change, map each old URL to the closest relevant new page and budget for permanent redirects. Test the old links after launch, including those in ads, business listings and emails that customers may have saved.',
+          'Suppose a landscaper replaces a general projects gallery with separate paving and planting sections. A link to an old courtyard paving project should take the reader to the replacement project or relevant paving page. Sending every visitor to the home page forces them to search again.'
+        ],
+        steps: [
+          'Export existing URLs and identify pages that attract search visits, links or quote requests.',
+          'Assign a destination to each page being replaced. Agree who will install redirects and maintain the old domain.',
+          'Check mobile navigation, internal links and the form on the preview. Keep a backup of the existing site.',
+          'After launch, follow old links, check indexing in Search Console and send a test enquiry through to the office.'
+        ],
+        links: [['Review search basics', '/guides/seo'], ['Budget for Australian SEO work', '/guides/how-much-does-seo-cost-australia']]
+      },
+      {
+        heading: 'What belongs on a website ownership and handover checklist?',
+        body: [
+          'A website handover should let your business renew the domain, access hosting, update important content and move to another supplier. Agree on these rights before paying a deposit. Test the accounts yourself and keep recovery details somewhere the business can reach if a staff member leaves.'
+        ],
+        steps: [
+          'Verify the domain registrant, registrar login, renewal contact and access to DNS settings.',
+          'Sign in to hosting and website administration with business-controlled accounts. Confirm backup and restore procedures.',
+          'Request a content export and copies of original assets. Check which layouts, fonts and extensions can move.',
+          'Test calls, form delivery and booking confirmations. Record who handles faults and what support costs after launch.',
+          'Write down cancellation terms, transfer assistance and the deadline to retrieve files before hosting ends.'
+        ],
+        links: [['Plan your launch', '/plan'], ['Allow for Google Ads agency costs in Australia', '/guides/google-ads-agency-cost-australia']]
+      }
+    ],
+    faqs: [
+      ['Is a domain name the same as hosting?', 'A domain is the address customers use to reach your site. Hosting provides the service that delivers the pages. The same supplier can bill for both. Check the renewal arrangements separately so you know how to keep the address if you move the site.'],
+      ['What could fit on five pages?', 'A local painter might choose a home page, interior painting, exterior painting, a gallery and a quote page. Put contact details throughout the site. Confirm how the supplier counts privacy information, confirmation screens and individual project pages before agreeing to the page limit.'],
+      ['Can I supply my own website copy?', 'Ask the builder for a page outline and a deadline for each draft. Supply recent customer questions, service boundaries and examples of completed work. Agree who edits the writing for clarity, checks the final layout on phones and updates details after launch.'],
+      ['How do I compare a rebuild with repairing my current site?', 'List the tasks customers struggle to complete and ask for a repair estimate against each one. Compare that total with rebuilding, migrating content and retraining staff. If the main problem is a broken booking link, test a repair before committing to a larger project.']
+    ],
+    sources: [auSources.business, auSources.domain, auSources.starter, auSources.move, auSources.pricing, auSources.guarantees]
+  },
+  {
+    category: 'guides', slug: 'google-ads-agency-cost-australia',
+    title: 'How much does a Google Ads agency cost in Australia?',
+    hubTitle: 'Google Ads agency fees in Australia',
+    description: 'Compare Google Ads agency fees, freelancers and DIY in Australia. Add ad spend to a GST-inclusive fee and check landing pages, account access and call tracking.',
+    intro: 'Google Ads Guys charges A$299/month inc GST for management, with Google ad spend separate. To compare an agency quote with a freelancer or running ads yourself, check who builds the landing page, answers missed calls and reports which quotes became jobs.',
+    datePublished: '2026-12-30', channels: ['google'], tool: 'google-ads-budget-calculator',
+    sections: [
+      {
+        heading: 'What does the agency fee include?',
+        body: [
+          'A Google Ads agency fee pays for agreed work on your campaigns. Check whether that covers initial keyword research, campaign setup, a landing page, conversion testing, ongoing management and reporting. Google charges separately for advertising, so ask for both amounts when setting a monthly limit.',
+          'Google Ads Guys charges A$299/month inc GST. Landing page, campaign build and keyword research included. No setup fee. Month-to-month. Google ad spend separate. For service businesses across Australia. Google Ads Guys serves Australian businesses. Overseas readers can use the same comparison process with local quotes.',
+          'Take a garage door repairer in Perth. A useful launch brief names the suburbs covered, the faults the crew handles and when dispatch can answer calls. Ask to see which search terms the provider would exclude, where an owner would request a repair and how dispatch would recognise a new enquiry.',
+          'For ongoing work, request a sample report with an explanation of a decision. If people keep calling about spare parts, who reviews the searches, changes the exclusions and checks whether the next calls are suitable repair jobs?'
+        ],
+        links: [['Review Google Ads management tasks', '/google-ads-management'], ['Check partner prices', '/pricing']]
+      },
+      {
+        heading: 'How much should you allow for fees and ad spend together?',
+        body: [
+          'Add the GST-inclusive management fee to your planned Google ad spend and any separately quoted services. With an illustrative A$1,000 Google payment and the actual A$299 Google Ads Guys monthly fee, the combined monthly outlay is A$1,299. Replace the assumed payment with your own budget.',
+          'Each illustrative Google amount below represents the total cash payment assumed for advertising, including any applicable tax on that payment. The examples assume no additional services. They show the arithmetic at different spending levels and make no prediction about how many jobs the campaign will win.',
+          'Google uses average daily budgets for campaigns, so daily costs can vary. Ask the manager to show the settings across all active campaigns. Agree on a total spending authority and who can change it when the business opens another area or adds a seasonal service.'
+        ],
+        table: {
+          caption: 'Illustrative monthly totals in Australian dollars using the published Google Ads Guys fee',
+          headers: ['Assumed Google payment', 'Management inc GST', 'Combined outlay'],
+          rows: [['A$500', 'A$299', 'A$799'], ['A$1,000', 'A$299', 'A$1,299'], ['A$2,000', 'A$299', 'A$2,299']]
+        },
+        links: [['Estimate spend from a lead target', '/tools/google-ads-budget-calculator'], ['Understand what drives Google Ads costs', '/guides/how-much-does-google-ads-cost']]
+      },
+      {
+        heading: 'Should you hire an agency, use a freelancer or manage ads yourself?',
+        body: [
+          'Choose an agency when you need several skills coordinated, a freelancer when you can define a specific responsibility and DIY when someone on staff can review searches and follow up enquiries. Compare the work each option leaves with your team, especially during holidays and busy periods.',
+          'Ask each candidate to walk through a broken quote form on a Friday afternoon. Establish who notices the drop in enquiries, who can pause ads, who can edit the page and who tests the repair. A contract for campaign management may leave website maintenance with your developer.'
+        ],
+        table: {
+          caption: 'Responsibilities to confirm before choosing a provider',
+          headers: ['Task', 'Agency', 'Freelancer', 'DIY'],
+          rows: [
+            ['Setup and research', 'Name the launch lead and reviewer', 'Agree on research and build deliverables', 'Learn settings and check search intent'],
+            ['Landing pages', 'Check writing, build and hosting scope', 'Confirm developer availability', 'Edit and test your own site'],
+            ['Management', 'Identify the day-to-day manager', 'Arrange leave cover', 'Reserve time to check spend and searches'],
+            ['Reporting', 'Request calls, quotes and decisions', 'Agree on a review format', 'Reconcile records with invoices']
+          ]
+        },
+        links: [['Compare agencies and freelancers', '/compare/agency-vs-freelancer'], ['Build a Search campaign yourself', '/guides/google-ads']]
+      },
+      {
+        heading: 'How do pricing models and contracts change the bill?',
+        body: [
+          'A flat fee stays predictable within its stated scope. A percentage fee changes with eligible advertising spend, while hourly billing depends on time worked. Ask for a GST-inclusive Australian dollar quote showing the first invoice, an ordinary month and the amount payable if you cancel.',
+          'For percentage pricing, check the minimum charge, the spend figure used and how credits affect the calculation. For hourly work, agree on a limit and a written approval process. For a flat fee, ask whether adding a separate installation campaign changes the scope.',
+          'Check the notice period alongside the billing interval. Establish whether you can pause ads during a shutdown, whether management continues and what happens to the landing page, call tracking number and reporting history when the arrangement ends.'
+        ],
+        links: [['Compare management fee calculations', '/compare/google-ads-management-cost'], ['Budget for an Australian website', '/guides/how-much-does-a-website-cost-australia']]
+      },
+      {
+        heading: 'How should an agency target Australian suburbs and time zones?',
+        body: [
+          'Start with suburbs your team can serve profitably and schedule call ads around staffed hours. Check the Google Ads account time zone against local opening hours for each branch. Review actual enquiry postcodes because location targeting cannot guarantee every caller lives inside your service area.',
+          'A Gold Coast installer might cover Tweed Heads across the NSW border. During daylight saving, a customer in Tweed Heads can expect the office to open earlier than the Queensland team does. Publish the time zone beside callback promises and check the schedule when clocks change.',
+          'Ask the agency to explain the difference between people in an area and people showing interest in it. Someone interstate organising repairs for a rental property may be a valuable customer. Capture the job suburb before rejecting a lead based on the caller’s location.'
+        ],
+        links: [['Plan longer-term local search work', '/guides/how-much-does-seo-cost-australia']]
+      },
+      {
+        heading: 'What should you ask before hiring a Google Ads agency?',
+        body: [
+          'Ask who controls the Google Ads account, who approves spending and how the agency connects phone calls and quote requests to booked work. Request a demonstration using your own enquiry process. Retain business administrator access and agree on what you will receive when the contract ends.',
+          'A click on a phone number tells you someone tried to call. The call log tells you whether anyone answered. Your job system can confirm whether the customer accepted a quote. Give the agency a consistent definition of a qualified enquiry so each report measures the same thing.'
+        ],
+        steps: [
+          'Sign in with a business-controlled administrator account. Check billing access and how the agency will connect its manager account.',
+          'Submit a test quote and make a test call. Verify each reaches the right office and appears once in reporting.',
+          'Ask reception to flag missed calls, duplicates, existing customers and requests outside the service area.',
+          'Match accepted quotes to the original enquiries. Keep personal details and free-text messages out of advertising tags.',
+          'Review total cost per booked job against the margin left after labour, travel and parts. Agree on the next change and who will check it.'
+        ],
+        links: [['Calculate cost per lead', '/tools/cost-per-lead-calculator'], ['Prepare a free marketing plan', '/plan']]
+      }
+    ],
+    faqs: [
+      ['Can I keep my existing Google Ads account?', 'Ask the agency to review your existing account before proposing a replacement. Check that your business can sign in directly, see past campaigns and manage access. Document any billing or tracking changes needed before giving a new provider permission to edit campaigns.'],
+      ['Who pays Google for the clicks?', 'Check the payments profile and the billing arrangement in your proposal. If your business pays Google directly, reconcile those charges with the agency’s separate invoice. If the provider collects both amounts, request an itemised statement showing actual advertising costs, fees and tax treatment.'],
+      ['Do I need a separate landing page for every suburb?', 'Use a shared page when customers across suburbs receive the same service and booking options. A separate page can help when a branch has different opening hours, equipment or coverage. Check that the page routes each enquiry to the team that can handle it.'],
+      ['How do I compare quotes when one includes call tracking?', 'Ask what the tracking service records, who pays for the number and whether you can keep it after cancellation. Check that missed calls and repeat callers are distinguishable. Add the cost of comparable tracking to the other proposal before comparing monthly totals.']
+    ],
+    sources: [auSources.fees, auSources.budget, auSources.access, auSources.location, auSources.leads, auSources.pricing]
   },
 ]

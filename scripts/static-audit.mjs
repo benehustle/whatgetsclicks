@@ -39,6 +39,11 @@ for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>f.endsWith('.ht
  }
  if(['pricing.html','services.html'].includes(file))assert.deepEqual(keys,['meta','google','seo','web'],file)
  const expected={
+  'guides/how-much-does-seo-cost-australia.html':'seo',
+  'guides/how-much-does-a-website-cost-australia.html':'web',
+  'guides/google-ads-agency-cost-australia.html':'google',
+  'guides/how-much-does-google-ads-cost.html':'google',
+  'compare/google-ads-management-cost.html':'google','compare/seo-pricing.html':'seo',
   'meta-ads-management.html':'meta','google-ads-management.html':'google','seo.html':'seo',
   'guides/meta-ads.html':'meta','guides/google-ads.html':'google','guides/seo.html':'seo',
   'guides/how-much-do-facebook-ads-cost.html':'meta','compare/meta-ads-pricing.html':'meta',
@@ -107,8 +112,88 @@ for(let depth=0;depth<3;depth++)for(const path of [...reachable])for(const targe
 for(const path of paths)assert(reachable.has(path),'Missing within three clicks of home: '+path)
 
 const llms=read('/llms.txt.body')
+const seoGuide='/guides/how-much-does-seo-cost-australia'
+const webGuide='/guides/how-much-does-a-website-cost-australia'
+const adsGuide='/guides/google-ads-agency-cost-australia'
+const vets='/industries/veterinarians'
+const newGuides=[seoGuide,webGuide,adsGuide]
+const additions=[...newGuides,vets]
+const refreshed=['/tools/google-ads-budget-calculator','/compare/google-ads-management-cost','/industries/electricians']
+const vetSiblings=['doctors','healthcare','local-businesses','small-businesses'].map(s=>'/industries/'+s)
+const inbound=new Map([
+ [seoGuide,['/seo','/guides/seo','/compare/seo-pricing']],
+ [webGuide,['/services']],
+ [adsGuide,['/google-ads-management','/guides/google-ads','/guides/how-much-does-google-ads-cost','/compare/google-ads-management-cost']],
+ [vets,vetSiblings]
+])
+assert.equal(paths.length,81)
+assert(!llms.includes(origin+'/get-started'))
+const robots=read('/robots.txt.body')
+for(const bot of ['OAI-SearchBot','PerplexityBot','Claude-SearchBot','Googlebot','Bingbot']){
+ assert(robots.includes('User-Agent: '+bot+'\nAllow: /\nDisallow: /api/'),bot)
+}
+// The choice page is dynamic because it sorts cards from the query string.
+const choice=fs.readFileSync('app/get-started/page.tsx','utf8')
+assert.match(choice,/robots:\s*\{\s*index:\s*false/)
+assert.match(choice,/<PlanningGuides\s*\/>/)
+assert.match(choice,/<PartnerHandoff brands=\{brands\} placement="get-started" variant="cards"/)
+for(const [target,from] of inbound){
+ for(const source of [...from,'/plan',...(target===vets?[]:newGuides.filter(g=>g!==target))]){
+  assert(links.get(source)?.has(target),source+' -> '+target)
+ }
+}
+for(const [page,targets] of [
+ [seoGuide,['/seo','/guides/seo','/compare/seo-pricing','/tools/seo-roi-calculator','/compare/google-ads-vs-seo']],
+ [webGuide,['/industries/small-businesses','/industries/local-businesses','/guides/seo','/tools/conversion-rate-calculator']],
+ [adsGuide,['/compare/google-ads-management-cost','/google-ads-management','/guides/how-much-does-google-ads-cost','/guides/google-ads','/tools/google-ads-budget-calculator','/tools/cost-per-lead-calculator','/compare/agency-vs-freelancer']]
+]){
+ for(const target of targets)assert(links.get(page).has(target),page+' -> '+target)
+}
+for(const page of [vets,...vetSiblings,'/industries/electricians']){
+ assert(links.get(page).has('/get-started'),page)
+}
+for(const sibling of vetSiblings)assert(links.get(vets).has(sibling),sibling)
+const updatedPages=new Set([...additions,...refreshed,...[...inbound.values()].flat(),'/plan','/guides','/industries'])
+for(const path of updatedPages){
+ assert(llms.includes('('+origin+path+')'),path)
+ const html=read(path+'.html').replaceAll('<!-- -->','')
+ const questions=[...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].filter(m=>m[1].replace(/<[^>]+>/g,'').endsWith('?'))
+ for(const match of questions){
+  const answer=html.slice(match.index+match[0].length).match(/^\s*<p>(.*?)<\/p>/s)?.[1]
+  const count=answer?.replace(/<[^>]+>/g,'').trim().split(/\s+/).length
+  assert(count>=40&&count<=60,path+' '+match[1]+' ('+count+' words)')
+ }
+ if(newGuides.includes(path)){
+  assert(questions.length>=5,path)
+  assert((html.match(/<table\b/g)??[]).length>=2,path)
+  assert.match(html,/<section id="[^"]+">(?:(?!<\/section>).)*<ol>/s,path)
+  assert(html.includes('utm_content=guide-'+path.split('/').pop()+'"'),path)
+  assert(html.includes('PartnerHandoff_compact'),path)
+ }
+ const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]))
+ const faq=schemas.find(x=>x['@type']==='FAQPage')
+ if(faq){
+  const entries=faq.mainEntity
+  assert.equal(new Set(entries.map(q=>q.name)).size,entries.length,path)
+  for(const q of entries){
+   const count=q.acceptedAnswer.text.trim().split(/\s+/).length
+   assert(count>=40&&count<=60,path+' '+q.name)
+  }
+ }
+ if(additions.includes(path)||refreshed.includes(path)){
+  const main=schemas.find(x=>x['@type']===(path.startsWith('/tools/')?'SoftwareApplication':'Article'))
+  assert.equal(main?.author?.name,'What Gets Clicks editorial team',path)
+  assert(html.includes('accessed 30 December 2026'),path)
+  if(additions.includes(path)){
+   assert.equal(main.datePublished,'2026-12-30',path)
+   assert(faq?.mainEntity.length>=4,path)
+  }else assert.equal(main.dateModified,'2026-12-30',path)
+ }
+}
+
 const generator='/tools/negative-keyword-generator'
 const answerHeadings={
+ [vets]:['How should veterinary groups advertise across multiple clinics?','How can vets measure first appointments without sharing clinical details?'],
  '/industries/nonprofits':['When should nonprofits use Google Ad Grants or paid Google Ads?','How can a nonprofit make online donations easier?'],
  '/industries/apps':['How should app developers measure acquisition beyond installs?','Why separate iOS and Android app campaigns?'],
  '/industries/doctors':['How can doctors advertise new-patient registration responsibly?','What belongs on an individual doctor’s profile?'],
@@ -119,13 +204,14 @@ const answerHeadings={
  '/tools/cpc-calculator':['How do you calculate CPC in Google Ads?'],
  '/tools/cost-per-lead-calculator':['How do you calculate cost per lead?'],
  '/industries/electricians':[
+  'How should electricians split a test between Google Ads and Meta Ads?',
   'How do Google Ads work for electricians?',
   'Do Meta ads work for electricians?',
   'How can an electrician improve local SEO?'
  ],
  [generator]:['How do I find negative keywords for a Google Ads campaign?'],
  '/tools/google-ads-budget-calculator':['How do I estimate Google Ads costs with a budget calculator?'],
- '/compare/google-ads-management-cost':['How much does Google Ads management cost per month?']
+ '/compare/google-ads-management-cost':['How much does Google Ads management cost per month?','How can an Australian business calculate total Google Ads management fees per month?']
 }
 const headlines='/tools/ad-headline-generator'
 const december29=[
@@ -140,7 +226,7 @@ const december29=[
  '/industries/insurance-agents'
 ]
 for(const path of [
- ...december29,
+ ...december29,...additions,
  '/industries/real-estate-investors','/industries/pest-control','/industries/photographers',
  '/industries/electricians','/compare/google-ads-management-cost','/tools/google-ads-budget-calculator',
  '/industries/etsy-sellers','/industries/amazon-sellers',headlines,'/compare/meta-ads-pricing',
