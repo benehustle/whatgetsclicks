@@ -54,9 +54,9 @@ export const tools:Tool[]=[
     related:[google,meta,seo]
   },
   {
-    slug:google,title:'Google Ads budget calculator',
-    seoTitle:'Google Ads Cost Calculator for Monthly Budgets',
-    description:'Use the free Google Ads cost calculator to estimate monthly ad spend, clicks and cost per lead or sale from your target, conversion rate and cost per click.',
+    slug:google,title:'Monthly Google Ads budget and cost calculator',
+    seoTitle:'Monthly Google Ads Budget and Cost Calculator',
+    description:'Use this free Google Ads budget and cost calculator to estimate monthly ad spend, clicks and cost per lead or sale from your target, conversion rate and CPC.',
     fields:[count('goal','Monthly lead target',40),pct('rate','Click-to-lead rate',5,'Use your own campaign history where possible.'),cash('cpc','Average cost per click',3)],
     formula:'Clicks needed = monthly target ÷ conversion rate as a decimal, rounded up. Monthly spend = clicks × CPC. Expected cost per result = CPC ÷ conversion rate.',
     example:'An electrician wants 40 enquiries a month. With a 5% conversion rate, that takes 800 clicks. At $3 a click the monthly budget is $2,400, or $60 per enquiry.',

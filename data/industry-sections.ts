@@ -1,5 +1,25 @@
 type Section = {id:string,label:string,heading:string,answer:string,steps:string[]}
 export const sections:Record<string,Section[]>={
+  veterinarians:[
+    {
+      id:'capacity',label:'Clinic capacity',heading:'How should veterinary groups advertise across multiple clinics?',
+      answer:'Route new clients to a branch that has suitable first appointments available. Give each location its own booking destination and check capacity by appointment type. When a clinic fills, pause the relevant ads and explain how owners can contact a nearby branch with space.',
+      steps:[
+        'Ask each reception team to confirm its next available routine appointments.',
+        'Match the campaign area, phone number and calendar to the same branch.',
+        'Check that owners actively choose another location before transferring a booking.'
+      ]
+    },
+    {
+      id:'first-visits',label:'Booking privacy',heading:'How can vets measure first appointments without sharing clinical details?',
+      answer:'Count confirmed first appointments in the practice system and compare aggregate totals with campaign costs. Keep names, symptoms, medical histories and free-text booking notes out of advertising pixels and URLs. Review the booking confirmation page for accidental disclosures before enabling any conversion tracking.',
+      steps:[
+        'Use dummy details to inspect the booking path and the information sent by tags.',
+        'Count a rescheduled first appointment once and remove cancelled bookings from the final tally.',
+        'Report totals by branch and campaign only where the group is large enough to protect privacy.'
+      ]
+    }
+  ],
   nonprofits:[
     {
       id:'grants',label:'Grants and paid search',heading:'When should nonprofits use Google Ad Grants or paid Google Ads?',
@@ -69,6 +89,7 @@ export const sections:Record<string,Section[]>={
 }
 
 export const comparisons:Record<string,[string,string,string]>={
+  veterinarians:['Reach owners searching for a first vaccination appointment at a branch with openings.','Show new pet owners how to find the entrance and waiting area before visiting.','Keep branch hours, registration limits and after-hours referral instructions easy to find.'],
   nonprofits:['Reach donors actively looking for a cause or volunteers seeking shifts.','Show a consented appeal update while a specific need remains open.','Keep collection details, accounts and appeal reports easy to find.'],
   apps:['Promote a store listing and optimise towards a verified in-app action.','Demonstrate a feature in motion and deep link returning users to it.','Answer compatibility and setup questions before a download.'],
   doctors:['Match local registration searches to surgeries with capacity.','Introduce a new clinician and consulting days to the community.','Help patients verify a named doctor’s location, hours and billing.']

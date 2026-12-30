@@ -64,7 +64,7 @@ export default function Article({ item }: { item: Entry }) {
       }} />
       <Intro title={item.title} text={item.intro}
         items={[[category, '/' + item.category], [item.title, path]]}
-        art={guide ? item.channels[0] : undefined}
+        art={guide && item.channels[0] !== 'web' ? item.channels[0] : undefined}
         label={(guide ? 'Practical guide' : 'Comparison') + '  /  ' + Math.ceil(words / 210) + ' min read'} />
 
       <div className="wrap">
@@ -106,7 +106,7 @@ export default function Article({ item }: { item: Entry }) {
             <div id="questions"><Faq faqs={item.faqs}/></div>
             <section id="sources" className={s.sources}>
               <h2>Sources</h2>
-              <p>Platform guidance comes from the sources below. The calculations use illustrative figures.</p>
+              <p>{item.slug.endsWith('-australia')?'The examples use published partner fees and the assumptions shown above. Confirm your scope and payment dates with the provider.':'Platform guidance comes from the sources below. The calculations use illustrative figures.'}</p>
               {item.sources.map(([label, href]) => <a key={href} href={href}>{label}<ArrowUpRight size={18} aria-hidden/></a>)}
             </section>
             <Link className="btn" href="/plan">Get my free 30-day plan <ArrowRight aria-hidden/></Link>

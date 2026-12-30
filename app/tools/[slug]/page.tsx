@@ -39,6 +39,7 @@ export default async function ToolPage({params}:Props){
   const path='/tools/'+slug
   const schema={
     '@context':'https://schema.org','@type':'SoftwareApplication',
+    ...(slug==='google-ads-budget-calculator'?{dateModified:'2026-12-30',author:{'@type':'Organization',name:brand+' editorial team'}}:{}),
     name:tool.title,url:base+path,description:tool.description,
     applicationCategory:'BusinessApplication',operatingSystem:'Any',
     offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},
@@ -76,7 +77,9 @@ export default async function ToolPage({params}:Props){
         <p>{tool.tip}</p>
         <p><Link href={path+'#calculator'}>Try another budget</Link> or read the <Link href="/guides/google-ads">Google Ads guide</Link>. Add <Link href="/pricing">management fees</Link> separately to estimate your total outlay.</p>
         <Faq faqs={tool.faq}/>
-        <PlanPrompt/>
+        <h2>Sources</h2>
+        <p><a href="https://support.google.com/google-ads/answer/6385083?hl=en">Google Ads · Average daily budgets</a> · accessed 30 December 2026</p>
+        <PlanPrompt heading="Plan your next campaign"/>
       </div>
     </>:<>
     <Calculator slug={slug}/>
