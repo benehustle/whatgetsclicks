@@ -22,8 +22,8 @@ export const partners = {
  },
  seo:{
   name:'SEO Guys',service:'Search engine optimisation',url:'https://seoguys.au/',
-  price:'From A$500/week plus a one-off setup fee, ex GST',area:'For businesses across Australia.',
-  description:'Month-to-month SEO for online stores, tradies, local businesses and national service providers.'
+  price:'Basic SEO from A$299/month inc GST, no setup fee',area:'For businesses across Australia.',
+  description:'Advanced Growth costs A$299/week inc GST. Both plans are month to month with no long-term lock-in.'
  },
  web:{
   name:'Web Guys',service:'Websites',url:'https://webguys.com.au/',
