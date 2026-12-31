@@ -5,6 +5,22 @@ const dir='.next/server/app'
 const read=p=>fs.readFileSync(dir+p,'utf8')
 const origin='https://whatgetsclicks.com'
 import {disclosure} from '../lib/partners.ts'
+const instagram='/guides/how-much-do-instagram-ads-cost'
+const consultant='/guides/how-to-hire-an-seo-consultant'
+const ecommerce='/guides/ecommerce-seo-services'
+const local='/guides/local-seo-services'
+const guides31=[instagram,consultant,ecommerce,local]
+const generator='/tools/negative-keyword-generator'
+const metaPricing='/compare/meta-ads-pricing'
+const industries31=['insurance-agents','therapists','plumbers','ecommerce','shopify-stores','local-businesses'].map(s=>'/industries/'+s)
+const seoHubs=['/seo','/guides/seo','/compare/seo-pricing']
+const metaHubs=['/meta-ads-management','/guides/meta-ads','/guides/how-much-do-facebook-ads-cost',metaPricing]
+const originalPublicationDates=new Map([
+ [metaPricing,'2026-12-22'],['/industries/insurance-agents','2026-12-23'],
+ ['/industries/therapists','2026-12-21'],['/industries/plumbers','2026-12-21'],
+ ['/guides/how-much-do-facebook-ads-cost','2026-12-24']
+])
+const articles31=[...guides31,...industries31,'/guides/seo','/compare/seo-pricing','/guides/meta-ads','/guides/how-much-do-facebook-ads-cost',metaPricing,generator]
 const partnerHosts=new Map([
  ['metaadsguys.com','meta'],['metaadsguys.com.au','meta'],['metaadsguys.co.nz','meta'],
  ['thegaguys.com.au','google'],['seoguys.au','seo'],['webguys.com.au','web']
@@ -39,6 +55,9 @@ for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>f.endsWith('.ht
  }
  if(['pricing.html','services.html'].includes(file))assert.deepEqual(keys,['meta','google','seo','web'],file)
  const expected={
+  [instagram.slice(1)+'.html']:'meta',[consultant.slice(1)+'.html']:'seo',
+  [ecommerce.slice(1)+'.html']:'seo',[local.slice(1)+'.html']:'seo',
+  [generator.slice(1)+'.html']:'google',
   'guides/how-much-does-seo-cost-australia.html':'seo',
   'guides/how-much-does-a-website-cost-australia.html':'web',
   'guides/google-ads-agency-cost-australia.html':'google',
@@ -50,7 +69,11 @@ for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>f.endsWith('.ht
   'tools/facebook-ads-cost-calculator.html':'meta','tools/google-ads-budget-calculator.html':'google',
   'tools/seo-roi-calculator.html':'seo'
  }
- if(expected[file])assert.deepEqual(keys,[expected[file]],file)
+ if(expected[file]){
+  assert.deepEqual(keys,[expected[file]],file)
+  assert(html.includes('PartnerHandoff_compact'),file)
+ }
+ if(['plan.html','guides.html'].includes(file))assert.deepEqual(keys,[],file)
  if(file.startsWith('industries/'))assert.equal(keys.length,0,file)
  if(keys.length)assert.equal(html.split(disclosure).length,2,file)
 }
@@ -126,7 +149,7 @@ const inbound=new Map([
  [adsGuide,['/google-ads-management','/guides/google-ads','/guides/how-much-does-google-ads-cost','/compare/google-ads-management-cost']],
  [vets,vetSiblings]
 ])
-assert.equal(paths.length,81)
+assert.equal(paths.length,85)
 assert(!llms.includes(origin+'/get-started'))
 const robots=read('/robots.txt.body')
 for(const bot of ['OAI-SearchBot','PerplexityBot','Claude-SearchBot','Googlebot','Bingbot']){
@@ -137,33 +160,47 @@ const choice=fs.readFileSync('app/get-started/page.tsx','utf8')
 assert.match(choice,/robots:\s*\{\s*index:\s*false/)
 assert.match(choice,/<PlanningGuides\s*\/>/)
 assert.match(choice,/<PartnerHandoff brands=\{brands\} placement="get-started" variant="cards"/)
+const planning=fs.readFileSync('components/Common.tsx','utf8').split('export function PlanningGuides()')[1]
+assert.match(fs.readFileSync('components/PlanBuilder.tsx','utf8'),/<PartnerHandoff brands=\{\[result.channel\]\} placement="plan" variant="compact"/)
+for(const guide of guides31){
+ assert(planning.includes("'"+guide+"'"),'/get-started -> '+guide)
+ for(const page of ['/plan',...(guide===instagram?metaHubs:seoHubs)]){
+  assert(links.get(page).has(guide),page+' -> '+guide)
+ }
+}
 for(const [target,from] of inbound){
  for(const source of [...from,'/plan',...(target===vets?[]:newGuides.filter(g=>g!==target))]){
   assert(links.get(source)?.has(target),source+' -> '+target)
  }
 }
 for(const [page,targets] of [
+ [instagram,[...metaHubs,'/tools/facebook-ads-cost-calculator','/industries/ecommerce','/industries/restaurants','/industries/photographers']],
+ [consultant,[...seoHubs,seoGuide,'/compare/agency-vs-freelancer','/tools/seo-roi-calculator',ecommerce,local]],
+ [ecommerce,[...seoHubs,consultant,'/industries/ecommerce','/industries/shopify-stores','/industries/amazon-sellers','/tools/seo-roi-calculator']],
+ [local,[...seoHubs,seoGuide,consultant,'/industries/local-businesses','/industries/plumbers','/industries/dentists']],
+ ['/industries/ecommerce',[ecommerce]],['/industries/shopify-stores',[ecommerce]],['/industries/local-businesses',[local]],
  [seoGuide,['/seo','/guides/seo','/compare/seo-pricing','/tools/seo-roi-calculator','/compare/google-ads-vs-seo']],
  [webGuide,['/industries/small-businesses','/industries/local-businesses','/guides/seo','/tools/conversion-rate-calculator']],
  [adsGuide,['/compare/google-ads-management-cost','/google-ads-management','/guides/how-much-does-google-ads-cost','/guides/google-ads','/tools/google-ads-budget-calculator','/tools/cost-per-lead-calculator','/compare/agency-vs-freelancer']]
 ]){
  for(const target of targets)assert(links.get(page).has(target),page+' -> '+target)
 }
-for(const page of [vets,...vetSiblings,'/industries/electricians']){
+for(const page of [vets,...vetSiblings,'/industries/electricians',...industries31]){
  assert(links.get(page).has('/get-started'),page)
 }
 for(const sibling of vetSiblings)assert(links.get(vets).has(sibling),sibling)
-const updatedPages=new Set([...additions,...refreshed,...[...inbound.values()].flat(),'/plan','/guides','/industries'])
+const updatedPages=new Set([...articles31,...seoHubs,...metaHubs,...additions,...refreshed,...[...inbound.values()].flat(),'/plan','/guides','/industries'])
 for(const path of updatedPages){
  assert(llms.includes('('+origin+path+')'),path)
  const html=read(path+'.html').replaceAll('<!-- -->','')
  const questions=[...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].filter(m=>m[1].replace(/<[^>]+>/g,'').endsWith('?'))
- for(const match of questions){
+ const subquestions=articles31.includes(path)?[...html.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/gs)].filter(m=>m[1].replace(/<[^>]+>/g,'').endsWith('?')):[]
+ for(const match of [...questions,...subquestions]){
   const answer=html.slice(match.index+match[0].length).match(/^\s*<p>(.*?)<\/p>/s)?.[1]
   const count=answer?.replace(/<[^>]+>/g,'').trim().split(/\s+/).length
   assert(count>=40&&count<=60,path+' '+match[1]+' ('+count+' words)')
  }
- if(newGuides.includes(path)){
+ if(newGuides.includes(path)||guides31.includes(path)){
   assert(questions.length>=5,path)
   assert((html.match(/<table\b/g)??[]).length>=2,path)
   assert.match(html,/<section id="[^"]+">(?:(?!<\/section>).)*<ol>/s,path)
@@ -180,6 +217,34 @@ for(const path of updatedPages){
    assert(count>=40&&count<=60,path+' '+q.name)
   }
  }
+ if(articles31.includes(path)){
+  const main=schemas.find(x=>x['@type']===(path===generator?'SoftwareApplication':'Article'))
+  assert.equal(main?.author?.name,'What Gets Clicks editorial team',path)
+  assert.equal(main?.publisher?.name,'What Gets Clicks',path)
+  assert.equal(main.dateModified,'2026-12-31',path)
+  if(originalPublicationDates.has(path))assert.equal(main.datePublished,originalPublicationDates.get(path),path)
+  assert(html.includes('accessed 31 December 2026'),path)
+  assert.equal(schemas.filter(x=>x['@type']==='FAQPage').length,1,path)
+  assert(faq.mainEntity.length>=3,path)
+  if(guides31.includes(path)){
+   assert.equal(main.datePublished,'2026-12-31',path)
+   assert(faq.mainEntity.length>=4,path)
+   assert(links.get(path).has('/guides'),path)
+   const article=html.match(/<article\b[^>]*>(.*?)<\/article>/s)?.[1].replace(/<script.*?<\/script>/gs,'').replace(/<[^>]*>/g,' ')
+   assert(article.trim().split(/\s+/).length>=1000,path)
+   const prices=path===instagram?['US$299/month','A$299/month inc GST','NZ$299/month incl GST','Ad spend paid separately to Meta. No setup fee.']
+    :['SEO Guys serves businesses in Australia only.','Basic SEO from A$299/month inc GST, no setup fee. Advanced Growth A$299/week inc GST. Month-to-month.']
+   for(const price of prices)assert(article.includes(price),path+' '+price)
+   const sourceList=html.match(/<section id="sources"[^>]*>(.*?)<\/section>/s)?.[1]
+   assert.equal(sourceList.match(/accessed 31 December 2026/g)?.length,main.citation.length,path)
+   for(const url of main.citation)assert(!partnerHosts.has(new URL(url).hostname),path)
+  }
+  if(path===generator){
+   const firstControl=html.search(/Business or industry\s*<select/)
+   assert(firstControl>html.indexOf('<h1>')&&firstControl<html.indexOf('<h2>'),path+' generator before the guide')
+   assert(html.includes('utm_content=negative-keyword-generator"'),path)
+  }
+ }
  if(additions.includes(path)||refreshed.includes(path)){
   const main=schemas.find(x=>x['@type']===(path.startsWith('/tools/')?'SoftwareApplication':'Article'))
   assert.equal(main?.author?.name,'What Gets Clicks editorial team',path)
@@ -191,15 +256,14 @@ for(const path of updatedPages){
  }
 }
 
-const generator='/tools/negative-keyword-generator'
 const answerHeadings={
  [vets]:['How should veterinary groups advertise across multiple clinics?','How can vets measure first appointments without sharing clinical details?'],
  '/industries/nonprofits':['When should nonprofits use Google Ad Grants or paid Google Ads?','How can a nonprofit make online donations easier?'],
  '/industries/apps':['How should app developers measure acquisition beyond installs?','Why separate iOS and Android app campaigns?'],
  '/industries/doctors':['How can doctors advertise new-patient registration responsibly?','What belongs on an individual doctor’s profile?'],
- '/industries/insurance-agents':['How should insurance brokers structure Google Ads?','How do you track quote requests from insurance leads?'],
- '/industries/therapists':['Does Google Ads work for therapists?','What does managed Google Ads for a therapy practice include?'],
- '/industries/plumbers':['Do Meta ads on Facebook work for plumbers?','When should plumbers choose Google Ads instead of Meta Ads?'],
+ '/industries/insurance-agents':['Which insurance products should a broker advertise separately?','How should insurance brokers structure Google Ads?','How do you track quote requests from insurance leads?'],
+ '/industries/therapists':['When should therapists hire a Google Ads agency?','Does Google Ads work for therapists?','What does managed Google Ads for a therapy practice include?'],
+ '/industries/plumbers':['How can plumbers test a Facebook ad for hot water replacements?','Do Meta ads on Facebook work for plumbers?','When should plumbers choose Google Ads instead of Meta Ads?'],
  '/tools/customer-acquisition-cost-calculator':['What is customer acquisition cost?','How do you calculate customer acquisition cost?'],
  '/tools/cpc-calculator':['How do you calculate CPC in Google Ads?'],
  '/tools/cost-per-lead-calculator':['How do you calculate cost per lead?'],
@@ -226,7 +290,7 @@ const december29=[
  '/industries/insurance-agents'
 ]
 for(const path of [
- ...december29,...additions,
+ ...december29,...additions,...guides31,
  '/industries/real-estate-investors','/industries/pest-control','/industries/photographers',
  '/industries/electricians','/compare/google-ads-management-cost','/tools/google-ads-budget-calculator',
  '/industries/etsy-sellers','/industries/amazon-sellers',headlines,'/compare/meta-ads-pricing',
@@ -242,7 +306,7 @@ for(const path of [
  const html=read(path+'.html')
  if(december29.includes(path)){
   assert(html.replace(/<!-- -->/g,'').includes('What Gets Clicks editorial team'),path)
-  assert(html.includes('accessed 29 December 2026'),path)
+  assert(html.includes(industries31.includes(path)?'accessed 31 December 2026':'accessed 29 December 2026'),path)
   if(group==='industries'){
    const budget=html.match(/<section id="budget"><h2>.*?<\/h2><p>(.*?)<\/p>/)?.[1]
    const words=budget?.replace(/<!-- -->/g,'').trim().split(/\s+/).length

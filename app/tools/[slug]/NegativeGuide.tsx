@@ -6,7 +6,7 @@ import s from './tools.module.css'
 
 export default function NegativeGuide({tool}:{tool:Tool}){
   return <div className={s.reading}>
-    <p>By the <strong>{brand} editorial team</strong></p>
+    <p>By the <strong>{brand} editorial team</strong> · Updated 31 December 2026</p>
     <h2>What is a Google Ads negative keyword list?</h2>
     <p>{tool.formula}</p>
     <h2>How do I find negative keywords for a Google Ads campaign?</h2>
@@ -30,7 +30,7 @@ export default function NegativeGuide({tool}:{tool:Tool}){
         </tbody>
       </table>
     </div>
-    <p>“Still allows” means this exclusion alone would leave the search eligible. See <a href="https://support.google.com/google-ads/answer/2453972?hl=en">Google’s negative keyword matching rules</a>.</p>
+    <p>“Still allows” means this exclusion alone would leave the search eligible. Use a separate export for each match type because the generator applies your choice to the entire preview.</p>
     <h2>How do you apply a negative keyword list without blocking good clicks?</h2>
     <p>{tool.tip}</p>
     <ol>
@@ -40,7 +40,11 @@ export default function NegativeGuide({tool}:{tool:Tool}){
       <li><strong>Audit next week.</strong> Compare the report with the previous week. Check whether unwanted variants still cost money and whether valuable searches disappeared. Investigate conflicts and remove overly broad exclusions.</li>
     </ol>
     <p>Use the <Link href="/guides/google-ads">Google Ads guide</Link> to plan your campaign or <Link href="/plan">build a free 30-day plan</Link>. For outside help, check <Link href="/pricing">partner pricing</Link>. Ad spend is separate.</p>
+    <p>Google Ads Guys serves Australian service businesses only.</p>
     <Faq faqs={tool.faq}/>
+    <h2>Sources</h2>
+    <p><a href="https://support.google.com/google-ads/answer/2453972?hl=en">Google Ads · Negative keyword matching rules</a> · accessed 31 December 2026</p>
+    <p><a href="https://support.google.com/google-ads/answer/7102466?hl=en">Google Ads · Find exclusions in the search terms report</a> · accessed 31 December 2026</p>
     <Link href="/tools">Browse all free tools</Link>
   </div>
 }

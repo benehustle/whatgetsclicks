@@ -114,9 +114,9 @@ export const tools:Tool[]=[
     related:[lead,google,meta]
   },
   {
-    slug:'negative-keyword-generator',title:'Negative keyword list generator',
-    seoTitle:'Negative Keyword Tool for Google Ads',
-    description:'Use this free negative keyword tool to generate a Google Ads list by industry. Review suggestions, choose match types and copy or download your exclusions.',
+    slug:'negative-keyword-generator',title:'Negative keyword generator',
+    seoTitle:'Negative Keyword Generator for Google Ads',
+    description:'Find exclusions by industry with this free negative keyword tool. Review your Google Ads list, choose a match type and export as CSV or TXT. No sign-up.',
     fields:[],
     formula:'A Google Ads negative keyword list is a reusable set of search terms that can prevent your ads from appearing. Attach a shared list to campaigns that need the same exclusions. For example, several plumbing campaigns could exclude recruitment searches while a separate hiring campaign stays eligible.',
     example:'Negative broad match blocks searches containing every specified word in any order. Negative phrase match requires the words together in the same order. Negative exact match blocks only the complete search with no extra words. Negative keywords do not automatically cover every close variant, so check singular and plural forms separately.',
