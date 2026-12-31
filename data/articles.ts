@@ -13,6 +13,7 @@ export type Article = {
   sections: {
     heading: string
     body: string[]
+    inlineLink?: [label: string, href: string]
     steps?: string[]
     table?: { caption: string; headers: string[]; rows: string[][] }
     links?: [string, string][]
@@ -1109,7 +1110,7 @@ export const articles: Article[] = [
     hubTitle: 'Website costs in Australia',
     description: 'Compare DIY, freelance, agency and five-page website costs in Australia. Check GST, hosting, domain renewals, ownership and an illustrative A$847 first year.',
     intro: 'A five-page Web Guys website comes to A$847 including GST in an illustrative first year with eleven subsequent hosting payments. To compare that with a DIY build or a custom quote, list what you need customers to do and who will maintain it.',
-    datePublished: '2026-12-30', channels: ['web'], tool: 'conversion-rate-calculator',
+    datePublished: '2026-12-30', dateModified: '2026-12-31', channels: ['web'], tool: 'conversion-rate-calculator',
     sections: [
       {
         heading: 'Which website build suits an Australian small business?',
@@ -1166,8 +1167,10 @@ export const articles: Article[] = [
       },
       {
         heading: 'When do bookings or ecommerce justify a custom quote?',
+        inlineLink: ['custom web and mobile app development from App Foundry', 'https://appfoundry.com.au/?utm_source=whatgetsclicks&utm_medium=referral&utm_campaign=partner-handoff&utm_content=guide-how-much-does-a-website-cost-australia'],
         body: [
           'Request a custom quote when a booking or order changes what another system must do. Reserving equipment, checking stock across branches or taking a deposit can require additional configuration and testing. Give the developer a normal transaction and a cancellation to demonstrate before agreeing on scope.',
+          'A website is usually enough if customers only need information or a simple enquiry form. If they need user accounts or regularly repeat tasks such as reordering supplies, a custom web or mobile app may be a better fit. If you are considering that route, explore custom web and mobile app development from App Foundry. App Foundry and What Gets Clicks are under common ownership.',
           'A surf school might sell lessons at different beaches. A place on the calendar also requires an instructor and a board in the right size. Ask what happens when the instructor changes beach, a class fills or weather forces a reschedule. Specify who contacts the customer and how the booking record changes.',
           'For a shop, test a basket containing a bulky item and a product available only for collection. Confirm that delivery choices, payment and confirmation emails agree. Include the time staff spend correcting orders when comparing a manual process with an integration.'
         ],
