@@ -86,9 +86,14 @@ export default function Article({ item }: { item: Entry }) {
             </Link>
           </aside>
           <div className={s.copy}>
-            {sections.map(({ id, heading, body, steps, table, links }) => <section id={id} key={id}>
+            {sections.map(({ id, heading, body, inlineLink, steps, table, links }) => <section id={id} key={id}>
               <h2>{heading}</h2>
-              {body.map(p => <p key={p}>{p}</p>)}
+              {body.map(p => {
+                if (!inlineLink || !p.includes(inlineLink[0])) return <p key={p}>{p}</p>
+                const [label, href] = inlineLink
+                const [before, after] = p.split(label)
+                return <p key={p}>{before}<a href={href} style={{ textDecoration: 'underline' }}>{label}</a>{after}</p>
+              })}
               {table && <div className={s.tableWrap} role="region" aria-label={table.caption} tabIndex={0}>
                 <table>
                   <caption>{table.caption}</caption>
