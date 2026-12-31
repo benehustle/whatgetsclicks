@@ -3,6 +3,9 @@ export type Article = {
   slug: string
   title: string
   hubTitle?: string
+  seoTitle?: string
+  sourcesAccessed?: string
+  industryExamples?: string[]
   description: string
   intro: string
   datePublished?: string
@@ -53,6 +56,8 @@ const auSources = {
   location: ['Google Ads · Geographic targeting · accessed 30 December 2026', 'https://support.google.com/google-ads/answer/2453995?hl=en-AU'],
   leads: ['Google Ads · Qualified and converted leads · accessed 30 December 2026', 'https://support.google.com/google-ads/answer/11459091?hl=en'],
 } satisfies Record<string, [string, string]>
+
+const seoOffer = 'SEO Guys serves businesses in Australia only. Basic SEO from A$299/month inc GST, no setup fee. Advanced Growth A$299/week inc GST. Month-to-month.'
 
 export const articles: Article[] = [
   {
@@ -129,8 +134,10 @@ export const articles: Article[] = [
     title: 'Meta Ads for small businesses',
     description: 'Plan a Facebook and Instagram lead campaign, brief the creative, choose a form and follow every inquiry through to a booked job.',
     intro: 'Imagine a homeowner scrolling past a photograph of a freshly painted kitchen. They might admire it and keep going. Show the same kitchen before the work, explain which cabinets stayed and invite them to send a photo for a resurfacing estimate. Now they can picture what they would be buying.',
+    dateModified: '2026-12-31',
     sections: [
       {
+        links: [['Compare Instagram boosts, placements and production costs', '/guides/how-much-do-instagram-ads-cost']],
         heading: 'Write the offer in one sentence',
         body: [
           'Start with a specific customer, a tangible outcome and a next step your team can deliver. For example, “Send us two photos of your kitchen and your postcode so we can check whether your cabinets are suitable for resurfacing.”',
@@ -186,10 +193,11 @@ export const articles: Article[] = [
       },
     ],
     faqs: [
-      ['Do I need professional video for Facebook ads?', 'Start with clear, well-lit footage of a real job and permission to use it. A steady shot that shows how the work is done can answer a customer question more directly than a polished montage.'],
-      ['Should I use instant forms or a landing page?', 'Try the shortest route that still lets the customer make an informed request. Compare the cost per qualified inquiry and completed sale for both routes, using the same offer and follow-up process.'],
-      ['When should I replace an ad?', 'Look for sustained deterioration in qualified inquiries at comparable spend. First check that tracking, response times, service capacity and the offer have stayed consistent. Then test a different opening or a different customer question.'],
+      ['Do I need professional video for Facebook ads?', 'Start with clear, well-lit footage of a real job and permission to use it. A steady shot that shows how the work is done can answer a customer question more directly than a polished montage. Check that the demonstration still makes sense without sound.'],
+      ['Should I use instant forms or a landing page?', 'Try the shortest route that still lets the customer make an informed request. Compare the cost per qualified enquiry and completed sale for both routes, using the same offer and follow-up process. Check whether people understood what would happen after submitting the form.'],
+      ['When should I replace an ad?', 'Look for sustained deterioration in qualified enquiries at comparable spend. First check that tracking, response times, service capacity and the offer have stayed consistent. Then test a different opening or a different customer question. Keep the destination unchanged while you compare results.'],
     ],
+    sourcesAccessed: '31 December 2026',
     sources: [sources.forms, sources.creative, sources.tests],
     tool: 'facebook-ads-cost-calculator',
     channels: ['meta'],
@@ -200,10 +208,15 @@ export const articles: Article[] = [
     title: 'SEO for small businesses',
     description: 'Use Search Console, customer questions and sales records to improve the pages that can bring your business more qualified organic inquiries.',
     intro: 'Ask the person who sends your quotes which question they answer every day. Then open the page that sells that service. If the answer is missing, you have a useful place to start improving your search visibility and the experience of the people who already find you.',
-    dateModified: '2026-12-30',
+    dateModified: '2026-12-31',
     sections: [
       {
-        links: [['Compare Australian SEO quotes', '/guides/how-much-does-seo-cost-australia']],
+        links: [
+          ['Compare Australian SEO quotes', '/guides/how-much-does-seo-cost-australia'],
+          ['Prepare a brief for an SEO consultant', '/guides/how-to-hire-an-seo-consultant'],
+          ['Scope ecommerce SEO services', '/guides/ecommerce-seo-services'],
+          ['Check a local SEO package', '/guides/local-seo-services'],
+        ],
         heading: 'Find the page closest to a sale',
         body: [
           'Start with a product or service you want to sell more often. In Google Search Console, open the search results performance report, select the page and examine the queries that bring it impressions and clicks. Filter by country when your audience spans several markets.',
@@ -258,6 +271,7 @@ export const articles: Article[] = [
       ['Do I need a blog?', 'A strong product or service page may be the best first project. Add a separate guide when customers need a detailed answer that would interrupt the buying process on that page. Link the guide back to the relevant product or booking form.'],
       ['Can I use automation to build pages?', 'Yes, where it helps people access genuinely useful information. A searchable catalogue built from verified specifications can be valuable. Review factual accuracy, remove duplicates and avoid publishing combinations that have no useful answer. Check a sample on mobile before releasing a new template.'],
     ],
+    sourcesAccessed: '31 December 2026',
     sources: [sources.starter, sources.inspect, sources.performance, sources.spam],
     tool: 'seo-roi-calculator',
     channels: ['seo'],
@@ -335,12 +349,13 @@ export const articles: Article[] = [
     title: 'How much do Facebook Ads cost?',
     description: 'Plan Meta Ads spend, see what drives Facebook CPM and CPL, and compare two illustrative monthly management fees.',
     datePublished: '2026-12-24',
-    dateModified: '2026-12-24',
+    dateModified: '2026-12-31',
     tool: 'facebook-ads-cost-calculator',
     channels: ['meta'],
     intro: 'Facebook and Instagram share a Meta Ads budget when you run both placements in one campaign. You pay ad spend directly to Meta. The useful cost to track is what you spend to reach someone your sales team can actually help.',
     sections: [
       {
+        links: [['Compare Instagram boosts, placements and production costs', '/guides/how-much-do-instagram-ads-cost']],
         heading: 'What drives your Facebook and Instagram Ads cost?',
         body: [
           'Meta’s auction weighs your bid, estimated likelihood of the chosen action and ad quality. Audience size and competition influence the cost per thousand impressions (CPM). Your conversion objective shapes who sees the ad, while creative fatigue can reduce click-through rate (CTR) and push up cost per lead (CPL).',
@@ -391,6 +406,7 @@ export const articles: Article[] = [
       ['Are Facebook instant forms cheaper than website leads?', 'Instant forms can reduce the effort of submitting an enquiry, but a lower submission cost can hide unreachable contacts. Compare the same offer through both routes, give each lead the same follow-up period and divide spend by the number of people who qualify for a quote.'],
       ['When should I stop a Facebook ad test?', 'Stop immediately if tracking fails, the offer expires or the campaign reaches your agreed spending limit. Otherwise, review results at the planned checkpoint after leads have had time to respond. If too few leads qualify to compare the ads confidently, record the result as inconclusive.'],
     ],
+    sourcesAccessed: '31 December 2026',
     sources: [sources.forms, sources.creative, sources.tests],
   },
   {
@@ -680,10 +696,15 @@ export const articles: Article[] = [
     title: 'How much does SEO cost?',
     description: 'Compare SEO audits, projects and monthly retainers, estimate implementation costs and decide how much extra business would justify the work.',
     intro: 'To compare SEO quotes, choose one page on your website and ask each provider what they would investigate, who would make the changes and how you would know whether the work helped.',
-    dateModified: '2026-12-30',
+    dateModified: '2026-12-31',
     sections: [
       {
-        links: [['Compare Australian SEO quotes', '/guides/how-much-does-seo-cost-australia']],
+        links: [
+          ['Compare Australian SEO quotes', '/guides/how-much-does-seo-cost-australia'],
+          ['Prepare a brief for an SEO consultant', '/guides/how-to-hire-an-seo-consultant'],
+          ['Scope ecommerce SEO services', '/guides/ecommerce-seo-services'],
+          ['Check a local SEO package', '/guides/local-seo-services'],
+        ],
         heading: 'Choose a way to buy the work',
         body: [
           'An audit is useful when you have someone ready to implement changes but need help setting priorities. Ask for affected URLs, examples, likely impact, effort and a way to check each fix.',
@@ -724,6 +745,7 @@ export const articles: Article[] = [
       ['How do I compare a fixed project with a retainer?', 'Choose the same evaluation period. Add implementation, review and maintenance costs to both quotes and compare the work that will actually be live by the end of that period. Include the time your staff spend approving changes and checking results.'],
       ['Should I buy a certain number of articles every month?', 'Start with the decisions customers need help making. Improving a product category or fixing a page that cannot be indexed may have a stronger business case than publishing another article. Ask which customer question each proposed article will answer and where readers should go next.'],
     ],
+    sourcesAccessed: '31 December 2026',
     sources: [sources.seo, sources.starter, sources.performance, sources.spam],
     tool: 'seo-roi-calculator',
     channels: ['seo'],
@@ -732,10 +754,10 @@ export const articles: Article[] = [
     category: 'compare',
     slug: 'meta-ads-pricing',
     datePublished: '2026-12-22',
-    dateModified: '2026-12-25',
-    title: 'What do Facebook ads cost and how does Meta charge?',
-    description: 'See how Facebook charges for ads, what clicks and impressions mean for your bill and how to add management fees to your Meta Ads budget.',
-    intro: 'Start with two figures. How much will you pay Meta to show your ads, and how much will you pay someone to manage them? Add both before deciding what you can afford to pay for a booked job.',
+    dateModified: '2026-12-31',
+    title: 'Meta Ads pricing explained — how Facebook charges for ads',
+    description: 'How much do Meta ads cost per month? Check how Facebook and Instagram bill for delivery, reconcile ad spend and add management fees to your monthly total.',
+    intro: 'Meta has no single monthly price for Facebook or Instagram ads. To check what a month cost, start with the amount spent in Ads Manager for those dates. Then match it to billing activity and add management and production separately. Your reported cost per click can differ from the event you paid for.',
     sections: [
       {
         heading: 'How does Facebook charge for ads?',
@@ -752,7 +774,20 @@ export const articles: Article[] = [
             ['Clicks (all)', 'Someone clicks anywhere on the ad', 'Separate link clicks from other interactions when estimating website traffic'],
           ],
         },
-        links: [['Read the Facebook Ads cost guide', '/guides/how-much-do-facebook-ads-cost'], ['Estimate Facebook advertising costs', '/tools/facebook-ads-cost-calculator']],
+        links: [['Plan a monthly Facebook budget', '/guides/how-much-do-facebook-ads-cost'], ['Compare Instagram boosts and placements', '/guides/how-much-do-instagram-ads-cost'], ['Estimate Facebook advertising costs', '/tools/facebook-ads-cost-calculator']],
+      },
+      {
+        heading: 'How much do Facebook ads cost per month on a shared Meta bill?',
+        body: [
+          'To isolate Facebook ad spend, select the month in Ads Manager and break down the amount spent by platform. Read the Facebook row and keep Instagram and other placements separate. Compare the full account total with billing activity before allocating shared creative costs or a management invoice.',
+          'In an illustrative month, a campaign spends US$640 on Facebook and US$360 on Instagram. The media cost is US$1,000. Adding the Facebook row to the campaign total would count US$640 twice. If a payment covers delivery from an earlier month, record the difference when reconciling your bank statement.',
+        ],
+        steps: [
+          'Match the account, currency, reporting dates and time zone across the reports.',
+          'Add spend across platforms and compare it with the account total, including any other campaigns that ran during the month.',
+          'Check payment dates, opening and closing balances, taxes and credits before investigating a discrepancy.',
+          'Report media spend by platform and list shared fees once. Document any allocation you use to estimate the full cost of Facebook alone.',
+        ],
       },
       {
         heading: 'How much does Meta Ads management cost each month?',
@@ -775,7 +810,7 @@ export const articles: Article[] = [
       {
         heading: 'How do Meta ad spend and management fees stay separate?',
         body: [
-          'Pay Meta directly for advertising through your business ad account. For this example, add an illustrative US$299 management fee to the amount you expect Meta to bill each month, then allow for applicable taxes and separately agreed work.',
+          'Pay Meta directly for advertising through your business ad account and record the management invoice separately. For this example, add an illustrative US$299 management fee to the amount you expect Meta to bill each month, then allow for applicable taxes and separately agreed work.',
           'Reconcile the platform charges against the same campaign dates as the management invoice. If someone quotes a single monthly total, ask how much of it will reach Meta.',
         ],
         table: {
@@ -820,6 +855,7 @@ export const articles: Article[] = [
       ['Will my management fee rise if I increase ad spend?', 'A percentage fee generally rises as spend increases. A flat fee can stay the same within the agreed scope. Check for minimum charges, spending bands and extra creative work before increasing the budget. You still pay Meta for the additional advertising.'],
       ['Why is my cost per lead higher than the figure in Ads Manager?', 'Your cost per lead can be higher if you include management fees or remove duplicate and invalid enquiries. Match the campaign dates and lead definition first. Then divide advertising spend alone by the same lead count before adding fees and filtering for qualified enquiries.'],
     ],
+    sourcesAccessed: '31 December 2026',
     sources: [
       ['Meta for Business · Ad auctions', 'https://secure.facebook.com/business/ads/ad-auction'],
       ['Meta · Auction bids, estimated action rates and ad quality', 'https://business.secure.facebook.com/business/m/small-business/am-advertiser-success-center/ad-creation'],
@@ -1265,5 +1301,501 @@ export const articles: Article[] = [
       ['How do I compare quotes when one includes call tracking?', 'Ask what the tracking service records, who pays for the number and whether you can keep it after cancellation. Check that missed calls and repeat callers are distinguishable. Add the cost of comparable tracking to the other proposal before comparing monthly totals.']
     ],
     sources: [auSources.fees, auSources.budget, auSources.access, auSources.location, auSources.leads, auSources.pricing]
+  },
+  {
+    category: 'guides', slug: 'how-much-do-instagram-ads-cost',
+    title: 'How much do Instagram ads cost?',
+    seoTitle: 'How much do Instagram ads cost? Boosts, Reels and budgets',
+    hubTitle: 'Instagram ad costs by placement and result',
+    industryExamples: ['ecommerce', 'restaurants', 'photographers'],
+    description: 'Compare boosting a post with Meta Ads Manager. Plan daily spend, price creative for Feed, Stories and Reels, and calculate the cost of a message, lead or sale.',
+    intro: 'You choose what to spend on Instagram ads. The auction determines how often your ad appears for that budget. A boosted restaurant Reel might fill the inbox with questions about opening hours. To price each table filled, add filming and staff costs to ad spend. Divide by bookings from the ad, excluding cancellations and no-shows.',
+    datePublished: '2026-12-31', channels: ['meta'], tool: 'facebook-ads-cost-calculator',
+    sections: [
+      {
+        heading: 'Should you boost an Instagram post or use Ads Manager?',
+        body: [
+          'Boost an eligible post when it already explains the offer and the available goal matches the action you want. Use Meta Ads Manager when you need to test different versions, control eligible placements or measure a purchase on your website. Check the payment summary before approving either route.',
+          'Take a restaurant with a new lunch menu. A post showing the dishes, days and suburb could work as a boost for profile visits if the booking link is easy to find. For ticketed dinners, send people straight to the event page and test whether the checkout records a completed purchase.',
+        ],
+        table: {
+          caption: 'Choose the buying route before commissioning artwork',
+          headers: ['Decision', 'Boost a post', 'Meta Ads Manager'],
+          rows: [
+            ['Starting point', 'An eligible post on your profile', 'An existing post or a new ad'],
+            ['Before paying', 'Review goal, audience, duration and total payable', 'Check objective, destination, budget and tracking'],
+            ['Creative control', 'Check the existing crop and music rights', 'Preview separate versions for eligible placements'],
+            ['Time to allow', 'Review the post and prepare replies', 'Build, test and compare the campaign variations'],
+          ],
+        },
+        links: [['Set up a Meta campaign', '/guides/meta-ads'], ['Plan restaurant bookings', '/industries/restaurants']],
+      },
+      {
+        heading: 'What does it cost to make ads for Feed, Stories, Reels and Explore?',
+        body: [
+          'Creative costs depend on the footage you have, who appears in it and how many edits you need. Ask for a quote covering filming, cropping, captions, revisions and paid usage rights. Preview each placement before paying for a new shoot because one recording may support several useful cuts.',
+          'A wedding photographer could start with approved photographs from a wet afternoon. In Feed, use a carousel to show the covered locations. For Stories, cut to a vertical sequence with a date enquiry prompt. For Reels, film a short walk between the locations so couples can see how little time they would spend outside.',
+          'Confirm that permission covers paid advertising, including the people, venue and soundtrack. Keep an editable master without music or text. That lets you replace a date or offer without paying for another export of every scene.',
+        ],
+        table: {
+          caption: 'Production brief for Instagram placements',
+          headers: ['Placement', 'Asset to prepare', 'Check in the preview'],
+          rows: [
+            ['Feed', 'Portrait photo or carousel with a clear first frame', 'Can a shopper see the product before opening the caption?'],
+            ['Stories', 'Full-screen vertical cut with a short prompt', 'Do interface controls cover the date or booking prompt?'],
+            ['Reels', 'Vertical demonstration with readable captions', 'Does the opening make sense with sound off?'],
+            ['Explore', 'A recognisable subject and clear context', 'Can someone unfamiliar with the brand tell what is for sale?'],
+          ],
+        },
+        links: [['Plan photography enquiries', '/industries/photographers']],
+      },
+      {
+        heading: 'How do you turn a monthly budget into daily Instagram spend?',
+        body: [
+          'Start with the total cash available for the month. Reserve production, management and any applicable taxes or fees, then divide the remaining media allowance by the days you plan to advertise. Treat the daily figure as a planning average and check actual spend against the remaining balance.',
+          'For an illustrative self-managed campaign, a photographer has A$840 available, allows A$180 for editing and reserves A$60 for staff time. That leaves A$600 for Meta. Running only while the studio can answer messages changes the daily allowance even though the monthly amount stays fixed.',
+        ],
+        table: {
+          caption: 'Illustrative schedules for the same A$600 media allowance',
+          headers: ['Schedule', 'Calculation', 'Planned daily average'],
+          rows: [
+            ['Open throughout the month', 'A$600 ÷ 30 active days', 'A$20'],
+            ['Staffed days only', 'A$600 ÷ 20 active days', 'A$30'],
+            ['After A$240 has been spent', 'A$360 ÷ 12 remaining active days', 'A$30'],
+          ],
+        },
+        links: [['Try the Facebook Ads cost calculator with your inputs', '/tools/facebook-ads-cost-calculator'], ['Compare monthly Facebook budgets', '/guides/how-much-do-facebook-ads-cost']],
+      },
+      {
+        heading: 'How do you calculate Instagram CPM, CPC and cost per result?',
+        body: [
+          'Divide Instagram spend by impressions and multiply by a thousand for cost per thousand impressions (CPM). Divide spend by link clicks for link cost per click (CPC). For cost per result, divide by the action you selected. Use the same dates and placement filters throughout.',
+          'The illustrative report below follows a studio taking bookings by direct message. A person can visit the profile, click a link and message the studio. Adding those actions together would count the same prospect several times. The figures show the arithmetic only and provide no benchmark for your account.',
+        ],
+        table: {
+          caption: 'Illustrative Instagram campaign in Australian dollars',
+          headers: ['Measure', 'Calculation', 'Cost'],
+          rows: [
+            ['CPM', 'A$600 ÷ 40,000 impressions × 1,000', 'A$15'],
+            ['Link CPC', 'A$600 ÷ 400 link clicks', 'A$1.50'],
+            ['Profile visit', 'A$600 ÷ 300 visits', 'A$2'],
+            ['New message conversation', 'A$600 ÷ 40 conversations', 'A$15'],
+            ['Qualified lead', 'A$600 ÷ 12 suitable enquiries', 'A$50'],
+            ['Sale from ads', 'A$600 ÷ 4 paid bookings', 'A$150'],
+            ['Sale including editing and staff time', 'A$840 ÷ 4 paid bookings', 'A$210'],
+          ],
+        },
+        links: [['Understand Meta billing events', '/compare/meta-ads-pricing']],
+      },
+      {
+        heading: 'When should you choose Instagram-only placements?',
+        body: [
+          'Choose Instagram-only delivery when the test depends on an Instagram action, such as checking whether visitors use a booking link on your profile. Automatic placements (Advantage+ placements) let Meta distribute spend wherever the campaign can run. Try them when a customer can complete the same purchase or enquiry from several platforms.',
+          'A retailer delivering nationwide might care more about contribution per order than where someone saw a demonstration. A local maker launching a collection through Instagram messages needs to know where the reply lands. Check each destination from a customer account before broadening delivery.',
+        ],
+        steps: [
+          'Write down the question you want to answer and choose a single outcome, such as paid orders after refunds.',
+          'Check which placements the objective supports. Preview the same offer in every eligible format and fix any cropped text.',
+          'Use a controlled test where available. Keep audience, dates, offer and total budget comparable while changing placement eligibility.',
+          'Compare total cost per confirmed outcome. A placement breakdown alone cannot tell you what would have happened if you had excluded a placement.',
+        ],
+        links: [['Check order margins for ecommerce', '/industries/ecommerce']],
+      },
+      {
+        heading: 'How do you tell whether direct messages turn into sales?',
+        body: [
+          'Record the first conversation, the requested service and the outcome in your booking system. Count a returning customer once for the same request. Separate profile visits, new conversations, qualified leads and paid sales so you can identify where a promising enquiry stalled.',
+          'For the studio, a qualified enquiry needs a date the photographer can cover, a venue within reach and interest in an available package. If most messages ask about unavailable dates, put availability in the opening frame. If people disappear after a slow reply, change the roster before buying more traffic.',
+        ],
+      },
+      {
+        heading: 'How much does Instagram ad management cost?',
+        body: [
+          'Meta Ads Guys charges a monthly management fee in the currency of each market. Ad spend paid separately to Meta. No setup fee. Before comparing a quote with your own costs, check who supplies the footage, edits the ads and answers messages from prospective customers.',
+          'For a fair comparison with the illustrative studio budget, keep the editing allowance if you still need an editor. Only remove staff time for tasks the provider agrees to take over. Count the time your studio spends confirming dates and taking deposits in either case.',
+        ],
+        table: {
+          caption: 'Meta Ads Guys management fees and service areas',
+          headers: ['Market', 'Management fee', 'Who the service covers'],
+          rows: [
+            ['United States', 'US$299/month', 'US service businesses and online stores'],
+            ['Australia', 'A$299/month inc GST', 'Australian trades and service businesses'],
+            ['New Zealand', 'NZ$299/month incl GST', 'NZ tradies, service businesses and online stores'],
+          ],
+        },
+        links: [['Review Meta Ads management', '/meta-ads-management'], ['Compare partner pricing', '/pricing'], ['Build a campaign plan', '/plan']],
+      },
+    ],
+    faqs: [
+      ['Is there a minimum Instagram ad budget I should use?', 'Check the budget options shown for your campaign, currency and dates. Set your own spending limit from the margin on a sale and what you can afford to risk. If the available settings exceed that limit, reconsider the campaign before publishing.'],
+      ['Is boosting cheaper than running a new ad?', 'Boosting can save preparation time if the post is ready and you already have permission to promote it. Compare the final payment summary, production time and cost per paid booking for each route. A quick setup can still produce expensive enquiries.'],
+      ['Can I calculate Instagram costs from a combined Meta report?', 'Break the report down by platform and select Instagram spend and results for the same dates. Keep any shared production costs separate until you decide how to allocate them. If a result cannot be split reliably, report it for the campaign as a whole.'],
+      ['What should I report if there are no sales?', 'Report the amount spent and show zero sales. Leave cost per sale undefined. Check that a test order reaches the correct report, allow time for open quotes to close and review the last action customers completed before deciding whether to continue.'],
+    ],
+    sourcesAccessed: '31 December 2026',
+    sources: [
+      ['Instagram Help Centre · Advertising on Instagram', 'https://help.instagram.com/537518769659039'],
+      ['Meta for Business · Ad objectives and placements', 'https://www.facebook.com/business/ads'],
+      ['Meta for Business · Ad auctions', 'https://secure.facebook.com/business/ads/ad-auction'],
+      sources.forms, sources.creative, sources.tests,
+    ],
+  },
+  {
+    category: 'guides', slug: 'how-to-hire-an-seo-consultant',
+    title: 'How to hire an SEO consultant',
+    seoTitle: 'How to hire an SEO consultant and check their proposal',
+    description: 'Use a short SEO brief, interview questions and a 90-day review plan to compare consultants, freelancers and agencies. Agree who implements fixes and owns your accounts.',
+    intro: 'Ask a prospective SEO consultant to walk you through a change they recommended, who made it and how they checked it worked. Their answer will help you decide whether you need expert advice, someone to carry out the work or simply time for your team to act.',
+    datePublished: '2026-12-31', channels: ['seo'], tool: 'seo-roi-calculator',
+    sections: [
+      {
+        heading: 'What does an SEO consultant actually do?',
+        body: [
+          'An SEO consultant investigates how customers find your website in search, identifies obstacles and recommends changes in priority order. Depending on the contract, they may also write copy, brief developers, publish changes or check releases. Ask for an example that follows a problem from diagnosis to verification.',
+          'Imagine a joinery business that wants fitted wardrobe enquiries. Its gallery appears for searches about wardrobe interiors, while the page that explains fitting attracts few visitors. A useful consultant checks which searches lead to each page, reads the enquiries and tries the quote process on a phone.',
+          'They might recommend a link from each relevant gallery project to the fitting service, with a short explanation of measurement and installation. The brief should identify where that link goes, who supplies a photograph and how the team will recognise an enquiry for fitted work.',
+        ],
+        links: [['Review the basics of SEO', '/guides/seo'], ['Explore SEO management', '/seo']],
+      },
+      {
+        heading: 'Should you hire a consultant, a freelancer or an agency?',
+        body: [
+          'Choose a consultant when you need judgement about what to change first. A freelance specialist can take on a defined task, while an agency can coordinate several disciplines. Keep the work in house when someone has the time, access and skills to make and check changes regularly.',
+          'A consultant can also be a freelancer. The useful distinction is the work they agree to own. Ask who will attend the first meeting, who will do the work afterwards and who can answer questions when the usual contact is away.',
+        ],
+        table: {
+          caption: 'Match the arrangement to the gap in your team',
+          headers: ['Arrangement', 'Good fit', 'Responsibility to check'],
+          rows: [
+            ['Do it yourself', 'You can edit a small site and answer customer questions', 'Set aside time to publish and review results'],
+            ['In-house staff with tools', 'Your team needs to monitor many pages for changes', 'Name someone to investigate alerts and reject false alarms'],
+            ['Consultant', 'Your team can ship fixes but disagrees on priorities', 'Agree on follow-up support for developers'],
+            ['Freelance specialist', 'A defined collection of pages needs rewriting', 'Confirm who checks facts and uploads the copy'],
+            ['Agency', 'A relaunch needs technical, editorial and design work together', 'Ask which specialists are assigned and who signs off'],
+          ],
+        },
+        links: [['Compare agencies and freelancers across marketing tasks', '/compare/agency-vs-freelancer']],
+      },
+      {
+        heading: 'When is a project audit enough to start?',
+        body: [
+          'Commission a project audit when you have a defined problem and someone ready to implement the findings. Choose an ongoing retainer when priorities change regularly and the provider will keep reviewing results, coordinating releases or completing agreed work. Include a review date and a way to pause.',
+          'For the joiner, an audit might cover the gallery, the fitting pages and the enquiry route. Request a prioritised list with affected addresses, evidence, effort and a test for each change. Reserve time in the developer’s calendar before commissioning the report.',
+          'An ongoing arrangement could make sense if new projects and services go live throughout the year. Ask what happens during a month when your team cannot approve copy. Agree whether the provider changes tasks, carries work forward or waits until the next billing period.',
+          seoOffer,
+        ],
+        links: [['Compare SEO pricing models', '/compare/seo-pricing'], ['Check Australian SEO quotes', '/guides/how-much-does-seo-cost-australia']],
+      },
+      {
+        heading: 'What should you put in an SEO brief?',
+        body: [
+          'Give every candidate the same business goal, example pages, known constraints and decision deadline. Identify who can edit the website, what data you can share and which customer actions matter. Ask each provider to return a scope that separates investigation, implementation and checks after publication.',
+          'Copy the prompts below into an email. Replace the joinery details with your own and leave unknowns visible. If you cannot tell which page generated a quote, ask candidates how they would establish a starting point before making changes.',
+        ],
+        table: {
+          caption: 'Reusable brief with an illustrative joinery project',
+          headers: ['Prompt', 'Example response'],
+          rows: [
+            ['Which work do we want?', 'Fitted wardrobes in our installation area. Exclude supply-only enquiries.'],
+            ['Where should you look?', 'Our project gallery, wardrobe service page and quote confirmation screen.'],
+            ['What has changed?', 'We replaced the gallery template and removed the old project navigation.'],
+            ['Who can help?', 'The owner approves claims, an editor publishes copy and a developer changes templates.'],
+            ['What do we need back?', 'Rank the fixes, quote implementation separately and show how you will check each release.'],
+            ['How will we decide?', 'Compare suitable quote requests and accepted jobs against the previous period, allowing for seasonality.'],
+          ],
+        },
+        links: [['Scope an online shop project', '/guides/ecommerce-seo-services'], ['Brief a local search provider', '/guides/local-seo-services']],
+      },
+      {
+        heading: 'Which interview questions reveal how a consultant works?',
+        body: [
+          'Ask candidates to explain a past recommendation, the evidence behind it and what would have changed their mind. Request an anonymised example or a demonstration on a public page. Look for clear trade-offs, realistic dependencies and a willingness to explain uncertainty before discussing a long contract.',
+          'If a candidate guarantees a particular ranking, ask how they could control competitors or changes to search results. Decline proposals to buy links for ranking purposes or hide the sites supplying them. A refusal to document changes also makes it difficult to recover from a mistake.',
+        ],
+        steps: [
+          'Ask “Which customer and which page would you investigate first?” Listen for questions about sales, service area and capacity.',
+          'Ask “What might explain the drop besides SEO?” A useful answer considers changes to tracking, demand and the site itself.',
+          'Request a sample task for a developer. Look for an affected URL, expected behaviour, an acceptance test and a way to undo the change.',
+          'With permission, speak to a previous client. Ask how the consultant handled a delayed release or an idea that failed.',
+          'Compare written exclusions and approval arrangements before selecting a provider. Commission a small paid diagnosis if significant uncertainty remains.',
+        ],
+      },
+      {
+        heading: 'Who owns Search Console, Analytics and the website?',
+        body: [
+          'Keep control of Google Search Console, Google Analytics, the domain and the content management system (CMS) inside your business. Invite named users with only the permissions needed for each task. Start with reporting access for diagnosis and approve publishing or administrative access separately when the work requires it.',
+          'Put the release process in the contract. Name the person responsible for backups, the person allowed to publish and the person who can reverse a change. Specify who owns finished copy, working files and reports, plus the notice period and charges for work outside scope.',
+          'At handover, sign in through a business-controlled account. Collect the change log and outstanding tasks, check integrations and remove redundant users and verification methods. Confirm that scheduled reports still arrive after access changes.',
+        ],
+      },
+      {
+        heading: 'How should you measure progress in the first 90 days?',
+        body: [
+          'Review the first 90 days against agreed work, verified releases and early customer signals. Save a baseline for the pages in scope, record when changes go live and compare relevant searches with qualified enquiries. Treat the review as a decision point because search and sales outcomes can take longer.',
+        ],
+        table: {
+          caption: 'Suggested review schedule for the joinery brief',
+          headers: ['Review', 'Evidence to request', 'Decision'],
+          rows: [
+            ['Days 1–30', 'Search Console queries, landing pages and a tested quote route', 'Agree which problem to fix first'],
+            ['Days 31–60', 'Live links, approved copy and a checked form submission', 'Resolve anything blocking publication or measurement'],
+            ['Days 61–90', 'Comparable search periods, suitable quotes and accepted work', 'Continue, revise the scope or bring repeatable tasks in house'],
+          ],
+        },
+        links: [['Model the return on SEO work', '/tools/seo-roi-calculator'], ['Plan the first month', '/plan']],
+      },
+    ],
+    faqs: [
+      ['Should I pay for an initial SEO audit?', 'Pay when the scope produces something you can use independently, such as a prioritised set of fixes for named pages with evidence and tests. Agree the format and a walkthrough in advance. A general sales conversation may be enough to establish whether the provider fits.'],
+      ['Can I hire a consultant if my developer works elsewhere?', 'Yes. Introduce the developer before agreeing to the project and confirm how much time they can reserve. Ask the consultant to write tasks in the system your developer uses and include a review after release so someone checks the live result.'],
+      ['Does the consultant need experience in my industry?', 'Relevant experience helps when product language, seasonality or service restrictions are hard to understand. Ask how the consultant would learn from your staff and check factual claims. A candidate who understands a similar buying process may also be able to do the work well.'],
+      ['What if rankings improve but enquiries stay flat?', 'Check which searches improved, where visitors arrived and whether they could complete the next step. A gallery may attract people looking for design ideas outside your service area. Review actual requests with the sales team before paying to expand the same type of content.'],
+    ],
+    sourcesAccessed: '31 December 2026',
+    sources: [
+      sources.seo, sources.starter, sources.spam, sources.performance,
+      ['Google Search Console · Owners, users and permissions', 'https://support.google.com/webmasters/answer/7687615?hl=en'],
+      ['Google Analytics · Manage users and groups', 'https://support.google.com/analytics/answer/9305788?hl=en'],
+    ],
+  },
+  {
+    category: 'guides', slug: 'ecommerce-seo-services',
+    title: 'What do ecommerce SEO services include?',
+    seoTitle: 'What do ecommerce SEO services include? A buyer’s guide',
+    hubTitle: 'Ecommerce SEO services for Shopify and other stores',
+    industryExamples: ['ecommerce', 'shopify-stores', 'amazon-sellers'],
+    description: 'Compare ecommerce SEO providers for Shopify and other stores. Check collection pages, filters, product data, free listings and migration plans, then measure profit after returns.',
+    intro: 'Give each ecommerce SEO provider the same test. Ask them to follow a shopper from a search for a waterproof pannier to a bag that fits their bike. A useful quote explains how the shopper finds the range, chooses the right variant and reaches checkout with the correct price.',
+    datePublished: '2026-12-31', channels: ['seo'], tool: 'seo-roi-calculator',
+    sections: [
+      {
+        heading: 'What should an ecommerce SEO service deliver?',
+        body: [
+          'An ecommerce SEO service should identify which categories and products customers need to find, check how search engines reach them and specify what will change in the store. Request examples of revised pages, technical fixes and product data checks, with someone responsible for publishing and verifying each change.',
+          'Start with a sample collection that has reliable stock and a mix of profitable items. Give the provider common questions from returns and support. For a bike shop, “Will this bag clip onto a thick rack?” is a better starting point for a product description than a request to add more keywords.',
+        ],
+        table: {
+          caption: 'Evidence to ask for before accepting a deliverable',
+          headers: ['Work', 'Example output', 'Acceptance check'],
+          rows: [
+            ['Category or collection', 'A waterproof pannier range with a fitting guide', 'A visitor can compare attachment systems and follow links to stocked bags'],
+            ['Product descriptions', 'Verified rack dimensions, capacity and included fittings', 'Support staff can answer a compatibility question using the page'],
+            ['Technical crawl', 'Examples of unreachable products and repeated filter URLs', 'A fresh crawl finds the intended pages through navigation'],
+            ['Product data', 'A comparison of page, markup and feed values', 'The same variant, availability and price appear throughout'],
+            ['Reporting', 'Orders and contribution grouped by landing collection', 'Refunds and cancelled orders are accounted for'],
+          ],
+        },
+        links: [['Review the wider ecommerce marketing plan', '/industries/ecommerce'], ['Learn SEO fundamentals', '/guides/seo']],
+      },
+      {
+        heading: 'How should a provider handle Shopify collections and product descriptions?',
+        body: [
+          'Ask a Shopify SEO provider to separate changes your team can make in the store editor from changes that need theme development. A collection helps shoppers compare options. A product page should explain the exact item, its variants and any reason someone might need a different model.',
+          'For the pannier collection, group bags by how they attach and link to an explanation of rack types. On an individual product, show the compatible rail diameter, whether adapters come in the box and which photograph shows the selected colour. Check product facts against the supplier specification.',
+          'Review the page title, heading, description and image alternatives in the editor, then open the published page. A theme or app may supply additional text or markup. Ask who will fix repeated output and how future theme updates will preserve the change. On another platform, request the equivalent template and extension review.',
+        ],
+        links: [['Check a Shopify purchase journey', '/industries/shopify-stores'], ['Compare marketplace selling on Amazon', '/industries/amazon-sellers']],
+      },
+      {
+        heading: 'Which filter and duplicate URLs need technical work?',
+        body: [
+          'Ask the provider to map the URLs created by filters, sorting, pagination and variants. Keep useful routes to products and decide which filtered ranges deserve searchable pages. For duplicates, document the preferred URL and how internal links, canonical tags and sitemap entries will support that choice.',
+          'A waterproof range may deserve a permanent link from the bags menu. Sorting those same bags by price offers shoppers a useful control but may create many copies of the same range. Combining colour, rack type and sort order can multiply those addresses further.',
+          'Request a sample crawl before and after the proposed change. Check that products beyond the first screen remain reachable through links and that a shopper can still share a selected variant. Blocking a URL from crawling can prevent a search engine from reading a canonical tag on that page. Ask which signal the plan relies on.',
+        ],
+      },
+      {
+        heading: 'Do product structured data and Merchant Center feeds cover the same job?',
+        body: [
+          'Product structured data describes the offer on a page in a format search engines can read. A feed supplies product details separately to Google Merchant Center. Ask who maintains both, checks eligibility for free listings and investigates disagreements about price, currency, availability or the selected variant.',
+          'Suppose a red bag sells out while the black bag remains available. Follow the red listing to the store. Check the selected colour, visible stock message, structured offer and feed record. A theme that silently switches to black can make an apparently valid listing frustrating for a shopper.',
+          'Request a sample validation result and a list of unresolved Merchant Center issues. Agree how stock updates reach each system during a sale. Eligibility gives products a chance to appear in free listings. It cannot guarantee display or a particular volume of traffic.',
+        ],
+      },
+      {
+        heading: 'What drives the price of an ecommerce SEO quote?',
+        body: [
+          'The cost depends on the number of distinct templates, markets, feeds and product groups that need attention, plus the work required to publish changes safely. Ask providers to separate diagnosis, copywriting, development, testing and ongoing maintenance. Compare quotes against the same catalogue sample and release schedule.',
+          'A large range using a consistent template might need a single code change. A smaller catalogue assembled from several suppliers may need manual checks for sizing, identifiers and translations. Ask which edits apply across the store and which carry a charge for each item or market.',
+          seoOffer,
+          'Confirm ecommerce scope directly before budgeting. A general SEO price alone tells you little about theme code, feed maintenance or migration support.',
+        ],
+        table: {
+          caption: 'Ways to resource the store project',
+          headers: ['Option', 'Useful when', 'Check before starting'],
+          rows: [
+            ['DIY', 'Staff know the catalogue and can improve descriptions', 'Who reviews indexing and technical issues?'],
+            ['Freelancer', 'One collection or theme issue needs specialist work', 'Who tests the release when other apps change?'],
+            ['One-off audit', 'Developers need a prioritised list ahead of a rebuild', 'Is a follow-up crawl included?'],
+            ['Agency', 'Merchandising, engineering and several markets need coordination', 'Who owns each task and approves extra work?'],
+          ],
+        },
+        links: [['Compare SEO pricing', '/compare/seo-pricing'], ['Check an SEO management proposal', '/seo'], ['Interview an SEO consultant', '/guides/how-to-hire-an-seo-consultant']],
+      },
+      {
+        heading: 'How can you protect organic sales during a store migration?',
+        body: [
+          'Include migration checks in the quote before agreeing to a new platform, theme or URL structure. Save the old catalogue addresses and sales baseline, map changed URLs to relevant replacements and test the new store before launch. Assign someone to investigate missing products and lost orders afterwards.',
+        ],
+        steps: [
+          'Export important category, product and guide URLs from the old store, search reports, sitemaps and links in the feed.',
+          'Keep working URLs where possible. Map each moved page to its closest replacement and test permanent redirects without unnecessary intermediate stops.',
+          'On the test site, check navigation, variant selection, product data and checkout. Record any indexing restrictions that must change at launch.',
+          'After release, check live response codes, canonical URLs, internal links and the new sitemap. Test an order and reconcile it with analytics.',
+          'Monitor search visibility, feed errors and sales by collection. Agree who can reverse a broken template release and how to preserve orders taken since launch.',
+        ],
+      },
+      {
+        heading: 'How do you measure ecommerce SEO return after refunds?',
+        body: [
+          'Estimate the additional contribution from organic orders after refunds, product costs, payment fees and fulfilment. Subtract the full cost of SEO and divide the balance by that cost for return on investment. Compare similar trading periods and record changes in promotions, pricing and stock before attributing an increase.',
+          'Use Search Console to track non-brand queries separately from searches for your store name. Compare that trend with organic revenue by landing page in analytics and paid orders in the store. Query reports cannot assign each transaction to a search phrase. Label any estimate of non-brand organic revenue and explain the assumptions.',
+          'In this illustrative calculation, the shop estimates extra sales against a comparable period for the same range. The project cost is an assumed total for staff and development. If a promotion explains some of the gain, reduce the amount attributed to SEO and recalculate.',
+        ],
+        table: {
+          caption: 'Illustrative return for a collection over one review period',
+          headers: ['Measure', 'Calculation', 'Result'],
+          rows: [
+            ['Additional net revenue', 'A$6,000 additional sales less A$500 refunds', 'A$5,500'],
+            ['Contribution', 'A$5,500 less A$3,300 variable costs', 'A$2,200'],
+            ['Contribution margin', 'A$2,200 ÷ A$5,500', '40%'],
+            ['Net gain', 'A$2,200 less A$1,600 project cost', 'A$600'],
+            ['Return on investment', 'A$600 ÷ A$1,600 × 100', '37.5%'],
+          ],
+        },
+        links: [['Try your own SEO ROI calculation', '/tools/seo-roi-calculator'], ['Plan work for the next month', '/plan']],
+      },
+    ],
+    faqs: [
+      ['Should I rewrite every supplier description?', 'Start with items where customers struggle to choose or where returns reveal missing information. Add verified measurements, original photographs and practical comparisons. Review the effect on support questions and sales before committing to a rewrite of products with little stock or limited demand.'],
+      ['Can an SEO app replace a Shopify specialist?', 'An app can help staff apply a consistent rule or flag missing information. Someone still needs to check whether the rule fits your products and whether another app already handles the same task. Preview changes on a representative collection before applying them across the store.'],
+      ['Should sold-out products disappear from search?', 'For a temporary shortage, keep the page useful with accurate availability, a restock option and suitable alternatives. For a discontinued line, check whether a close replacement exists and review links to the old page. Sending every discontinued item to the homepage can confuse shoppers.'],
+      ['Who should own the Merchant Center account?', 'Retain business control of Merchant Center and give the provider the access required for agreed tasks. Document where the feed comes from, who receives issue alerts and how updates run. Check that someone on staff can resolve a problem after the contract ends.'],
+    ],
+    sourcesAccessed: '31 December 2026',
+    sources: [
+      ['Shopify Help Centre · How SEO works', 'https://help.shopify.com/en/manual/promoting-marketing/seo/seo-overview'],
+      ['Shopify Help Centre · Adding keywords to your store', 'https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords'],
+      ['Google Search Central · Ecommerce best practices', 'https://developers.google.com/search/docs/specialty/ecommerce'],
+      ['Google · Managing faceted navigation', 'https://developers.google.com/crawling/docs/faceted-navigation'],
+      ['Google Search Central · Product structured data', 'https://developers.google.com/search/docs/appearance/structured-data/product'],
+      ['Google Merchant Center · Free listings', 'https://support.google.com/merchants/answer/13889434?hl=en'],
+      ['Google Search Central · Site moves with URL changes', 'https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes'],
+      sources.performance,
+    ],
+  },
+  {
+    category: 'guides', slug: 'local-seo-services',
+    title: 'What are local SEO services and do you need them?',
+    seoTitle: 'Local SEO services explained — what to check before hiring',
+    hubTitle: 'Local SEO services for one location or several branches',
+    industryExamples: ['local-businesses', 'plumbers', 'dentists'],
+    description: 'Decide which local SEO tasks to handle yourself. Compare packages for Google Business Profile, service areas, listings and reviews, then track calls through to paid work.',
+    intro: 'Local SEO services help nearby customers find the right business, check whether it serves them and get in touch. Before buying a package, try booking your own service from a phone. A wrong map pin, closed reception line or vague service boundary gives you a concrete task to fix first.',
+    datePublished: '2026-12-31', channels: ['seo'], tool: 'seo-roi-calculator',
+    sections: [
+      {
+        heading: 'What should local SEO services include?',
+        body: [
+          'A local SEO service should check your Google Business Profile, website, business listings and enquiry routes against how you actually operate. Ask for a list of corrections, useful pages to improve, a process for requesting genuine reviews and a report that connects local visibility to enquiries your team can serve.',
+          'Imagine a bicycle workshop that repairs electric bikes but only services certain drive systems. A page saying “all bike repairs” can send a rider across town with a bike the workshop cannot accept. Publishing the supported systems and a way to check an unfamiliar motor could save both parties a wasted trip.',
+        ],
+        table: {
+          caption: 'What to ask for in a local SEO proposal',
+          headers: ['Area', 'Work to request', 'How to check it'],
+          rows: [
+            ['Google Business Profile', 'Verify category, contact details, map pin and hours', 'Try directions and call during a staffed shift'],
+            ['Service pages', 'Explain jobs offered, exclusions and booking steps', 'Ask reception to answer a common question using the page'],
+            ['Business listings', 'Correct outdated details in relevant directories', 'Follow the listing to the right branch and number'],
+            ['Reviews', 'Prepare a neutral request and a response process', 'Check the invitation goes to customers regardless of sentiment'],
+            ['Local links', 'Identify useful resources for local organisations', 'Check that a referred visitor reaches relevant information'],
+          ],
+        },
+        links: [['Explore the local business playbook', '/industries/local-businesses'], ['Learn how SEO works', '/guides/seo']],
+      },
+      {
+        heading: 'Can you manage local SEO yourself?',
+        body: [
+          'You can manage local SEO yourself if someone can keep opening hours accurate, update the website and follow enquiries through to bookings. Hire help when ownership is unclear, listings conflict, a move has disrupted directions or the same errors return across branches despite your team correcting them.',
+          'Start with a real customer journey. Search for the workshop by name and then by repair type. Check what someone sees outside opening hours. Follow the link from Maps, find the supported motors and try requesting a slot. Ask the staff member receiving the request what information was missing.',
+          'If the fix is a better explanation of workshop capacity, the mechanic may be the best writer. If an old booking link reappears after every website update, commission a diagnosis of the template and data source. Define a test that proves the next update leaves the link intact.',
+        ],
+        links: [['Compare in-house work with SEO management', '/seo'], ['Interview an SEO consultant', '/guides/how-to-hire-an-seo-consultant']],
+      },
+      {
+        heading: 'How should a provider manage a Google Business Profile?',
+        body: [
+          'Keep the business as the profile owner and give the provider appropriate management access. Use the real business name, accurate categories, current hours and a phone number that reaches the right team. Check address and service-area settings against where customers meet you and how the business operates.',
+          'A workshop receiving riders at its premises needs a pin at the correct entrance. A mobile repairer who only travels to customers should hide an address where customers are never served. Agree who updates holiday hours, temporary closures and booking links before staff go on leave.',
+          'Google describes relevance, distance and prominence as local ranking factors. A provider can help clarify services and improve information about the business. It cannot move a shop closer to every searcher. Ask how the provider will distinguish a location effect from a problem with the listing.',
+        ],
+        steps: [
+          'Record the current listing, owners, public contact routes and any duplicate or outdated entries.',
+          'Confirm the real-world name and trading arrangements with the person running the location.',
+          'Approve proposed corrections and keep a record of what was submitted and when.',
+          'Check what customers can see after the edits appear. Test directions, calls and bookings from a phone.',
+        ],
+      },
+      {
+        heading: 'When does a service area need its own page?',
+        body: [
+          'Create a service-area page when customers in that area face a different decision about availability, travel, access or booking. Use a shared service page if the answer is identical across suburbs. A page earns its place when it helps someone decide whether to call and what to expect.',
+          'A plumber might cover a harbour suburb only on scheduled maintenance days because access depends on a ferry. Explain which jobs can wait for that visit, the booking cut-off and how the customer confirms access. Link to the relevant plumbing service and keep urgent call-outs separate.',
+          'For a dental practice with a single surgery, a clear directions section explaining accessible parking and the building entrance may help more than a page for each neighbouring suburb. Reject doorway pages that swap place names and funnel everyone to the same generic destination.',
+        ],
+        links: [['Separate plumbing call-outs from planned jobs', '/industries/plumbers'], ['Review a dental practice booking route', '/industries/dentists']],
+      },
+      {
+        heading: 'How do local SEO packages differ across locations?',
+        body: [
+          'A single location needs one reliable process for keeping its information accurate. Multiple locations need clear responsibility for each eligible profile, local page, phone route and schedule. Pricing depends on the records to reconcile, website work required, number of approval teams and frequency of changes.',
+          'Ask for separate prices for the initial clean-up and recurring work. A relocation with conflicting addresses can require more investigation than routine updates for several stable branches. Ask whether the provider will check live corrections or simply send a spreadsheet for your team to action.',
+          seoOffer,
+          'Ask for written confirmation of locations covered, profile work and any extra website costs before comparing a general SEO offer with a local proposal.',
+        ],
+        table: {
+          caption: 'Compare local work by operating model',
+          headers: ['Decision', 'Single location', 'Several locations'],
+          rows: [
+            ['Approvals', 'Owner confirms changes', 'Branch leads confirm local facts and a central editor checks consistency'],
+            ['Phone routing', 'Test the main line and voicemail', 'Check transfers, overflow and after-hours handling by branch'],
+            ['Website', 'Give directions and a clear booking route', 'Match each location page to its staff, services and calendar'],
+            ['Measurement', 'Review enquiries against available slots', 'Compare booked work by branch and remove duplicate transfers'],
+          ],
+        },
+        links: [['Compare SEO project and retainer costs', '/compare/seo-pricing'], ['Read the Australian SEO cost guide', '/guides/how-much-does-seo-cost-australia']],
+      },
+      {
+        heading: 'Which review and link tactics should you reject?',
+        body: [
+          'Reject fake reviews, incentives for reviews, requests aimed only at happy customers and keyword-stuffed business names. Ask providers to explain where local links will appear and why a customer would use them. Decline paid links intended to manipulate rankings and packages built around unrelated directory submissions.',
+          'A bike workshop could offer a local cycling club a guide to checking equipment before a long ride. If the club finds it useful, it may choose to share the resource. Ask the provider to show the page a rider would reach and explain who keeps the advice current.',
+          'After a completed repair, use the same neutral invitation for all customers. For example, “How was your visit to our workshop? You can leave a review here.” Keep complaints and personal details out of public replies and offer a private route for follow-up.',
+        ],
+      },
+      {
+        heading: 'How do you measure calls and enquiries from local search?',
+        body: [
+          'Compare Google Business Profile interactions with answered calls, valid forms and confirmed bookings in your own records. A tap on the call button shows intent. It cannot establish whether anyone answered. Separate new customers from existing bookings and review the work accepted by each branch.',
+          'Use a tagged website link for each profile and keep the tags when a customer moves to the booking page. Where the source is unclear, let reception record “unknown”. A customer who looked up directions and phoned later may leave no traceable connection between those actions.',
+          'In an illustrative monthly review, a workshop records 18 new enquiries attributed to local search. Three are outside its service area and six concern unsupported motors. That leaves nine suitable requests. If six book, the booking rate among suitable requests is six divided by nine, or about 67%. Review coverage and motor information before paying for more visibility.',
+        ],
+        links: [['Build a local marketing plan', '/plan'], ['Estimate the return on SEO', '/tools/seo-roi-calculator']],
+      },
+    ],
+    faqs: [
+      ['Can a provider guarantee a place in the local map results?', 'No provider controls the searcher’s location or which other businesses Google considers relevant. Ask for a report that shows the service, search area and date alongside actual enquiries. A screenshot from a single street tells you little about coverage across your trading area.'],
+      ['Do I need a separate profile in every suburb I cover?', 'Serving a suburb does not by itself create a separate business location. Check Google’s eligibility guidelines against how your team operates. Describe the actual service area on your profile and website, and avoid creating listings at addresses where the business has no eligible presence.'],
+      ['What should change when my business moves?', 'Update the existing profile as appropriate, check the map pin and replace old directions on your website, booking confirmations and important listings. Test the journey from the old address search to the new entrance. Allow time for any verification Google requests.'],
+      ['Can I stop paying once the listings are correct?', 'A one-off clean-up may be enough if your team can maintain the records. Collect the account access, outstanding edits and a schedule for checking changes. Continue paying for ongoing help only when the provider can describe useful recurring work and show how it is checked.'],
+    ],
+    sourcesAccessed: '31 December 2026',
+    sources: [
+      ['Google Business Profile · Improving local ranking', 'https://support.google.com/business/answer/7091?hl=en'],
+      ['Google Business Profile · Representing your business', 'https://support.google.com/business/answer/3038177?hl=en'],
+      ['Google Business Profile · Getting reviews', 'https://support.google.com/business/answer/3474122?hl=en'],
+      ['Google Business Profile · Performance and interactions', 'https://support.google.com/business/answer/9918094?hl=en'],
+      sources.spam,
+    ],
   },
 ]

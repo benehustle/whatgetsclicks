@@ -37,6 +37,10 @@ export function PlanningGuides(){
  return <section className="wrap section rule twocol">
   <h2>Plan your budget and first campaign</h2>
   <Rows rows={[
+   ['/guides/how-much-do-instagram-ads-cost','Set an Instagram budget for boosts or a campaign'],
+   ['/guides/how-to-hire-an-seo-consultant','Prepare a brief for an SEO consultant'],
+   ['/guides/ecommerce-seo-services','Check an ecommerce SEO proposal'],
+   ['/guides/local-seo-services','Decide which local SEO tasks to outsource'],
    ['/guides/how-much-does-seo-cost-australia','Compare Australian SEO quotes'],
    ['/guides/how-much-does-a-website-cost-australia','Budget for a website in Australia'],
    ['/guides/google-ads-agency-cost-australia','Check Australian Google Ads agency fees'],

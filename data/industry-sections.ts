@@ -59,6 +59,14 @@ export const sections:Record<string,Section[]>={
       answer:'Insurance brokers should organise Google Ads by policy type and the territories where they can arrange cover. Give each line its own budget and quote page. Separate searches for a new broker from existing policy servicing so claims calls and renewal queries do not distort acquisition costs.',
       steps:['Pick a policy line and check current insurer appetite with the placement team.','Match trade-specific searches to a page explaining the information needed for a quote.','Review rejected risks before raising bids on a busy search term.']
     },{
+      id:'product-fit',label:'Product eligibility',heading:'Which insurance products should a broker advertise separately?',
+      answer:'Separate products when the risks you can place, the team preparing quotes or the budget differs. A broker arranging public liability for shopkeepers might receive enquiries about building sites that no current insurer will consider. Make that boundary clear before the customer starts a quote.',
+      steps:[
+        'List the products, occupations and areas each team can handle. Give the person who checks insurer appetite permission to flag changes.',
+        'Send shop insurance searches to a retail quote page. If you can also arrange cover for builders, give that work its own page and budget.',
+        'Review declined requests by reason. Exclude irrelevant searches narrowly and pause a product when there is no longer a route to a quote.'
+      ]
+    },{
       id:'quotes',label:'Quote tracking',heading:'How do you track quote requests from insurance leads?',
       answer:'Track quote requests by assigning each enquiry a reference in the brokerage system and recording its campaign source. Follow that reference through a completed request, a quote issued and a policy bound. Count repeat calls about the same risk once and keep underwriting details confidential.',
       steps:['Match phone and web enquiries before counting new requests.','Record when a broker has enough information to approach insurers.','Divide campaign spend by unique completed requests, then by bound policies separately.']
@@ -70,6 +78,14 @@ export const sections:Record<string,Section[]>={
       answer:'Google Ads can help therapists fill available appointments when searches match the practice location, session format and consulting hours. A weekday opening is little use to someone seeking evening counselling. Publish availability clearly and assess first appointments in aggregate within the practice’s own records.',
       steps:['Ask reception which session times remain open.','Write factual ads about location, availability and fees without implying a diagnosis.','Keep booking data, symptoms and client contact details away from advertising platforms.']
     },{
+      id:'agency-choice',label:'Choosing an agency',heading:'When should therapists hire a Google Ads agency?',
+      answer:'Hire an agency when nobody at the practice can regularly review searches, adjust spending as diaries fill and check what tracking collects. A therapist with a simple schedule and time for those checks could start with a campaign review and manage routine changes in house.',
+      steps:[
+        'Give each candidate a sample roster with weekday availability and a full evening schedule. Ask which searches they would prioritise and which ads they would pause.',
+        'Request a demonstration with dummy details. Check what the agency can see and keep client information and private intake pages outside advertising reports.',
+        'Compare the fee and staff time with the contribution from additional attended first appointments. Keep account ownership and agree how reception can request a pause.'
+      ]
+    },{
       id:'management',label:'Management fees',heading:'What does managed Google Ads for a therapy practice include?',
       answer:'Managed Google Ads for therapists should cover campaign planning, search term reviews, budget adjustments and privacy checks on enquiry routes. Ask how the manager will match searches to available appointments and keep sensitive details out of reports. Advertising spend is separate.',
       steps:['Agree which practitioners, locations and appointment formats to promote.','Check that booking forms and private pages do not send data to ad platforms.','Review search terms and available hours with reception before moving budget.']
@@ -80,6 +96,14 @@ export const sections:Record<string,Section[]>={
       id:'facebook',label:'Facebook campaigns',heading:'Do Meta ads on Facebook work for plumbers?',
       answer:'Meta ads on Facebook can help plumbers attract planned work such as hot water replacements and bathroom upgrades. A short demonstration gives homeowners time to consider the job and request an estimate. Judge the campaign by accepted quotes and completed installations after allowing for follow-up.',
       steps:['Film an approved installation and explain one decision the owner faced.','Ask for the suburb and preferred installation window.','Compare paid invoices with the advertising and estimating costs.']
+    },{
+      id:'installation-ads',label:'Installation quote test',heading:'How can plumbers test a Facebook ad for hot water replacements?',
+      answer:'Show homeowners what happens between requesting an estimate and booking a hot water replacement. Use a short Facebook video or Instagram Reel to explain access, timing and the quote process. Send planned enquiries to the estimator and give urgent callers a separate route to dispatch.',
+      steps:[
+        'With permission, show the route from the driveway to a completed installation. Explain why access can affect the quote.',
+        'Ask for the suburb, preferred callback time and whether the job can be scheduled. Keep emergency instructions visible before the form.',
+        'Compare the cost of accepted installation quotes after travel and estimating time. Check cancelled jobs before committing the next block of crew time.'
+      ]
     },{
       id:'urgent',label:'Urgent call-outs',heading:'When should plumbers choose Google Ads instead of Meta Ads?',
       answer:'Choose Google Search when a customer needs a plumber immediately and the crew can respond. Someone searching for a burst pipe repair needs a working phone number, a clear service area and an honest arrival estimate. Reserve planned installation enquiries for a separate campaign.',

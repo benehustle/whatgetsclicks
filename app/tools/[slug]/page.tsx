@@ -33,13 +33,14 @@ export default async function ToolPage({params}:Props){
   const {slug}=await params
   const tool=tools.find(t=>t.slug===slug)
   if(!tool)notFound()
+  const negative=slug==='negative-keyword-generator'
   const partner=slug==='facebook-ads-cost-calculator'?'meta'
-    :slug==='google-ads-budget-calculator'?'google'
+    :(negative||slug==='google-ads-budget-calculator')?'google'
     :slug==='seo-roi-calculator'?'seo':null
   const path='/tools/'+slug
   const schema={
     '@context':'https://schema.org','@type':'SoftwareApplication',
-    ...(slug==='google-ads-budget-calculator'?{dateModified:'2026-12-30',author:{'@type':'Organization',name:brand+' editorial team'}}:{}),
+    ...(negative||slug==='google-ads-budget-calculator'?{dateModified:negative?'2026-12-31':'2026-12-30',author:{'@type':'Organization',name:brand+' editorial team'}}:{}),
     name:tool.title,url:base+path,description:tool.description,
     applicationCategory:'BusinessApplication',operatingSystem:'Any',
     offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},
@@ -51,7 +52,7 @@ export default async function ToolPage({params}:Props){
     <header className={s.title}>
       <span className="eyebrow">Free tool · No sign-up</span>
       <h1>{tool.title}<span>.</span></h1>
-      <p>{tool.description}</p>
+      <p>{negative?'Choose your industry and the searches to block. This free negative keyword tool builds a Google Ads list you can review, copy or download as CSV or TXT.':tool.description}</p>
     </header>
     {slug==='ad-headline-generator'?<>
       <AdHeadlines/>

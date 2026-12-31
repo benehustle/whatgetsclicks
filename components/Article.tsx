@@ -29,7 +29,7 @@ function articleDates(item: Entry) {
 
 export function articleMetadata(item: Entry) {
   const { datePublished, dateModified } = articleDates(item)
-  const metadata = meta(item.title, item.description, pathOf(item))
+  const metadata = meta(item.seoTitle ?? item.title, item.description, pathOf(item))
   return { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const, publishedTime: datePublished, modifiedTime: dateModified, authors: [author] } }
 }
 
@@ -47,9 +47,9 @@ export default function Article({ item }: { item: Entry }) {
     ...articles.filter(a => siblings.has(pathOf(a))),
     ...related.filter(a => !siblings.has(pathOf(a))),
   ].slice(0, 3)
-  const examples = item.channels.includes('seo')
+  const examples = item.industryExamples ?? (item.channels.includes('seo')
     ? ['ecommerce', 'shopify-stores', 'plumbers']
-    : ['hvac', 'contractors', 'roofers']
+    : ['hvac', 'contractors', 'roofers'])
   const toolUrl = '/tools/' + item.tool
 
   return <>
@@ -71,6 +71,7 @@ export default function Article({ item }: { item: Entry }) {
         <div className={s.byline}>
           <strong><Link href={editorialPolicy}>{author}</Link></strong>
           <time dateTime={datePublished}>{displayDate.format(new Date(datePublished))}</time>
+          {item.sourcesAccessed && dateModified !== datePublished && <time dateTime={dateModified}>Updated {displayDate.format(new Date(dateModified))}</time>}
         </div>
         <div className={s.reader}>
           <aside className={s.aside}>
@@ -106,8 +107,8 @@ export default function Article({ item }: { item: Entry }) {
             <div id="questions"><Faq faqs={item.faqs}/></div>
             <section id="sources" className={s.sources}>
               <h2>Sources</h2>
-              <p>{item.slug.endsWith('-australia')?'The examples use published partner fees and the assumptions shown above. Confirm your scope and payment dates with the provider.':'Platform guidance comes from the sources below. The calculations use illustrative figures.'}</p>
-              {item.sources.map(([label, href]) => <a key={href} href={href}>{label}<ArrowUpRight size={18} aria-hidden/></a>)}
+              <p>{item.slug.endsWith('-australia') ?'The examples use published partner fees and the assumptions shown above. Confirm your scope and payment dates with the provider.':item.sourcesAccessed?'The sources below explain the platform features and rules. Worked examples are illustrative. Confirm fees and scope with the provider.':'Platform guidance comes from the sources below. The calculations use illustrative figures.'}</p>
+              {item.sources.map(([label, href]) => <a key={href} href={href}>{label}{item.sourcesAccessed && ' · accessed ' + item.sourcesAccessed}<ArrowUpRight size={18} aria-hidden/></a>)}
             </section>
             <Link className="btn" href="/plan">Get my free 30-day plan <ArrowRight aria-hidden/></Link>
           </div>
