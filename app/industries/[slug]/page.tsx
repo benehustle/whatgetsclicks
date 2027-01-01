@@ -15,10 +15,13 @@ const marketplaces=['etsy-sellers','amazon-sellers']
 const december28=['real-estate-investors','pest-control','photographers']
 const december29=['nonprofits','apps','doctors']
 const updates:Record<string,[string,string]>={
+  ecommerce:['Paid ads for ecommerce — Google Shopping, Search and Meta','Compare Google Shopping, paid search and Meta ads for ecommerce. Work out what you can pay per order after product costs, delivery and returns.'],
+  hotels:['Paid search for hotels — direct bookings and commission','Separate hotel brand searches from destination campaigns. Compare the cost of direct bookings with travel agency commission after cancellations and completed stays.'],
   'insurance-agents':['Google Ads for insurance brokers and agents by policy type','Split Google Ads by the cover your brokerage can arrange. See sample searches and ads, separate claims from new quotes and track the cost of a bound policy.'],
   therapists:['Google Ads for therapists and counsellors — DIY or agency?','Decide when to hire a Google Ads agency for therapists. Match AdWords searches to available sessions, check tracking and compare fees with attended appointments.'],
   plumbers:['Meta ads for plumbers — Facebook, Instagram or Google Search?','Test Facebook and Instagram ads for hot water replacements, use Google Ads for urgent plumbing calls and track accepted quotes. Includes local SEO and a worked budget.']
 }
+const displayDate=new Intl.DateTimeFormat('en-AU',{dateStyle:'long',timeZone:'UTC'})
 const publicationDate=(slug:string)=>
   slug==='veterinarians'?'2026-12-30':
   december29.includes(slug)?'2026-12-29':
@@ -62,9 +65,10 @@ const contents = [
 ]
 const revised=['electricians','healthcare','small-businesses','local-businesses']
 const december30=['veterinarians',...revised]
-const december31=[...Object.keys(updates),'ecommerce','shopify-stores','local-businesses']
-const editorial=(slug:string)=>december31.includes(slug)||december30.includes(slug)
-const modifiedDate=(slug:string)=>december31.includes(slug)?'2026-12-31':revised.includes(slug)?'2026-12-30':undefined
+const january1=['ecommerce','hotels']
+const december31=['insurance-agents','therapists','plumbers','ecommerce','shopify-stores','local-businesses']
+const editorial=(slug:string)=>january1.includes(slug)||december31.includes(slug)||december30.includes(slug)
+const modifiedDate=(slug:string)=>january1.includes(slug)?'2027-01-01':december31.includes(slug)?'2026-12-31':revised.includes(slug)?'2026-12-30':undefined
 const electricianSections = [
   {
     id:'electrician-test', label:'Split a test',
@@ -157,7 +161,7 @@ function Budget({scenario,slug}:{scenario:number[],slug:string}) {
   const plural=action==='enquiry'?'enquiries':action+'s'
   return <section id="budget">
     <h2>What could {usd(spend)} buy?</h2>
-    {sections[slug]||december31.includes(slug)||(revised.includes(slug)&&slug!=='electricians')?
+    {slug==='roofers'||sections[slug]||december31.includes(slug)||(revised.includes(slug)&&slug!=='electricians')?
       <p>In this illustrative monthly budget, {usd(spend)} in advertising spend buys {format(clicks)} clicks at {usd(cpc)} each. If {rate}% of those clicks turn into {plural}, the campaign generates {format(outcomes)} {plural} at {usd(spend/outcomes)} per {action}. Use your own campaign figures to check how the result changes.</p>:
       december28.includes(slug)||slug==='electricians'?
       <p>In this illustrative scenario, {usd(spend)} in monthly ad spend could generate {format(outcomes)} enquiries at {usd(spend/outcomes)} each. That assumes {format(clicks)} clicks at {usd(cpc)} per click and a {rate}% enquiry rate. Actual costs and conversion rates depend on your market and offer.</p>:
@@ -177,6 +181,7 @@ export default async function Industry({params}:Props) {
   const {slug}=await params
   const {book:b,item,title,path,description}=lookup(slug)
   const references=[...commonReferences]
+  if(slug==='ecommerce') references.push(['Google Ads · Shopping ads','https://support.google.com/google-ads/answer/2454022?hl=en'])
   if(slug==='real-estate-investors') references.push(
     ['Meta · Special Ad Category (housing ads)','https://www.facebook.com/business/help/298000447747885'])
   if(slug==='etsy-sellers') references.push(
@@ -222,7 +227,7 @@ export default async function Industry({params}:Props) {
       <Intro title={title} text={lead} label={'Industry playbook  /  '+Math.ceil((words+300)/210)+' min read'}
         items={[[ 'Industry playbooks','/industries' ],[item.name,path]]}/>
       <div className="wrap">
-        <div className={s.byline}><strong>{brand} editorial team</strong><time dateTime={date}>{date.slice(-2)} December 2026</time>{updated&&<time dateTime={updated}>Updated {updated.slice(-2)} December 2026</time>}</div>
+        <div className={s.byline}><strong>{brand} editorial team</strong><time dateTime={date}>{displayDate.format(new Date(date))}</time>{updated&&<time dateTime={updated}>Updated {displayDate.format(new Date(updated))}</time>}</div>
         <div className={s.reader}>
           <aside className={s.aside}>
             <nav aria-label="In this playbook">
@@ -248,6 +253,8 @@ export default async function Industry({params}:Props) {
               <Example text={b.ads[2]} label="Example opening for Facebook or Instagram"/>
             </section>
             <section id="seo"><h2>Search engine optimisation</h2><CopyBlock text={b.seo}/>
+              {slug==='roofers'&&<p><Link href="/guides/seo-for-roofers">Build roofing service pages and measure booked inspections from search</Link>.</p>}
+              {slug==='small-businesses'&&<p><Link href="/guides/website-redesign-services">Decide whether your existing website needs a fix, refresh or redesign</Link>.</p>}
               {['ecommerce','shopify-stores'].includes(slug)&&<p><Link href="/guides/ecommerce-seo-services">Compare ecommerce SEO services for collections, product feeds and store migrations</Link>.</p>}
               {slug==='local-businesses'&&<p><Link href="/guides/local-seo-services">Check what a local SEO package should cover for each location</Link>.</p>}
             </section>
@@ -279,7 +286,7 @@ export default async function Industry({params}:Props) {
               <h2>Sources and method</h2>
               <p>{brand} wrote the example campaigns and exercises. The research report documents the keyword data. Review all suggested ad copy against your own offer and applicable advertising requirements.</p>
               <Link href={research}>Marketing search demand by industry<ArrowUpRight size={18} aria-hidden/></Link>
-              {references.map(([label,href])=><a key={href} href={href}>{label}{december31.includes(slug)?' · accessed 31 December 2026':december30.includes(slug)?' · accessed 30 December 2026':sections[slug]&&' · accessed 29 December 2026'}<ArrowUpRight size={18} aria-hidden/></a>)}
+              {references.map(([label,href])=><a key={href} href={href}>{label}{january1.includes(slug)?' · accessed 1 January 2027':december31.includes(slug)?' · accessed 31 December 2026':december30.includes(slug)?' · accessed 30 December 2026':sections[slug]&&' · accessed 29 December 2026'}<ArrowUpRight size={18} aria-hidden/></a>)}
             </section>
             <Link className="btn" href={plan}>Get my free 30-day plan <ArrowRight aria-hidden/></Link>
           </div>
@@ -298,7 +305,7 @@ export default async function Industry({params}:Props) {
         <Link href="/industries">All industry playbooks<ArrowUpRight aria-hidden/></Link>
       </div>
     </section>
-    <Callout title={sections[slug]||revised.includes(slug)||december31.includes(slug)?'Compare management options':undefined}
+    <Callout title={slug==='roofers'||sections[slug]||revised.includes(slug)||december31.includes(slug)?'Compare management options':undefined}
       text={slug==='nonprofits'?'If your organisation can manage an eligible Ad Grants account itself, paid management is optional. Compare outside help with the staff time you would save.':undefined}/>
   </>
 }

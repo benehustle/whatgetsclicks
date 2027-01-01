@@ -6,7 +6,7 @@ import s from './tools.module.css'
 
 export default function HeadlineGuide({tool}:{tool:Tool}){
   return <div className={s.reading}>
-    <p>By the <strong>{brand} editorial team</strong> · <time dateTime="2026-12-25">25 December 2026</time></p>
+    <p>By the <strong>{brand} editorial team</strong> · <time dateTime="2026-12-25">25 December 2026</time> · Updated 1 January 2027</p>
     <h2>What makes a good Google Ads headline?</h2>
     <p>{tool.formula}</p>
     <div className={s.scroll} tabIndex={0} role="region" aria-label="Headline angles">
@@ -22,7 +22,7 @@ export default function HeadlineGuide({tool}:{tool:Tool}){
     </div>
     <h2>How long can a Google Ads headline be?</h2>
     <p>{tool.example}</p>
-    <p>Google can combine assets in different orders. Read each line on its own and beside the others. Check the preview and <a href="https://support.google.com/google-ads/answer/7684791">Google Ads Help on responsive search ads</a> before publishing.</p>
+    <p>Google can combine assets in different orders. Read each line on its own and beside the others. Check the preview and <a href="https://support.google.com/google-ads/answer/7684791?hl=en">Google Ads Help on responsive search ads</a> before publishing. Source accessed 1 January 2027.</p>
     <h2>How do you write responsive search ad headlines that get qualified clicks?</h2>
     <p>{tool.tip}</p>
     <ol>

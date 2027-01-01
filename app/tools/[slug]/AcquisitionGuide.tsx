@@ -41,6 +41,8 @@ export function AcquisitionGuide({tool}:{tool:Tool}){
     <p>{tool.formula}</p>
     <h3>Illustrative worked example in USD</h3>
     <p>{tool.example}</p>
+    {cpc&&<p>For an illustrative budget test, keep the budget at $750 and raise estimated CPC from $1.50 to $2. The forecast falls from 500 clicks to 375. Your recorded average stays at $1.50 until you enter different historical figures.</p>}
+    {!cac&&!cpc&&<p>Illustrative fee comparison using the same 60 enquiries. Add $300 in management costs to $1,800 in media spend and enter $2,100. CPL rises from $30 to $35. Keep the media-only figure for checking the platform report.</p>}
     <h3>How to use this number</h3>
     <p>{tool.tip}</p>
     {cac&&<>
@@ -62,6 +64,6 @@ export function AcquisitionGuide({tool}:{tool:Tool}){
     </p>
     <Faq faqs={tool.faq}/>
     <h2>Sources and method</h2>
-    <p>Google Ads Help, <a href="https://support.google.com/google-ads/answer/14074?hl=en">average CPC</a> and <a href="https://support.google.com/google-ads/answer/6396841?hl=en">average CPA</a>, accessed 29 December 2026. The editorial team supplied the illustrative figures and calculations.</p>
+    <p>Google Ads Help, <a href="https://support.google.com/google-ads/answer/14074?hl=en">average CPC</a> and <a href="https://support.google.com/google-ads/answer/6396841?hl=en">average CPA</a>, {cac?'accessed 29 December 2026':'accessed 1 January 2027'}. The editorial team supplied the illustrative figures and calculations.</p>
   </div>
 }
