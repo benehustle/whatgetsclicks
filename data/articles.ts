@@ -70,7 +70,7 @@ export const articles: Article[] = [
     dateModified: '2026-12-30',
     sections: [
       {
-        links: [['Compare Australian Google Ads agency costs', '/guides/google-ads-agency-cost-australia']],
+        links: [['Interview a Google Ads consultant', '/guides/how-to-hire-a-google-ads-consultant'], ['Compare Australian Google Ads agency costs', '/guides/google-ads-agency-cost-australia']],
         heading: 'Decide what you can pay for the job',
         body: [
           'Take a recent invoice and subtract the labor, parts, travel and other costs you incur to deliver that job. From what remains, reserve enough to cover overhead and your desired profit. The balance is your maximum acquisition cost.',
@@ -138,7 +138,7 @@ export const articles: Article[] = [
     dateModified: '2026-12-31',
     sections: [
       {
-        links: [['Compare Instagram boosts, placements and production costs', '/guides/how-much-do-instagram-ads-cost']],
+        links: [['Compare Facebook lead forms with website enquiries', '/guides/facebook-lead-ads'], ['Compare Instagram boosts, placements and production costs', '/guides/how-much-do-instagram-ads-cost']],
         heading: 'Write the offer in one sentence',
         body: [
           'Start with a specific customer, a tangible outcome and a next step your team can deliver. For example, “Send us two photos of your kitchen and your postcode so we can check whether your cabinets are suitable for resurfacing.”',
@@ -356,7 +356,7 @@ export const articles: Article[] = [
     intro: 'Facebook and Instagram share a Meta Ads budget when you run both placements in one campaign. You pay ad spend directly to Meta. The useful cost to track is what you spend to reach someone your sales team can actually help.',
     sections: [
       {
-        links: [['Compare Instagram boosts, placements and production costs', '/guides/how-much-do-instagram-ads-cost']],
+        links: [['Compare Facebook lead forms with website enquiries', '/guides/facebook-lead-ads'], ['Compare Instagram boosts, placements and production costs', '/guides/how-much-do-instagram-ads-cost']],
         heading: 'What drives your Facebook and Instagram Ads cost?',
         body: [
           'Meta’s auction weighs your bid, estimated likelihood of the chosen action and ad quality. Audience size and competition influence the cost per thousand impressions (CPM). Your conversion objective shapes who sees the ad, while creative fatigue can reduce click-through rate (CTR) and push up cost per lead (CPL).',
@@ -544,7 +544,7 @@ export const articles: Article[] = [
           'Add separately billed recurring work. For weekly charges, multiply by 52 and divide by 12 to estimate a monthly average.',
           'Check whether GST is already included on each line. Request an itemised first invoice and an ongoing monthly total before adding your Google budget.'
         ],
-        links: [['Compare Australian Google Ads agency costs and inclusions', '/guides/google-ads-agency-cost-australia']]
+        links: [['Interview a Google Ads consultant', '/guides/how-to-hire-a-google-ads-consultant'], ['Compare Australian Google Ads agency costs and inclusions', '/guides/google-ads-agency-cost-australia']]
       },
       {
         heading: 'Separate the charges on the quote',
@@ -1128,7 +1128,7 @@ export const articles: Article[] = [
             ['Custom agency for integrated systems', 'Coordinate staff, testing and approvals', 'Code, data and supplier accounts', 'Maintenance, integrations and releases']
           ]
         },
-        links: [['Plan marketing for a small business', '/industries/small-businesses'], ['Check local customer needs', '/industries/local-businesses']]
+        links: [['Scope a redesign of your existing website', '/guides/website-redesign-services'], ['Plan marketing for a small business', '/industries/small-businesses'], ['Check local customer needs', '/industries/local-businesses']]
       },
       {
         heading: 'What does a five-page website cost in the first year?',
@@ -1746,7 +1746,7 @@ export const articles: Article[] = [
           'A plumber might cover a harbour suburb only on scheduled maintenance days because access depends on a ferry. Explain which jobs can wait for that visit, the booking cut-off and how the customer confirms access. Link to the relevant plumbing service and keep urgent call-outs separate.',
           'For a dental practice with a single surgery, a clear directions section explaining accessible parking and the building entrance may help more than a page for each neighbouring suburb. Reject doorway pages that swap place names and funnel everyone to the same generic destination.',
         ],
-        links: [['Separate plumbing call-outs from planned jobs', '/industries/plumbers'], ['Review a dental practice booking route', '/industries/dentists']],
+        links: [['Plan local SEO for roofing jobs', '/guides/seo-for-roofers'], ['Separate plumbing call-outs from planned jobs', '/industries/plumbers'], ['Review a dental practice booking route', '/industries/dentists']],
       },
       {
         heading: 'How do local SEO packages differ across locations?',
@@ -1799,6 +1799,391 @@ export const articles: Article[] = [
       ['Google Business Profile · Getting reviews', 'https://support.google.com/business/answer/3474122?hl=en'],
       ['Google Business Profile · Performance and interactions', 'https://support.google.com/business/answer/9918094?hl=en'],
       sources.spam,
+    ],
+  },
+  {
+    category: 'guides', slug: 'website-redesign-services', channels: ['web'],
+    title: 'What should website redesign services include?',
+    seoTitle: 'Website redesign services — scope, costs and launch checks',
+    description: 'Decide whether to fix, refresh or rebuild your website. Use a sample page inventory, a redesign brief and a launch checklist to compare quotes and protect enquiries.',
+    datePublished: '2027-01-01', sourcesAccessed: '1 January 2027',
+    tool: 'conversion-rate-calculator', industryExamples: ['small-businesses','local-businesses'],
+    intro: 'Before you pay for a new homepage, follow a customer from a search result to a confirmed enquiry. A broken booking button and a confusing service catalogue can look identical in a monthly sales report. They need very different quotes.',
+    sections: [
+      {
+        heading: 'Does the website need a fix, a refresh or a full redesign?',
+        body: [
+          'Choose a small fix when you can reproduce a single fault. Refresh the existing templates when customers can find the right service but struggle to read or trust the page. Commission a full redesign when the navigation, publishing system or booking process prevents several important tasks.',
+          'Take a pool maintenance business that has started selling equipment. If customers cannot find the phone number on a mobile, repair the header. If the service pages still show discontinued equipment, update the content and photographs. If every spare part has to be published as a blog post and staff cannot show stock, investigate a different catalogue system.',
+        ],
+        table: {caption:'Choosing the smallest useful scope',headers:['Scope','Evidence to collect','Acceptance test'],rows:[
+          ['Targeted fix','A quote request fails on one browser','A receipt arrives after a successful retry'],
+          ['Template refresh','Visitors overlook the service area across several pages','Customers can tell whether their address qualifies'],
+          ['Full redesign','Customers must ring to match parts to installed equipment','A buyer can find a compatible part and complete checkout'],
+        ]},
+      },
+      {
+        heading: 'How do you diagnose what is losing enquiries?',
+        body: [
+          'Compare search clicks, landing page visits, completed forms and enquiries received by staff over the same dates. Break the results down by device and service. Find the first point where the numbers change, then repeat that task yourself before deciding which part of the website needs work.',
+          'Use Search Console to identify pages that still attract relevant searches. Compare those pages with analytics landing pages and the enquiry register. If form confirmations hold steady while the inbox goes quiet, inspect delivery rules and spam folders. If only mobile visitors disappear, test the page on a phone with the keyboard open.',
+          'Save a baseline with the dates, traffic sources, event definitions and any promotions. Record loading speed, responsiveness and layout shifts using Core Web Vitals where field data is available. A large photograph that pushes the booking button away as someone taps it gives a designer a specific fault to investigate.',
+        ],
+        links:[['Compare enquiry rates for the same traffic source','/tools/conversion-rate-calculator']],
+      },
+      {
+        heading: 'Which existing pages should you keep, merge or remove?',
+        body: [
+          'Keep pages that answer distinct customer questions or support a working transaction. Merge overlapping pages into the strongest relevant destination and redirect the old addresses. Remove obsolete content without a replacement only after checking incoming links, search visits, sales use and any ongoing customer support needs.',
+          'Combine a crawl with the existing sitemap, campaign destinations and links in customer emails. Ask reception which instructions they send after a sale. A page explaining how to reset a pump may generate no leads and still save the team a long support call every week.',
+        ],
+        table:{caption:'Illustrative content inventory for a pool shop',headers:['Old address','Evidence','Decision and destination','Owner'],rows:[
+          ['/pool-servicing','Regular maintenance enquiries','Keep the address and update coverage','Service manager'],
+          ['/green-pool-help','Same treatment as algae removal','Merge instructions into /algae-removal and redirect','Editor'],
+          ['/summer-draw','Expired competition with no successor','Remove links and return 404 or 410','Developer'],
+          ['/pump-reset','Linked in installation emails','Keep and test on a phone','Support lead'],
+        ]},
+        links:[['Review local service pages before merging them','/guides/local-seo-services']],
+      },
+      {
+        heading: 'What goes into a website redesign brief?',
+        body: [
+          'A redesign brief should name the customer, the task they need to complete, the current obstacle and the evidence that will show it has been fixed. Attach the page inventory, identify systems that must keep working and say who can approve content, technical changes and launch.',
+          'Copy the template below into your request for quotes. Replace the sample details with your own and ask each supplier to mark exclusions against the same rows. If an answer depends on access to the current system, arrange a review before accepting a fixed scope.',
+        ],
+        table:{caption:'Redesign brief template',headers:['Field to complete','Sample response'],rows:[
+          ['Customer and goal','Pool owner requesting a recurring service from a phone'],
+          ['Current obstacle','The booking calendar clears the postcode after a date change'],
+          ['Content and assets','We supply approved photographs. Quote separately for rewriting service pages.'],
+          ['Systems to retain','Domain, email, booking calendar, enquiry history and analytics property'],
+          ['Acceptance test','Change the appointment date and confirm the correct postcode reaches dispatch'],
+          ['Responsibilities','Operations approves copy. Supplier documents recovery steps. Owner authorises launch.'],
+          ['Aftercare','Specify defect cover, response arrangements and ongoing hosting costs'],
+        ]},
+      },
+      {
+        heading: 'How do you compare redesign quotes and cost drivers?',
+        body: [
+          'Compare quotes by the work required to move the existing site safely. Count distinct templates, manual content edits, booking integrations and redirects. Ask who handles testing and repairs after launch. A short website with a custom quoting system can take more work than a large, consistent catalogue.',
+          'A DIY refresh suits an owner who can edit a supported theme and restore a backup. A freelancer can handle a defined design or development problem if someone coordinates copy and approvals. An agency can coordinate several specialists when design, data migration and booking software must change together.',
+          'Web Guys serves Australian small businesses only. A$29 to start, A$499 on approval, then A$29/month hosting from month two. GST included. Ask whether your existing content, redirects and integrations fit the proposed scope before budgeting for a migration.',
+        ],
+        links:[['Compare general website build costs in Australia','/guides/how-much-does-a-website-cost-australia'],['Check partner pricing','/pricing']],
+      },
+      {
+        heading: 'How do you launch and check the first 30 days?',
+        body: [
+          'Launch with a tested backup, a named decision maker and a list of tasks that must work before the team signs off. Repeat the checks on the public domain immediately, review problems during the first month and compare genuine enquiries with the baseline after 30 days.',
+        ],
+        steps:[
+          'Export the old site and database. Rehearse the restore and agree when a failed checkout or booking should trigger a rollback.',
+          'Test the private preview with real devices. Check keyboard navigation, validation errors, confirmation emails and staff notifications.',
+          'Publish during a staffed period. Check the live HTML and X-Robots-Tag headers for staging noindex directives on pages intended for search. Keep the preview private.',
+          'Follow each changed address to its final destination. Fix redirect chains, internal links, canonical URLs and the sitemap.',
+          'Submit a marked test enquiry. Confirm delivery to the right person and check that analytics records one successful submission even if the receipt is reloaded.',
+          'Review indexing and broken links during the month. After day 30, repeat the form, analytics, redirect and noindex tests, then compare qualified enquiries by landing page and device.',
+        ],
+        links:[['Plan the next month of work','/plan'],['Review small business marketing priorities','/industries/small-businesses']],
+      },
+    ],
+    faqs:[
+      ['Should a redesign change the domain name?', 'Keep the current domain when it still represents the business and customers know it. A domain change adds work across email, printed materials, listings and redirects. If a rebrand requires a move, document every destination and keep control of the old domain so redirects continue working.'],
+      ['Can I keep my existing website while the replacement is built?', 'Keep the public site available while the supplier builds a private preview. Agree how to copy orders, bookings and content edits made during development. Before switching over, reconcile the latest records and check that staff can still access older enquiries from the previous system.'],
+      ['Who should own the website accounts?', 'The business should retain control of domain registration, hosting, analytics and the publishing system. Give suppliers individual access appropriate to their work. Ask for an account register and a list of licences that need renewal or replacement when the supplier stops maintaining the website.'],
+      ['How do I judge a design preview?', 'Give someone unfamiliar with the business a realistic task such as booking a service outside normal hours. Watch where they hesitate without offering instructions. Ask them to explain what will happen after submission, then check that the page actually delivers the outcome they expected.'],
+    ],
+    sources:[
+      ['Google Search Central · Site moves with URL changes','https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=en'],
+      ['Google Search Central · Robots meta tags and headers','https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag?hl=en'],
+      ['business.gov.au · Set up a business website','https://business.gov.au/online-and-digital/business-website/set-up-a-business-website'],
+      ['web.dev · Web Vitals','https://web.dev/articles/vitals'],
+    ],
+  },
+  {
+    category:'guides', slug:'seo-for-roofers', channels:['seo'], tool:'seo-roi-calculator',
+    title:'SEO for roofers: how roofing businesses can win local enquiries',
+    description:'Match roofing searches to repairs, inspections and replacements. Improve your Google Business Profile, publish real projects and calculate how many jobs could cover SEO.',
+    datePublished:'2027-01-01', sourcesAccessed:'1 January 2027', industryExamples:['roofers','contractors','hvac'],
+    intro:'A homeowner with water coming through the ceiling wants to know who can attend. A strata manager comparing replacement quotes needs evidence that you can handle access and occupied buildings. Start your roofing SEO plan with the questions your estimator hears from each caller.',
+    sections:[
+      {
+        heading:'Which roofing services need their own search pages?',
+        body:[
+          'Build separate pages when the work changes what customers need to know or how they should enquire. Urgent repairs need a clear contact route and accurate availability. Inspections, replacements, gutter work and commercial projects each deserve a distinct explanation when your team regularly accepts those jobs.',
+          'Sort recent quotes by the words the customer used before a roofer diagnosed the problem. Someone describing a damp patch near a skylight may have no idea which flashing has failed. Explain what the crew can investigate and how to request a visit without asking the customer to diagnose the leak.',
+        ],
+        table:{caption:'Match the search to the estimator’s next step',headers:['Search need','Useful page detail','Next action'],rows:[
+          ['Urgent roof leak','Current call hours and dispatch area','Call to check attendance'],
+          ['Pre-purchase roof inspection','Access arrangements and report contents','Request an inspection date'],
+          ['Roof replacement','Material options, removal and site preparation','Book a measure and quote'],
+          ['Overflowing gutters','Repair, replacement and cleaning availability','Describe the affected section'],
+          ['Commercial metal roofing','Access planning and examples on occupied premises','Send a project brief'],
+        ]},
+        links:[['Compare roofing SEO with paid campaigns','/industries/roofers']],
+      },
+      {
+        heading:'When should metal and tiled roofs have different pages?',
+        body:[
+          'Create a material page when you genuinely work with that roof type and can explain distinct faults, options and examples. Keep materials together on a broader repair page when the only difference would be swapping a product name in the heading and repeating the same instructions.',
+          'A tile repair page might explain how the crew checks whether replacement tiles match an older profile. A metal roof page could show what the estimator records around penetrations and sheet joins. Link each example to a relevant completed job. If the crew only replaces metal roofs, make that boundary visible before the form.',
+          'Ask the estimator to read the draft and mark any promise that depends on a site visit. Replace blanket statements about curing leaks with the checks the business actually performs. Give customers a safe way to share existing photos without asking them to climb onto a roof.',
+        ],
+      },
+      {
+        heading:'How should a mobile roofer set up Google Business Profile?',
+        body:[
+          'Use the real business name, an accurate category, staffed contact hours and the areas your crews serve. If customers cannot visit your address, hide it and describe the service area. Check the public profile from a phone and follow the website link through to a working enquiry route.',
+          'Draw the boundary from dispatch records. You may accept a large replacement further away than a minor gutter repair. Explain those differences on the website so a caller can check their job before waiting for a callback. Avoid creating extra profiles for suburbs where the business has no eligible base.',
+          'A list of near-identical suburb pages that funnels everyone to the same generic form risks becoming doorway content. Use a regional service page until you have something useful to add locally, such as a documented project, different attendance arrangements or restrictions on the type of work you accept.',
+        ],
+        links:[['Review service-area profile management','/guides/local-seo-services'],['Explore SEO support','/seo']],
+      },
+      {
+        heading:'How can completed jobs generate useful searches and reviews?',
+        body:[
+          'Turn a completed job into a short account of the original concern, what the crew found, the choices offered and the work completed. Use approved photographs and a broad location. Invite customers to describe their own experience honestly, regardless of whether they are likely to leave positive feedback.',
+        ],
+        steps:[
+          'Add a close-out field to the job sheet for the customer’s original wording and the agreed scope.',
+          'Obtain permission for publication. Remove identifying details, visible house numbers and private documents from images.',
+          'Pair the before and after views with captions explaining the change. Describe any work left for a later visit.',
+          'Link the project to the relevant service and add a route to request a similar inspection.',
+          'Send a neutral review invitation after handover. Avoid incentives, suggested ratings and screening customers by satisfaction.',
+        ],
+      },
+      {
+        heading:'When should roofers prepare for seasonal demand?',
+        body:[
+          'Work backwards from local weather patterns, previous enquiry dates and crew availability. Prepare inspection and maintenance information before predictable busy periods. During an unexpected surge, update attendance information first so customers can decide whether to wait for your team or seek another available roofer.',
+          'In parts of northern Australia, a crew might review gutter and drainage enquiries ahead of the wet season. A southern Australian business could check whether winter rain has previously exposed recurring leaks. In a snowy climate, look at requests around thaw periods. Use the local job diary to decide which pattern actually applies.',
+          'Record storm dates alongside website results. If enquiries spike during a storm and fall away afterwards, compare ordinary weeks separately. Check whether callers asked for jobs outside your territory before crediting an optimisation change or expanding the area.',
+        ],
+      },
+      {
+        heading:'Should you hire roofing SEO help or do it yourself?',
+        body:[
+          'Keep profile updates, project notes and customer follow-up in house when someone can maintain them consistently. Hire help when valuable service pages are missing from search, multiple branches compete for the same work or nobody can connect organic enquiries with the inspections your estimator actually books.',
+          'SEO Guys serves businesses in Australia only. Basic SEO from A$299/month inc GST, no setup fee. Advanced Growth A$299/week inc GST. Month-to-month. Ask which pages the provider will work on and how they will report a qualified roofing enquiry.',
+        ],
+        table:{caption:'Allocate the work before requesting a quote',headers:['Task','Roofing team supplies','Ask a provider to demonstrate'],rows:[
+          ['Service coverage','Job types and travel limits','A page plan without duplicate suburb copy'],
+          ['Project evidence','Approved photos and job notes','A draft that preserves technical accuracy'],
+          ['Lead reporting','Quote references and inspection outcomes','A traceable path from landing page to booked visit'],
+        ]},
+        links:[['Interview an SEO consultant','/guides/how-to-hire-an-seo-consultant'],['Compare Australian SEO costs','/guides/how-much-does-seo-cost-australia']],
+      },
+      {
+        heading:'How many extra roofing jobs would cover the SEO fee?',
+        body:[
+          'Divide the SEO cost for the period by the contribution from an additional completed job and round up. Use revenue left after materials, labour, travel and other direct costs. Track quote requests, booked inspections, accepted quotes and completed jobs separately so you can check whether extra enquiries paid off.',
+          'Illustrative calculation using the Basic starting fee and an assumed A$180 contribution per repair on the same tax basis. A$299 divided by A$180 gives about 1.66, so two extra repairs cover the monthly fee and leave A$61 before overheads. Include internal writing time or additional website costs if they apply.',
+          'Give each enquiry a job reference and reconcile repeated calls with the original request. Keep replacement work separate from repairs because a long quoting cycle can make a productive month look quiet. Count only additional work you could fulfil without displacing a more valuable booking.',
+        ],
+        links:[['Model SEO returns with your margins','/tools/seo-roi-calculator'],['Plan your next month','/plan']],
+      },
+    ],
+    faqs:[
+      ['Can a roofer rank outside the town where the business is based?', 'A roofer can attract enquiries from surrounding areas through relevant service information and genuine examples of nearby work. Distance also matters in local results. Adding a town to a service list cannot guarantee a map position, so check actual enquiries from that area before expanding coverage.'],
+      ['What should we publish if the customer declines photos?', 'Respect the customer’s decision and keep the job private. Ask the estimator to explain a common question using a demonstration panel or a drawing you own. Label the example clearly and remove any site details that could identify the customer or their property.'],
+      ['Should an emergency roofing page promise immediate attendance?', 'State the hours when calls are answered and explain how the dispatcher confirms attendance. If the business only schedules inspections during working hours, say so beside the number. Review the wording whenever weather or existing bookings change what the crew can realistically deliver.'],
+      ['Why are organic calls increasing without more inspections?', 'Review a sample of call outcomes with reception. Separate supplier calls, repeat customers, unsupported materials, distant jobs and genuine requests that went unanswered. Compare the landing pages for each group and fix the biggest mismatch before commissioning another batch of service pages.'],
+    ],
+    sources:[
+      ['Google Business Profile · Local ranking','https://support.google.com/business/answer/7091?hl=en'],
+      ['Google Business Profile · Representation guidelines','https://support.google.com/business/answer/3038177?hl=en'],
+      sources.starter, sources.spam,
+      ['Google Business Profile · Getting reviews','https://support.google.com/business/answer/3474122?hl=en'],
+    ],
+  },
+  {
+    category:'guides', slug:'how-to-hire-a-google-ads-consultant', channels:['google'], tool:'google-ads-budget-calculator',
+    title:'How to hire a Google Ads consultant',
+    seoTitle:'How to hire a Google Ads consultant — interview checklist',
+    description:'Compare a Google Ads audit with ongoing management. Brief a specialist, test their answers, keep account control and agree what to report in the first 30 days.',
+    datePublished:'2027-01-01', sourcesAccessed:'1 January 2027', industryExamples:['small-businesses','contractors'],
+    intro:'Give a prospective Google Ads consultant a real problem. Your dashboard says enquiries are up, but your estimator has fewer quotes to send. Ask what they would check before changing bids. Their answer will tell you who understands the business behind the account.',
+    sections:[
+      {
+        heading:'Do you need a Google Ads audit or ongoing management?',
+        body:[
+          'Buy a one-off audit when you have a specific question and someone capable of implementing the findings. Choose ongoing management when search terms, budgets, lead quality and landing pages need regular attention. Decide who will make each change and check the result before signing a proposal.',
+          'An audit for a garage door company might investigate why installation ads attract calls about spare remotes. Ask for examples from the search terms report, the campaigns affected and a proposed correction. A useful audit explains how to check that blocking irrelevant searches still allows valuable repair enquiries through.',
+        ],
+        table:{caption:'Choose an engagement by the work left to do',headers:['Engagement','What to request','Who acts afterwards'],rows:[
+          ['Independent audit','Prioritised findings with evidence and risks','Your account operator implements and checks fixes'],
+          ['Defined project','Repaired tracking or a campaign build with acceptance tests','A named employee takes over after handover'],
+          ['Ongoing management','Regular reviews, changes and reporting against agreed outcomes','Specialist manages activity while sales confirms lead quality'],
+        ]},
+        links:[['Review the basics of a Search campaign','/guides/google-ads'],['Compare Google Ads management costs','/compare/google-ads-management-cost']],
+      },
+      {
+        heading:'Is an independent consultant or an agency a better fit?',
+        body:[
+          'Choose the person or team that can cover your actual workload. An independent consultant may suit a stable account with a developer available internally. An agency may suit several locations requiring simultaneous copy, tracking and landing page changes. Ask who covers urgent issues when the operator is away.',
+          'Walk through a real change such as a branch closing temporarily. Find out who can pause the affected ads, change the phone routing, correct the page and confirm that other branches remain live. Record response arrangements and any work charged outside the agreement.',
+          'Google Ads Guys serves service businesses across Australia only. A$299/month inc GST. Landing page, campaign build and keyword research included. No setup fee. Month-to-month. Google ad spend separate.',
+        ],
+        links:[['Review management options','/google-ads-management'],['Compare Australian agency inclusions','/guides/google-ads-agency-cost-australia'],['Check flat fees against percentage fees','/compare/flat-fee-vs-percentage-of-ad-spend']],
+      },
+      {
+        heading:'What should a Google Ads hiring brief include?',
+        body:[
+          'Give candidates the service you want to sell, the territory you cover, spare capacity, contribution per completed job and the exact conditions for a qualified lead. Include your media budget, separate fee allowance, account history and any restrictions on what the consultant can change without approval.',
+          'Illustrative brief for an installer. A completed installation contributes A$600 after direct costs. The owner wants A$400 left for overheads and profit, leaving A$200 for acquisition. If one in four qualified enquiries becomes a completed job, the total allowance is A$50 per qualified enquiry, including management and creative costs.',
+          'Describe a good lead in words too. A reachable property owner requesting a fitted door within the installation area qualifies. Someone asking for an instruction manual does not. Ask the candidate what they would do with a missed call that nobody has returned yet.',
+        ],
+        links:[['Model a media budget','/tools/google-ads-budget-calculator'],['Estimate cost per qualified lead','/tools/cost-per-lead-calculator']],
+      },
+      {
+        heading:'Which interview questions reveal how a specialist works?',
+        body:[
+          'Ask the specialist to explain a decision using your lead records, search terms and spending limits. Listen for the evidence they need, what they would change first and how they would detect harm. Ask the person who will operate the account to answer using a specific example.',
+          'Request a blank report or a demonstration with illustrative data. A candidate should be able to show the structure of their analysis while protecting other advertisers’ information. Be wary of guaranteed sales, vague invoices, pressure to increase spend before testing tracking or refusal to provide direct account access.',
+        ],
+        table:{caption:'Interview prompts and evidence to request',headers:['Question','Useful answer','Follow-up'],rows:[
+          ['What would you exclude?','Shows an irrelevant query and checks related valuable searches','Which match type would you use and why?'],
+          ['Why did reported leads double?','Checks duplicate events and reconciles real enquiries','Can we trace a submission to the sales register?'],
+          ['When would you raise spend?','Checks contribution, available staff and cost of extra bookings','Who approves the new ceiling?'],
+          ['What happens if we leave?','Identifies transferable assets, licences and access','Can we see those terms in writing?'],
+        ]},
+      },
+      {
+        heading:'How do you retain control of the Google Ads account?',
+        body:[
+          'Keep administrative access under business-controlled identities and verify that the business can sign in independently. Give an auditor read-only access where practical. For ongoing work, review standard access or a manager account link and understand any ownership request before approving it. Never share a personal password.',
+          'Record the customer ID, billing arrangements, recovery contacts and the names of current administrators. Check the permissions for analytics, tag management, call tracking, the website and the domain separately. Google Ads access alone cannot tell you who controls the number displayed on a landing page.',
+          'Ask for a breakdown of media spend, fees and outside services. Agree who receives invoices and how you can reconcile charges to the advertising account. Document any rights to retain landing pages, copy and call recordings when the engagement ends.',
+        ],
+      },
+      {
+        heading:'What should happen in the first 30 days?',
+        body:[
+          'Start with a baseline and an agreed definition of success. Test conversion tracking before making major campaign changes, then review actual search terms and sales outcomes. Ask for a short weekly decision log and a monthly reconciliation showing spend, qualified leads, booked jobs and outstanding sales decisions.',
+        ],
+        steps:[
+          'Days 1–5. Save campaign settings, budgets and historical results. Confirm who can approve spend, publish pages and handle urgent issues.',
+          'Days 6–10. Agree which conversions guide bidding and which are diagnostic. Test successful forms, failed forms and calls. Match each test to the sales record and remove duplicates.',
+          'Days 11–17. Review locations, schedules and search terms. Document proposed exclusions and check whether any would block profitable work.',
+          'Days 18–24. Make a clearly defined change. Record the date, expected effect and conditions for reversing it. Report spend and lead issues each week.',
+          'Days 25–30. Reconcile platform totals with sales outcomes and invoices. Separate open quotes from lost work and schedule a later review for jobs with longer decision cycles.',
+        ],
+        links:[['Set priorities for the first month','/plan']],
+      },
+      {
+        heading:'How do you switch providers without losing account history?',
+        body:[
+          'Confirm that your business can administer the existing account before ending the old arrangement. Invite the incoming specialist, document dependencies and agree an exact changeover time. Verify billing, live destinations and conversion tracking under the new arrangement before removing obsolete access and checking the change history.',
+          'If the outgoing provider supplies a call tracking number or hosts the landing page, arrange a transfer or replacement first. Test each ad destination after the switch. Assign one person to control budgets throughout the handover so two operators cannot independently restart paused campaigns.',
+        ],
+      },
+    ],
+    faqs:[
+      ['Does a Google Ads certification settle the hiring decision?', 'A certification can help you check familiarity with the platform. Ask the proposed operator to interpret a sample report, explain a tracking fault and describe how they would respond to poor sales feedback. Those tasks show how they apply that knowledge to your account.'],
+      ['Can a consultant review an account without making changes?', 'Read-only access lets an auditor examine account information without editing live campaigns. Agree what they may export, how they will protect it and when access ends. If the review includes website tags or sales data, arrange separate permissions or provide a limited demonstration.'],
+      ['What should a weekly update contain?', 'Ask for spend against the agreed limit, unusual search terms, tracking faults, changes made and decisions awaiting approval. Include comments from the people answering enquiries. A short note that identifies a broken booking form and assigns a repair is more useful than an unexplained chart.'],
+      ['Who decides whether a phone call counts as a lead?', 'The business should define a qualified call with the specialist and reception team. Record the service requested, location and outcome against a reference. Call duration can help prioritise review, but a long conversation with a supplier should never count as a new customer opportunity.'],
+    ],
+    sources:[sources.access,sources.fees,sources.terms,sources.leads],
+  },
+  {
+    category:'guides', slug:'facebook-lead-ads', channels:['meta'], tool:'facebook-ads-cost-calculator',
+    title:'How do Facebook lead ads work and are they worth it?',
+    seoTitle:'Facebook lead ads — instant forms, costs and booked jobs',
+    description:'Compare Facebook and Instagram instant forms with landing pages, calls and messages. Write qualifying questions, deliver leads to sales and calculate cost per booked job.',
+    datePublished:'2027-01-01', sourcesAccessed:'1 January 2027', industryExamples:['local-businesses','small-businesses'],
+    intro:'A cheap Facebook enquiry can be expensive if nobody remembers requesting a quote. Before buying more leads, decide what a suitable customer should understand before submitting the form, who will call them and how you will recognise a profitable booking.',
+    sections:[
+      {
+        heading:'How do Facebook and Instagram instant forms work?',
+        body:[
+          'A lead ad can open an instant form inside Facebook or Instagram. People review contact details that may already be filled in, answer your questions and submit a request. Your team then retrieves the enquiry or receives it through a connected system and follows up as promised.',
+          'Consider a mobile car detailer offering a quote for interior cleaning. A short video shows the service and names the suburbs covered. The form asks for the vehicle type and postcode. The confirmation explains when a staff member will ring to discuss condition and availability. A submitted request still needs a confirmed appointment.',
+        ],
+        links:[['See where lead campaigns fit in Meta Ads','/guides/meta-ads'],['Plan local customer acquisition','/industries/local-businesses']],
+      },
+      {
+        heading:'Should you use an instant form, website, message or call?',
+        body:[
+          'Use an instant form when a short set of answers lets staff take the next step. Choose a website when buyers need detailed comparisons or a live calendar. Messages suit questions that need a conversation, while calls suit urgent requests when someone is available to answer.',
+          'Follow an enquiry through the actual booking process before choosing. A customer who needs to check a vehicle size chart may benefit from visiting the website. Someone unsure whether pet hair removal is available could resolve that question with a message before giving contact details.',
+        ],
+        table:{caption:'Choose the route your team can support',headers:['Route','Best fit','Failure to watch for'],rows:[
+          ['Instant form','Request a callback with a few details','Outdated contact information'],
+          ['Website landing page','Compare packages or reserve a time','Slow loading or a broken mobile calendar'],
+          ['Messages','Clarify an unusual request','Conversations left unassigned'],
+          ['Calls','Check same-day availability','Missed calls during service visits'],
+        ]},
+        links:[['Estimate Facebook advertising costs','/guides/how-much-do-facebook-ads-cost'],['Compare Instagram costs','/guides/how-much-do-instagram-ads-cost']],
+      },
+      {
+        heading:'How much friction should a lead form add?',
+        body:[
+          'Start with the shortest form that gives staff enough information to act. Test a higher-intent version with a review step where available or an extra question that changes eligibility. Compare reachable customers, qualified requests and bookings after equal follow-up time before deciding which version earns more budget.',
+          'Write each question beside the decision it changes. Replace “Tell us about your needs” with a short choice that routes the enquiry to the right person. Include an unsure option when an honest customer may need advice. Remove any field that nobody checks before the first conversation.',
+        ],
+        table:{caption:'Qualifying questions for a mobile detailing quote',headers:['Question','Answer format','Action for staff'],rows:[
+          ['Where will the vehicle be parked?','Service postcode','Check the travel area before offering times'],
+          ['Which vehicle needs cleaning?','Car, SUV, van or other','Select a suitable appointment length'],
+          ['What would you like cleaned?','Interior, exterior, both or unsure','Prepare a relevant quote or explain options'],
+          ['When can we ring?','Available callback windows','Assign the request to a staffed shift'],
+        ]},
+      },
+      {
+        heading:'How do you set up a Facebook lead ad?',
+        body:[
+          'Choose the leads objective in Ads Manager and select instant forms as the destination where available. Match the advert, form introduction and confirmation to the same offer. Add a privacy notice and test delivery with the person responsible for responding before you commit budget to live traffic.',
+        ],
+        steps:[
+          'Define a qualified request and decide what you can spend to win a completed job. Set a test budget and a review date.',
+          'Choose the correct business identity and service territory. Check how the creative appears across your selected Facebook and Instagram placements.',
+          'Show the work, name the customer it suits and describe what submitting the form requests. Avoid implying that a quote request reserves a time.',
+          'Select the contact fields and qualifying questions. Read the form on a phone and remove any repeated details.',
+          'Link to a clear privacy policy. Explain who receives the information, why you collect it and how someone can contact you. Check any additional consent needs for your circumstances.',
+          'Write a confirmation with the expected response window. Send a test record, check each field at the destination and confirm that the assigned staff member receives an alert.',
+        ],
+        links:[['Model a Facebook campaign budget','/tools/facebook-ads-cost-calculator'],['Build a campaign plan','/plan']],
+      },
+      {
+        heading:'How should leads reach the person who follows up?',
+        body:[
+          'Connect the form to your customer relationship management system or assign someone to download leads securely from Meta and import them on a schedule. Give every request an owner, a due time and a status. Reconcile submissions with received records so a failed connection cannot silently stop follow-up.',
+          'Map the form name, submission time, campaign, phone, postcode and answers into the correct fields. Check that phone numbers retain their leading zero and that a repeat customer’s new request does not overwrite an open job. Restrict downloads to authorised staff and follow your data handling policy for local copies.',
+          'Open the call with the original request. “You asked about interior cleaning for a van in Preston. Is this still a good time to discuss the quote?” Record unreachable, outside area, qualified, quoted, booked and completed outcomes separately. Assign a backup for staff absences and investigate missing alerts before increasing spend.',
+        ],
+      },
+      {
+        heading:'Are Facebook lead ads worth the cost per booked job?',
+        body:[
+          'Facebook lead ads are worthwhile when the contribution from completed work covers advertising, management and follow-up costs with enough left for your profit target. Divide spend by qualified leads and then by booked jobs. Check cancellations and completed invoices before treating those bookings as earned revenue.',
+          'Illustrative comparison in Australian dollars using media spend only. Both campaigns spend A$600. The shorter form produces more submissions, but the extra question helps staff identify suitable work. Track each group for the same length of time and count repeat submissions for the same job once.',
+        ],
+        table:{caption:'Illustrative results for the same offer and media spend',headers:['Measure','Short form','Extra qualifying question'],rows:[
+          ['Enquiries','60','30'],['Cost per enquiry','A$600 ÷ 60 = A$10','A$600 ÷ 30 = A$20'],
+          ['Qualified leads','15','20'],['Cost per qualified lead','A$600 ÷ 15 = A$40','A$600 ÷ 20 = A$30'],
+          ['Booked jobs','5','8'],['Cost per booked job','A$600 ÷ 5 = A$120','A$600 ÷ 8 = A$75'],
+        ]},
+        links:[['Calculate your own cost per lead','/tools/cost-per-lead-calculator']],
+      },
+      {
+        heading:'When should you hire someone to manage lead ads?',
+        body:[
+          'Manage a simple campaign yourself if you can test the form, monitor delivery and review sales outcomes regularly. Consider a specialist when multiple offers, creative tests or integrations compete for staff time. Ask who fixes failed delivery and who reports results beyond the initial form submission.',
+          'Meta Ads Guys pricing by market is US$299/month; A$299/month inc GST; NZ$299/month incl GST. Ad spend paid separately to Meta. No setup fee.',
+          'Meta Ads Guys serves US service businesses and online stores; Australian trades and service businesses; NZ tradies, service businesses and online stores. Confirm who handles customer callbacks and CRM work before comparing the fee with your own time.',
+        ],
+        links:[['Explore Meta Ads management','/meta-ads-management'],['Compare Meta Ads pricing models','/compare/meta-ads-pricing']],
+      },
+    ],
+    faqs:[
+      ['Do I need a website to collect Facebook leads?', 'An instant form can collect a request without sending the customer to a separate landing page. You still need an accessible privacy policy link and a way to explain the offer. Check that the policy opens on a phone without requiring a customer login.'],
+      ['Can I run a campaign without a CRM?', 'A small team can use a controlled download and a restricted enquiry register. Assign someone to collect new records, check for duplicates and log each contact attempt. Move to an integration when manual collection causes delays or staff struggle to see who owns each request.'],
+      ['Why do people say they never requested a quote?', 'Check whether the advert clearly explains that submitting triggers a callback. Review any prefilled details, the form introduction and the time between submission and contact. Remind the person which service they enquired about, respect their preferences and record the outcome before changing the campaign.'],
+      ['How can I compare Facebook and Instagram lead quality?', 'Keep the offer, eligibility rules and follow-up process consistent. Where reporting allows, group submissions by placement and match them to qualified requests and completed jobs. Keep unassigned records visible and allow the same time for each group to progress before comparing the cost of winning work.'],
+    ],
+    sources:[
+      ['Meta for Business · Lead ads','https://www.facebook.com/business/ads/ad-objectives/lead-generation'],
+      ['Meta Business Help Centre · Lead ads (sign-in may be required)','https://www.facebook.com/business/help/1481110642181372'],
+      sources.forms,
     ],
   },
 ]

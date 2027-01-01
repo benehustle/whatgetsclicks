@@ -34,13 +34,14 @@ export default async function ToolPage({params}:Props){
   const tool=tools.find(t=>t.slug===slug)
   if(!tool)notFound()
   const negative=slug==='negative-keyword-generator'
+  const refreshed=['ad-headline-generator','cpc-calculator','cost-per-lead-calculator'].includes(slug)
   const partner=slug==='facebook-ads-cost-calculator'?'meta'
     :(negative||slug==='google-ads-budget-calculator')?'google'
     :slug==='seo-roi-calculator'?'seo':null
   const path='/tools/'+slug
   const schema={
     '@context':'https://schema.org','@type':'SoftwareApplication',
-    ...(negative||slug==='google-ads-budget-calculator'?{dateModified:negative?'2026-12-31':'2026-12-30',author:{'@type':'Organization',name:brand+' editorial team'}}:{}),
+    ...(refreshed||negative||slug==='google-ads-budget-calculator'?{dateModified:refreshed?'2027-01-01':negative?'2026-12-31':'2026-12-30',author:{'@type':'Organization',name:brand+' editorial team'}}:{}),
     name:tool.title,url:base+path,description:tool.description,
     applicationCategory:'BusinessApplication',operatingSystem:'Any',
     offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},

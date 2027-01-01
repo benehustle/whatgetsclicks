@@ -29,9 +29,9 @@ export const tools:Tool[]=[
     related:[conversion,cpc,seo]
   },
   {
-    slug:cpc,title:'CPC calculator',
-    seoTitle:'Google Ads CPC Calculator | Cost per Click',
-    description:'Calculate average cost per click from Google Ads spend and clicks. Use the CPC estimator to plan a pay per click budget or price a traffic target.',
+    slug:cpc,title:'CPC calculator and click budget estimator',
+    seoTitle:'CPC Calculator | Cost per Click and Ad Budget',
+    description:'Enter past ad spend and clicks to find your actual average CPC. Switch to Plan clicks to estimate traffic or a future budget using an expected cost per click.',
     fields:[cash('spend','Ad spend',750),count('clicks','Clicks',500),cash('budget','Available budget',750),cash('cpc','Expected cost per click',1.5),count('target','Target clicks',600)],
     formula:'Average CPC = ad spend ÷ clicks. Projected clicks = budget ÷ expected CPC, rounded down. Target spend = target clicks × expected CPC.',
     example:'A $750 campaign gets 500 clicks. That makes each click $1.50 on average. At the same price, reaching 600 clicks costs $900, so you need another $150.',
@@ -89,9 +89,9 @@ export const tools:Tool[]=[
     related:[conversion,lead,roas]
   },
   {
-    slug:lead,title:'Cost per lead calculator',
-    seoTitle:'Cost per Lead Calculator | Qualified CPL',
-    description:'Calculate cost per lead, cost per qualified lead and qualification rate from campaign spend and enquiries. Compare lead quality before changing your budget.',
+    slug:lead,title:'Cost per lead (CPL) calculator',
+    seoTitle:'Cost per Lead Calculator | CPL by Quality',
+    description:'Enter spend and enquiries to calculate CPL and cost per qualified lead. Management fees count only if you include them in campaign spend.',
     fields:[cash('spend','Campaign spend',1800),count('leads','Total leads',60),count('qualified','Qualified leads',36,'Use your sales team’s definition of a good fit.')],
     formula:'CPL = spend ÷ total leads. Qualified CPL = spend ÷ qualified leads. Qualification rate = qualified leads ÷ total leads × 100.',
     example:'A campaign spends $1,800 for 60 enquiries. Of those, 36 are in the service area and match the job type. That is $30 per enquiry, $50 per qualified lead and a 60% qualification rate.',
@@ -130,7 +130,8 @@ export const tools:Tool[]=[
   },
   {
     slug:'ad-headline-generator',title:'Google Ads headline generator',
-    description:'Draft Google Ads headlines and descriptions with character counts, plus Meta hooks. Copy or download your ideas as TXT or CSV. Free, no sign-up.',
+    seoTitle:'Google Ads Headline and Description Generator',
+    description:'Generate Google Ads headlines and matching descriptions for your service. Check character counts, then copy your drafts or download a CSV or TXT file.',
     fields:[],
     formula:'A good Google Ads headline names the product or service a customer searched for and gives them a reason to look closer. Choose a concrete detail such as the service area, the type of customer you help or a buying option the landing page explains.',
     example:'A Google responsive search ad headline can contain up to 30 characters. Each description can contain up to 90 characters. Spaces and punctuation count towards those limits. Google counts double-width characters in languages such as Japanese, Chinese and Korean as two characters each.',

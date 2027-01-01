@@ -1,5 +1,23 @@
 type Section = {id:string,label:string,heading:string,answer:string,steps:string[]}
 export const sections:Record<string,Section[]>={
+  ecommerce:[{
+    id:'shopping',label:'Shopping margins',heading:'How do you compare Google Shopping with paid search for ecommerce?',
+    answer:'Use Google Shopping to show products with a clear image, price and matching stock details. Test Search text ads when a buyer needs help choosing between options. Compare the contribution left per order after product costs, delivery, returns and advertising before shifting budget between campaigns.',
+    steps:[
+      'For Shopping, check the Merchant Center feed against the exact variant in the basket. For Search, match category queries to a page that helps shoppers compare suitable products.',
+      'Illustrative comparison in Australian dollars. A backpack sells for A$120 with A$80 in variable costs. A Shopping order costing A$24 to acquire leaves A$16 before overheads.',
+      'A Search order for a different A$120 backpack with A$100 in variable costs and A$18 in advertising leaves A$2. The cheaper acquisition contributes less. Compare the same products across channels before attributing the difference to the ads.'
+    ]
+  }],
+  hotels:[{
+    id:'paid-search',label:'Paid search',heading:'How should hotels measure paid search against commission?',
+    answer:'Separate searches for the hotel name from non-brand searches for a stay near a venue or destination. Match direct reservations to completed stays and compare advertising, booking fees and direct perks with the commission payable for the same room, dates and cancellation terms through a travel agent.',
+    steps:[
+      'Report brand spend alongside all direct bookings. Check whether paid clicks replaced free visits from guests who already knew the property.',
+      'For non-brand searches, check sold room nights on the arrival dates you wanted to fill. Remove cancellations and duplicate reservations.',
+      'Illustrative comparison for equivalent stays. A$600 in ads across ten completed stays costs A$60 each. Add A$12 per stay for extra direct costs. Against A$85 commission per stay, the saving is A$13 only if the alternative was an agency booking.'
+    ]
+  }],
   veterinarians:[
     {
       id:'capacity',label:'Clinic capacity',heading:'How should veterinary groups advertise across multiple clinics?',

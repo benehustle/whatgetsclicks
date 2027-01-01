@@ -44,6 +44,10 @@ export function PlanningGuides(){
    ['/guides/how-much-does-seo-cost-australia','Compare Australian SEO quotes'],
    ['/guides/how-much-does-a-website-cost-australia','Budget for a website in Australia'],
    ['/guides/google-ads-agency-cost-australia','Check Australian Google Ads agency fees'],
+   ['/guides/website-redesign-services','Decide whether to fix or redesign your website'],
+   ['/guides/seo-for-roofers','Turn local roofing searches into inspections'],
+   ['/guides/how-to-hire-a-google-ads-consultant','Interview a Google Ads specialist'],
+   ['/guides/facebook-lead-ads','Compare instant forms with calls and messages'],
    ['/industries/veterinarians','Plan a veterinary clinic campaign']
   ]}/>
  </section>
