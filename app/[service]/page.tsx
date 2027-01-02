@@ -36,8 +36,8 @@ export default async function Service({params}:Props){
    ['/guides/ecommerce-seo-services','Scope SEO work for an online store'],
    ['/guides/seo-for-roofers','Plan search pages for roofing services'],
    ['/guides/local-seo-services','Compare local SEO services by location']
- ]:k==='google'?[['/guides/how-to-hire-a-google-ads-consultant','Choose and onboard a Google Ads consultant'],['/guides/google-ads-agency-cost-australia','Compare Australian Google Ads agency fees']]:[
-   ['/guides/facebook-lead-ads','Compare instant forms and website leads'],
+ ]:k==='google'?[['/guides/google-ads-for-small-business','Plan a first Google Ads campaign for a small business'],['/guides/how-to-hire-a-google-ads-consultant','Choose and onboard a Google Ads consultant'],['/guides/google-ads-agency-cost-australia','Compare Australian Google Ads agency fees']]:[
+   ['/guides/how-to-hire-a-facebook-ads-agency','Choose a Facebook ads agency and check access'],['/guides/facebook-lead-ads','Compare instant forms and website leads'],
    ['/guides/how-much-do-instagram-ads-cost','Budget for Instagram placements and creative']
  ]),['/tools/'+d.tool,d.toolName],['/how-it-works','How to get help']]}/></div>
  <div className="wrap"><PartnerHandoff brands={[k]} placement={s.path.slice(1)} variant="compact"/></div>

@@ -18,6 +18,16 @@ const guidesJan=[redesign,roofing,adsConsultant,leadAds]
 const toolsJan=['ad-headline-generator','cost-per-lead-calculator','cpc-calculator'].map(slug=>'/tools/'+slug)
 const industriesJan=['/industries/ecommerce','/industries/hotels']
 const revisedJan=[...toolsJan,...industriesJan]
+const facebookAgency='/guides/how-to-hire-a-facebook-ads-agency'
+const smallAds='/guides/google-ads-for-small-business'
+const dental='/guides/seo-for-dentists'
+const website='/guides/small-business-website-design'
+const guidesJan2=[facebookAgency,smallAds,dental,website]
+const toolsJan2=['/tools/roas-calculator','/tools/conversion-rate-calculator']
+const industriesJan2=['/industries/hvac','/industries/med-spas']
+const staffing='/compare/in-house-marketing-vs-agency'
+const revisedJan2=[...toolsJan2,...industriesJan2,staffing]
+const january2=[...guidesJan2,...revisedJan2]
 const generator='/tools/negative-keyword-generator'
 const metaPricing='/compare/meta-ads-pricing'
 const industries31=['insurance-agents','therapists','plumbers','ecommerce','shopify-stores','local-businesses'].map(s=>'/industries/'+s)
@@ -63,6 +73,8 @@ for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>f.endsWith('.ht
  }
  if(['pricing.html','services.html'].includes(file))assert.deepEqual(keys,['meta','google','seo','web'],file)
  const expected={
+  [facebookAgency.slice(1)+'.html']:'meta',[smallAds.slice(1)+'.html']:'google',
+  [dental.slice(1)+'.html']:'seo',[website.slice(1)+'.html']:'web',
   [redesign.slice(1)+'.html']:'web',[roofing.slice(1)+'.html']:'seo',
   [adsConsultant.slice(1)+'.html']:'google',[leadAds.slice(1)+'.html']:'meta',
   [instagram.slice(1)+'.html']:'meta',[consultant.slice(1)+'.html']:'seo',
@@ -83,7 +95,7 @@ for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>f.endsWith('.ht
   assert.deepEqual(keys,[expected[file]],file)
   assert(html.includes('PartnerHandoff_compact'),file)
  }
- if(['plan.html','guides.html'].includes(file)||toolsJan.includes('/'+file.slice(0,-5)))assert.deepEqual(keys,[],file)
+ if(['plan.html','guides.html'].includes(file)||[...toolsJan,...revisedJan2].includes('/'+file.slice(0,-5)))assert.deepEqual(keys,[],file)
  if(file.startsWith('industries/'))assert.equal(keys.length,0,file)
  if(keys.length)assert.equal(html.split(disclosure).length,2,file)
 }
@@ -159,7 +171,7 @@ const inbound=new Map([
  [adsGuide,['/google-ads-management','/guides/google-ads','/guides/how-much-does-google-ads-cost','/compare/google-ads-management-cost']],
  [vets,vetSiblings]
 ])
-assert.equal(paths.length,89)
+assert.equal(paths.length,93)
 assert(!llms.includes(origin+'/get-started'))
 const robots=read('/robots.txt.body')
 for(const bot of ['OAI-SearchBot','PerplexityBot','Claude-SearchBot','Googlebot','Bingbot']){
@@ -224,18 +236,34 @@ for(const path of [...guidesJan,...revisedJan]){
  assert(links.get('/'+group).has(path),path)
  if(group==='industries')assert(links.get(path).has('/get-started'),path)
 }
-const updatedPages=new Set([...guidesJan,...revisedJan,...[...januaryLinks.values()].flat(),...articles31,...seoHubs,...metaHubs,...additions,...refreshed,...[...inbound.values()].flat(),'/plan','/guides','/industries'])
+for(const [guide,from,other] of [
+ [facebookAgency,['/meta-ads-management','/guides/meta-ads',leadAds],[metaPricing,'/guides/how-much-do-facebook-ads-cost',instagram,'/tools/facebook-ads-cost-calculator','/tools/customer-acquisition-cost-calculator']],
+ [smallAds,['/industries/small-businesses','/google-ads-management','/guides/google-ads'],['/industries/local-businesses','/guides/how-much-does-google-ads-cost',adsGuide,adsConsultant,'/tools/google-ads-budget-calculator',generator]],
+ [dental,['/industries/dentists','/industries/healthcare',local],['/industries/chiropractors','/seo','/guides/seo',consultant,seoGuide,'/tools/seo-roi-calculator']],
+ [website,[redesign,webGuide,'/industries/contractors'],['/industries/small-businesses','/guides/local-seo-services','/tools/conversion-rate-calculator','/pricing']]
+]){
+ assert(planning.includes("'"+guide+"'"),'/get-started -> '+guide)
+ for(const page of ['/plan',...from])assert(links.get(page).has(guide),page+' -> '+guide)
+ for(const target of ['/plan',...from,...other])assert(links.get(guide).has(target),guide+' -> '+target)
+}
+for(const path of january2){
+ const group=path.split('/')[1]
+ assert(locs('/sitemap-'+(group==='compare'?'guides':group)+'.xml').includes(path),path)
+ assert(links.get('/'+group).has(path),path)
+ if(revisedJan2.includes(path)&&!toolsJan2.includes(path))assert(links.get(path).has('/get-started'),path)
+}
+const updatedPages=new Set([...january2,...guidesJan,...revisedJan,...[...januaryLinks.values()].flat(),...articles31,...seoHubs,...metaHubs,...additions,...refreshed,...[...inbound.values()].flat(),'/plan','/guides','/industries'])
 for(const path of updatedPages){
  assert(llms.includes('('+origin+path+')'),path)
  const html=read(path+'.html').replaceAll('<!-- -->','')
  const questions=[...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].filter(m=>m[1].replace(/<[^>]+>/g,'').endsWith('?'))
- const subquestions=articles31.includes(path)||guidesJan.includes(path)||revisedJan.includes(path)?[...html.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/gs)].filter(m=>m[1].replace(/<[^>]+>/g,'').endsWith('?')):[]
+ const subquestions=january2.includes(path)||articles31.includes(path)||guidesJan.includes(path)||revisedJan.includes(path)?[...html.matchAll(/<h3\b[^>]*>(.*?)<\/h3>/gs)].filter(m=>m[1].replace(/<[^>]+>/g,'').endsWith('?')):[]
  for(const match of [...questions,...subquestions]){
   const answer=html.slice(match.index+match[0].length).match(/^\s*<p>(.*?)<\/p>/s)?.[1]
   const count=answer?.replace(/<[^>]+>/g,'').trim().split(/\s+/).length
   assert(count>=40&&count<=60,path+' '+match[1]+' ('+count+' words)')
  }
- if(newGuides.includes(path)||guides31.includes(path)||guidesJan.includes(path)){
+ if(newGuides.includes(path)||guides31.includes(path)||guidesJan.includes(path)||guidesJan2.includes(path)){
   assert(questions.length>=5,path)
   assert((html.match(/<table\b/g)??[]).length>=2,path)
   assert.match(html,/<section id="[^"]+">(?:(?!<\/section>).)*<ol>/s,path)
@@ -252,36 +280,41 @@ for(const path of updatedPages){
    assert(count>=40&&count<=60,path+' '+q.name)
   }
  }
- if(articles31.includes(path)||guidesJan.includes(path)||revisedJan.includes(path)){
+ if(january2.includes(path)||articles31.includes(path)||guidesJan.includes(path)||revisedJan.includes(path)){
   const main=schemas.find(x=>x['@type']===(path.startsWith('/tools/')?'SoftwareApplication':'Article'))
-  if(industriesJan.includes(path)){
+  if(path===staffing)assert.equal(main.datePublished,'2026-12-22')
+  if(january2.includes(path))assert(questions.length>0,path)
+  if(industriesJan.includes(path)||industriesJan2.includes(path)){
    assert.equal(main.datePublished,'2026-12-21',path)
    assert(questions.length>=2,path)
   }
-  if(toolsJan.includes(path)){
+  if(toolsJan.includes(path)||toolsJan2.includes(path)){
+   assert(html.match(/<title>([^<]+)<\/title>/)[1].length<=70,path)
+   assert(html.match(/<meta name="description" content="([^"]+)"/)[1].length<=160,path)
    const control=html.indexOf('<input',html.indexOf('<h1'))
    assert(control>0&&control<questions[0].index,path)
   }
   assert.equal(main?.author?.name,'What Gets Clicks editorial team',path)
   assert.equal(main?.publisher?.name,'What Gets Clicks',path)
   const january=guidesJan.includes(path)||revisedJan.includes(path)
-  const accessed=january?'1 January 2027':'31 December 2026'
-  assert.equal(main.dateModified,january?'2027-01-01':'2026-12-31',path)
+  const expectedDate=january2.includes(path)?'2027-01-02':january?'2027-01-01':'2026-12-31'
+  const accessed=january2.includes(path)?'2 January 2027':january?'1 January 2027':'31 December 2026'
+  assert.equal(main.dateModified,expectedDate,path)
   if(originalPublicationDates.has(path))assert.equal(main.datePublished,originalPublicationDates.get(path),path)
   assert(html.includes('accessed '+accessed),path)
   assert.equal(schemas.filter(x=>x['@type']==='FAQPage').length,1,path)
   assert(faq.mainEntity.length>=3,path)
-  if(guides31.includes(path)||guidesJan.includes(path)){
-   assert.equal(main.datePublished,january?'2027-01-01':'2026-12-31',path)
+  if(guides31.includes(path)||guidesJan.includes(path)||guidesJan2.includes(path)){
+   assert.equal(main.datePublished,expectedDate,path)
    assert(faq.mainEntity.length>=4,path)
    assert(links.get(path).has('/guides'),path)
    const article=html.match(/<article\b[^>]*>(.*?)<\/article>/s)?.[1].replace(/<script.*?<\/script>/gs,'').replace(/<[^>]*>/g,' ')
    assert(article.trim().split(/\s+/).length>=1000,path)
-   const prices=path===redesign?['Web Guys serves Australian small businesses only.','A$29 to start, A$499 on approval, then A$29/month hosting from month two. GST included.']
-    :path===adsConsultant?['Google Ads Guys serves service businesses across Australia only.','A$299/month inc GST. Landing page, campaign build and keyword research included. No setup fee. Month-to-month. Google ad spend separate.']
-    :path===instagram||path===leadAds?['US$299/month','A$299/month inc GST','NZ$299/month incl GST','Ad spend paid separately to Meta. No setup fee.']
+   const prices=path===redesign||path===website?['Web Guys serves Australian small businesses only.','A$29 to start, A$499 on approval, then A$29/month hosting from month two. GST included.']
+    :path===adsConsultant||path===smallAds?['Google Ads Guys serves service businesses across Australia only.','A$299/month inc GST. Landing page, campaign build and keyword research included. No setup fee. Month-to-month. Google ad spend separate.']
+    :path===instagram||path===leadAds||path===facebookAgency?['US$299/month','A$299/month inc GST','NZ$299/month incl GST','Ad spend paid separately to Meta. No setup fee.']
     :['SEO Guys serves businesses in Australia only.','Basic SEO from A$299/month inc GST, no setup fee. Advanced Growth A$299/week inc GST. Month-to-month.']
-   if(path===leadAds)prices.push('US service businesses and online stores; Australian trades and service businesses; NZ tradies, service businesses and online stores.')
+   if(path===leadAds||path===facebookAgency)prices.push('US service businesses and online stores; Australian trades and service businesses; NZ tradies, service businesses and online stores.')
    for(const price of prices)assert(article.includes(price),path+' '+price)
    const sourceList=html.match(/<section id="sources"[^>]*>(.*?)<\/section>/s)?.[1]
    assert.equal(sourceList.split('accessed '+accessed).length-1,main.citation.length,path)

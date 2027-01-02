@@ -1,5 +1,23 @@
 type Section = {id:string,label:string,heading:string,answer:string,steps:string[]}
 export const sections:Record<string,Section[]>={
+  hvac:[{
+    id:'seasonal',label:'Seasonal timing',heading:'When should you change heating and cooling campaigns?',
+    answer:'Plan backwards from the first busy weeks in your own dispatch records. Offer servicing before the seasonal rush, reserve technician time for urgent faults and keep replacement estimates on a separate calendar. Use local weather and actual appointment capacity to decide when to switch the message.',
+    steps:[
+      'In temperate Australia, prepare cooling service offers in September and October before summer. Review heating maintenance in March and April before winter.',
+      'In temperate Northern Hemisphere markets, review cooling in March and April and heating in September and October. In tropical areas use local wet and dry seasons and service history.',
+      'When a heatwave or cold snap arrives, check dispatch capacity each morning. Pause same-day promises as slots fill and keep estimator availability visible on the replacement page.'
+    ]
+  }],
+  'med-spas':[{
+    id:'consultations',label:'Consultation quality',heading:'How can a med spa improve lead quality and follow-up?',
+    answer:'Define a useful lead as a new enquiry for an available consultation from someone who understands the fee and next step. Give reception responsibility for the reply and leave clinical suitability to the practitioner. Compare requested, booked and attended first visits using aggregate counts.',
+    steps:[
+      'Before launch, check current platform policies and local advertising rules for the service, audience, imagery and destination. Record who approved the wording and revisit it when offers change.',
+      'Confirm the preferred contact method and reply window. Offer an available appointment, repeat the fee and provide a private path for questions. Respect requests to stop contact.',
+      'If bookings rise but attendance falls, test the confirmation and rescheduling links. Keep medical details and identifiable booking records out of advertising and analytics tools.'
+    ]
+  }],
   ecommerce:[{
     id:'shopping',label:'Shopping margins',heading:'How do you compare Google Shopping with paid search for ecommerce?',
     answer:'Use Google Shopping to show products with a clear image, price and matching stock details. Test Search text ads when a buyer needs help choosing between options. Compare the contribution left per order after product costs, delivery, returns and advertising before shifting budget between campaigns.',

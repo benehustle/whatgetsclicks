@@ -15,6 +15,8 @@ const marketplaces=['etsy-sellers','amazon-sellers']
 const december28=['real-estate-investors','pest-control','photographers']
 const december29=['nonprofits','apps','doctors']
 const updates:Record<string,[string,string]>={
+  hvac:['HVAC marketing for repairs, seasonal service and replacements','Plan heating and cooling ads around local seasons. Route urgent repairs to dispatch, fill maintenance slots and track replacement quotes through installation.'],
+  'med-spas':['Med spa marketing and lead generation for consultations','Check advertising policies, improve consultation bookings and follow up privately. Measure med spa lead quality by attended first visits and booking gaps.'],
   ecommerce:['Paid ads for ecommerce — Google Shopping, Search and Meta','Compare Google Shopping, paid search and Meta ads for ecommerce. Work out what you can pay per order after product costs, delivery and returns.'],
   hotels:['Paid search for hotels — direct bookings and commission','Separate hotel brand searches from destination campaigns. Compare the cost of direct bookings with travel agency commission after cancellations and completed stays.'],
   'insurance-agents':['Google Ads for insurance brokers and agents by policy type','Split Google Ads by the cover your brokerage can arrange. See sample searches and ads, separate claims from new quotes and track the cost of a bound policy.'],
@@ -65,10 +67,11 @@ const contents = [
 ]
 const revised=['electricians','healthcare','small-businesses','local-businesses']
 const december30=['veterinarians',...revised]
+const january2=['hvac','med-spas']
 const january1=['ecommerce','hotels']
 const december31=['insurance-agents','therapists','plumbers','ecommerce','shopify-stores','local-businesses']
-const editorial=(slug:string)=>january1.includes(slug)||december31.includes(slug)||december30.includes(slug)
-const modifiedDate=(slug:string)=>january1.includes(slug)?'2027-01-01':december31.includes(slug)?'2026-12-31':revised.includes(slug)?'2026-12-30':undefined
+const editorial=(slug:string)=>january2.includes(slug)||january1.includes(slug)||december31.includes(slug)||december30.includes(slug)
+const modifiedDate=(slug:string)=>january2.includes(slug)?'2027-01-02':january1.includes(slug)?'2027-01-01':december31.includes(slug)?'2026-12-31':revised.includes(slug)?'2026-12-30':undefined
 const electricianSections = [
   {
     id:'electrician-test', label:'Split a test',
@@ -181,6 +184,7 @@ export default async function Industry({params}:Props) {
   const {slug}=await params
   const {book:b,item,title,path,description}=lookup(slug)
   const references=[...commonReferences]
+  if(slug==='med-spas') references.push(['Google Ads · Healthcare and medicines','https://support.google.com/adspolicy/answer/176031?hl=en'])
   if(slug==='ecommerce') references.push(['Google Ads · Shopping ads','https://support.google.com/google-ads/answer/2454022?hl=en'])
   if(slug==='real-estate-investors') references.push(
     ['Meta · Special Ad Category (housing ads)','https://www.facebook.com/business/help/298000447747885'])
@@ -242,6 +246,7 @@ export default async function Industry({params}:Props) {
             <section id="start"><h2>Where to start</h2><div className={c.introText}><CopyBlock text={b.intro.slice(lead.length).trim()}/></div></section>
             <section id="google-ads">
               <h2>Google Ads</h2><CopyBlock text={b.google}/>
+              {['small-businesses','hvac'].includes(slug)&&<p><Link href="/guides/google-ads-for-small-business">Match your first Search campaign to staffed hours and job margins</Link>.</p>}
               <h3>Search terms to explore</h3>
               <div className={c.terms}>{b.keywords.map(term=><span key={term}>{term}</span>)}</div>
               <Exclusions terms={b.negatives}/>
@@ -253,6 +258,8 @@ export default async function Industry({params}:Props) {
               <Example text={b.ads[2]} label="Example opening for Facebook or Instagram"/>
             </section>
             <section id="seo"><h2>Search engine optimisation</h2><CopyBlock text={b.seo}/>
+              {['dentists','healthcare'].includes(slug)&&<p><Link href="/guides/seo-for-dentists">Check dental clinic listings and measure attended first visits privately</Link>.</p>}
+              {['contractors','med-spas'].includes(slug)&&<p><Link href="/guides/small-business-website-design">Plan service pages and test the mobile enquiry form</Link>.</p>}
               {slug==='roofers'&&<p><Link href="/guides/seo-for-roofers">Build roofing service pages and measure booked inspections from search</Link>.</p>}
               {slug==='small-businesses'&&<p><Link href="/guides/website-redesign-services">Decide whether your existing website needs a fix, refresh or redesign</Link>.</p>}
               {['ecommerce','shopify-stores'].includes(slug)&&<p><Link href="/guides/ecommerce-seo-services">Compare ecommerce SEO services for collections, product feeds and store migrations</Link>.</p>}
@@ -286,7 +293,7 @@ export default async function Industry({params}:Props) {
               <h2>Sources and method</h2>
               <p>{brand} wrote the example campaigns and exercises. The research report documents the keyword data. Review all suggested ad copy against your own offer and applicable advertising requirements.</p>
               <Link href={research}>Marketing search demand by industry<ArrowUpRight size={18} aria-hidden/></Link>
-              {references.map(([label,href])=><a key={href} href={href}>{label}{january1.includes(slug)?' · accessed 1 January 2027':december31.includes(slug)?' · accessed 31 December 2026':december30.includes(slug)?' · accessed 30 December 2026':sections[slug]&&' · accessed 29 December 2026'}<ArrowUpRight size={18} aria-hidden/></a>)}
+              {references.map(([label,href])=><a key={href} href={href}>{label}{january2.includes(slug)?' · accessed 2 January 2027':january1.includes(slug)?' · accessed 1 January 2027':december31.includes(slug)?' · accessed 31 December 2026':december30.includes(slug)?' · accessed 30 December 2026':sections[slug]&&' · accessed 29 December 2026'}<ArrowUpRight size={18} aria-hidden/></a>)}
             </section>
             <Link className="btn" href={plan}>Get my free 30-day plan <ArrowRight aria-hidden/></Link>
           </div>

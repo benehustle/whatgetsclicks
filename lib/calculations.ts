@@ -49,7 +49,7 @@ export function calculate(slug:string,n:Numbers,o:ToolOptions={}):Outcome {
       const gross=o.marginMode?n.revenue*n.margin/100:n.revenue-n.cost
       const margin=o.marginMode?n.margin/100:divide(gross,n.revenue)
       const profit=gross-n.spend
-      return {results:[metric('Return on ad spend',n.revenue/n.spend,'ratio'),metric('Break-even ROAS',margin&&margin>0?1/margin:null,'ratio'),metric('Profit after ads',profit)],note:margin===null?'Enter revenue to estimate your gross margin.':margin<=0?'With no positive gross margin, there is no break-even ROAS.':profit<0?'Gross profit falls short of ad spend. Check pricing, direct costs and traffic quality.':'Profit after ads excludes overheads, tax and any other costs you have left out.'}
+      return {results:[metric('Return on ad spend',n.revenue/n.spend,'ratio'),metric('Break-even ROAS',margin&&margin>0?1/margin:null,'ratio'),metric('Profit after ads',profit),metric('Advertising cost of sales (ACOS)',divide(n.spend*100,n.revenue),'pct')],note:margin===null?'Enter revenue to estimate your gross margin.':margin<=0?'With no positive gross margin, there is no break-even ROAS.':profit<0?'Gross profit falls short of ad spend. Check pricing, direct costs and traffic quality.':'Profit after ads excludes overheads, tax and any other costs you have left out.'}
     }
     case 'cpc-calculator':{
       if(o.projectMode){

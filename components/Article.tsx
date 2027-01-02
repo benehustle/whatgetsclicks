@@ -132,6 +132,6 @@ export default function Article({ item }: { item: Entry }) {
     </section>
     {item.channels.length===1
       ? <div className="wrap"><PartnerHandoff brands={item.channels} placement={(guide?'guide-':'compare-')+item.slug} variant="compact"/></div>
-      : <Callout />}
+       : <Callout title={item.slug==='in-house-marketing-vs-agency'?'Compare management options':undefined} />}
   </>
 }

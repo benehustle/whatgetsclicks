@@ -23,7 +23,14 @@ function undefinedRatio(slug, inputs, index, options = {}) {
 
 test('ROAS agrees for product costs and the equivalent gross margin', () => {
   const ads = { spend: 1000, revenue: 4000 };
-  const expected = [4, 5 / 3, 1400];
+  const expected = [4, 5 / 3, 1400, 25];
+  const zeroSales = calculate('roas-calculator', { spend: 100, revenue: 0, cost: 0 });
+  assert.equal(zeroSales.results[0].value, 0);
+  assert.equal(zeroSales.results[3].value, null);
+  assert.ok(calculate('roas-calculator', { spend: 0, revenue: 0, cost: 0 }).error);
+  const loss = calculate('roas-calculator', { spend: 300, revenue: 150, cost: 0 });
+  assert.equal(loss.results[3].value, 200);
+  assert.equal(100 / loss.results[3].value, loss.results[0].value);
   check('roas-calculator', { ...ads, cost: 1600 }, expected);
   check('roas-calculator', { ...ads, margin: 60 }, expected, { marginMode: true });
   check('roas-calculator', { ...ads, cost: 3500 }, [4, 8, -500]);

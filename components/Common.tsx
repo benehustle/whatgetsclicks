@@ -48,6 +48,10 @@ export function PlanningGuides(){
    ['/guides/seo-for-roofers','Turn local roofing searches into inspections'],
    ['/guides/how-to-hire-a-google-ads-consultant','Interview a Google Ads specialist'],
    ['/guides/facebook-lead-ads','Compare instant forms with calls and messages'],
+   ['/guides/how-to-hire-a-facebook-ads-agency','Choose a Facebook ads agency and check access'],
+   ['/guides/google-ads-for-small-business','Plan a first Google Ads campaign for a small business'],
+   ['/guides/seo-for-dentists','Plan dental service pages and measure first visits'],
+   ['/guides/small-business-website-design','Write a brief for your first small business website'],
    ['/industries/veterinarians','Plan a veterinary clinic campaign']
   ]}/>
  </section>

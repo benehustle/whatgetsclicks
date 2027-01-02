@@ -20,12 +20,17 @@ const roas='roas-calculator',cpc='cpc-calculator',conversion='conversion-rate-ca
 export const tools:Tool[]=[
   {
     slug:roas,title:'ROAS calculator',
-    description:'See how much revenue your ads return, what you keep after product costs and where your campaign breaks even.',
+    seoTitle:'ROAS and ACOS calculator — break-even return',
+    description:'Enter ad spend and sales to see ROAS, ACOS and break-even return. Check how much remains after direct costs and how to convert ROAS to ACOS.',
     fields:[cash('revenue','Revenue from ads',6000,'Use attributed sales after refunds.'),cash('spend','Ad spend',1500),cash('cost','Total product costs',3600,'Include direct costs for all the sales above.'),pct('margin','Gross margin',40,'Enter your margin before advertising costs.')],
     formula:'ROAS = revenue ÷ ad spend. Break-even ROAS = 1 ÷ gross margin as a decimal. Profit after ads = revenue − direct costs − ad spend.',
     example:'A store spends $1,500 on ads and sells $6,000 of stock. The stock costs $3,600. That leaves $2,400 before ads and $900 after ads. Its 4× ROAS clears the 2.5× break-even point.',
     tip:'Include shipping subsidies and payment fees in direct costs for a closer estimate of what each sale contributes.',
-    faq:[['Is a 3× ROAS good?','It depends on the margin. A 50% gross margin needs 2× to cover ads, while a 25% margin needs 4× before overheads.'],['How do I calculate gross margin?','Subtract direct costs from revenue, divide by revenue and multiply by 100. Use the same products and time period as your ad report.']],
+    faq:[
+      ['Is a 3× ROAS good?', 'Compare the return with your margin before advertising. In an illustrative example, a 50% gross margin requires 2× ROAS to cover media, while a 25% margin requires 4×. At 3× the first product contributes towards overheads and the second loses money on the sale.'],
+      ['How do I calculate gross margin?', 'Subtract direct costs from sales after refunds, divide the difference by those sales and multiply by 100. Use the same orders and period as your advertising report. Include costs such as packaging and payment fees consistently when comparing different products.'],
+      ['Can ACOS exceed 100%?', 'Yes. Advertising cost of sales exceeds 100% when you spend more on advertising than the sales attributed to it. Check that revenue and spend cover the same currency, attribution window and products before deciding whether to pause an advert or change the offer.']
+    ],
     related:[conversion,cpc,seo]
   },
   {
@@ -45,12 +50,17 @@ export const tools:Tool[]=[
   },
   {
     slug:conversion,title:'Conversion rate calculator',
-    description:'Measure the share of visitors who take action and see how many more conversions you need to hit your target.',
+    seoTitle:'Conversion rate calculator and target planner',
+    description:'Enter visitors, conversions and a target conversion rate to see the gap. Use cost per click, margins and allowable acquisition cost to set a practical target.',
     fields:[count('visitors','Unique visitors',2500),count('conversions','Visitors who converted',75,'Count each person once.'),pct('target','Target conversion rate',4)],
     formula:'Conversion rate = converted visitors ÷ total visitors × 100. Required conversions = visitors × target rate, rounded up. Subtract current conversions to find the gap.',
     example:'A landing page gets 2,500 visitors and 75 people request a quote. The conversion rate is 3%. Getting to 4% with the same traffic takes 100 requests, or 25 more.',
     tip:'Try a single change to the enquiry form and compare like-for-like traffic before attributing a change in results to the new page.',
-    faq:[['Can I use sessions instead of visitors?','Yes, if the numerator also counts sessions with at least one conversion. Keep the same unit on both sides.'],['Why round the target up?','With 101 visitors and a 5% target, five conversions would be just below 5%. Six conversions meet the goal.']],
+    faq:[
+      ['Can I use sessions instead of visitors?', 'Yes, if you count sessions with at least one conversion and divide by all sessions in the same period. A visitor may return several times before requesting a quote. Keep session rates separate from visitor rates when comparing results with your target.'],
+      ['Why round the target up?', 'A fraction of a visitor cannot complete a purchase. In an illustrative example, a 5% target across 101 visitors requires 5.05 conversions before rounding. Five conversions would miss the target, so the calculator rounds up to six and then subtracts the conversions already achieved.'],
+      ['Should each service have its own target?', 'Use separate targets when margins, click costs or booking rates differ materially. A repair call and a replacement quote can have very different values. Check whether the enquiries turn into paid work before deciding that the higher conversion rate represents the better campaign.']
+    ],
     related:[google,meta,seo]
   },
   {
